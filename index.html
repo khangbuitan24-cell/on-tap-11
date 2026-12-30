@@ -15,6 +15,7 @@
   <meta name="description" content="Trò chơi trắc nghiệm Địa lí lớp 11 Học kì 1 bám sát đề cương và sách giáo khoa, phong cách hoạt hình sống động với thẻ ghi nhớ nhanh ở mỗi câu hỏi." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%2338bdf8' stroke='%231e293b' stroke-width='4'/%3E%3Cpath d='M16 26c6-8 16-6 14 4-2 8-10 10-14 6z' fill='%234ade80'/%3E%3Cpath d='M38 16c8 2 14 10 12 18-3 6-12 4-14-4-2-6-2-12 2-14z' fill='%234ade80'/%3E%3C/svg%3E" />
   <script src="./tailwindcss.min.js"></script>
+  <script src="./geo_hk2_data.js"></script>
   <style>
     :root {
       --ink: #1e293b;
@@ -1275,7 +1276,7 @@
             <span>🎯</span> Chọn Môn Học &amp; Học Kì Ôn Tập
           </div>
           <span class="text-[11px] font-extrabold text-[#475569] bg-[#fef9c3] px-2.5 py-0.5 rounded-full border border-[#1e293b]">
-            2 môn • 2 học kì • 167 câu hỏi
+            2 môn • 2 học kì • 1.137 câu hỏi
           </span>
         </div>
 
@@ -1288,7 +1289,7 @@
                 <div class="font-black text-sm sm:text-base text-[#0f172a] leading-tight">Địa Lí 11</div>
                 <div class="subject-card-sub text-xs font-bold text-[#334155] mt-0.5">EU, ĐNA, TNA, Hoa Kỳ, Nga, Nhật, TQ...</div>
                 <div class="inline-block mt-1 text-[11px] font-black px-2 py-0.5 rounded-full bg-white border border-[#1e293b]">
-                  <span id="sub-count-geo">107</span> câu
+                  <span id="sub-count-geo">1077</span> câu
                 </div>
               </div>
             </div>
@@ -1318,12 +1319,12 @@
           <button type="button" class="semester-btn" data-semester="hk2">
             <span>📗</span>
             <span>Học kì 2</span>
-            <span id="sem-badge-hk2" class="text-[11px] px-1.5 py-0.2 rounded-full bg-[#1e293b] text-[#bbf7d0]">30</span>
+            <span id="sem-badge-hk2" class="text-[11px] px-1.5 py-0.2 rounded-full bg-[#1e293b] text-[#bbf7d0]">1000</span>
           </button>
           <button type="button" class="semester-btn" data-semester="all">
             <span>🌈</span>
             <span>Cả năm</span>
-            <span id="sem-badge-all" class="text-[11px] px-1.5 py-0.2 rounded-full bg-[#1e293b] text-white">107</span>
+            <span id="sem-badge-all" class="text-[11px] px-1.5 py-0.2 rounded-full bg-[#1e293b] text-white">1077</span>
           </button>
         </div>
       </section>
@@ -1431,6 +1432,7 @@
               <button type="button" class="seg-btn" data-count="10">10 câu</button>
               <button type="button" class="seg-btn active" data-count="15">15 câu</button>
               <button type="button" class="seg-btn" data-count="20">20 câu</button>
+              <button type="button" class="seg-btn" data-count="50">50 câu</button>
               <button type="button" class="seg-btn" data-count="999">Tất cả</button>
             </div>
           </div>
@@ -2876,397 +2878,7 @@
     // NGÂN HÀNG 30 CÂU HỎI ĐỊA LÍ 11 HỌC KÌ 2 (CHUẨN SGK GDPT 2018 HK2)
     // Hoa Kỳ · Liên bang Nga · Nhật Bản · Trung Quốc · Ô-xtrây-li-a & CH Nam Phi
     // =========================================================================
-    const GEO_HK2_BANK = [
-      // -------------------- HOA KỲ (6 câu) --------------------
-      {
-        id: 'us-1', subject: 'geo', semester: 'hk2', topic: 'geo_us', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Lãnh thổ Hoa Kỳ bao gồm ba bộ phận tách rời nhau nào sau đây?',
-        options: [
-          'Phần trung tâm Bắc Mỹ, bán đảo A-la-xca và quần đảo Ha-oai.',
-          'Phần trung tâm Bắc Mỹ, đảo Grin-len và quần đảo Ha-oai.',
-          'Bán đảo A-la-xca, bán đảo Phlo-ri-đa và quần đảo Ăng-ti.',
-          'Phần trung tâm Bắc Mỹ, Ca-na-đa và Mê-hi-cô.'
-        ],
-        answer: 0,
-        keywords: ['3 bộ phận Hoa Kỳ', 'Trung tâm Bắc Mỹ', 'A-la-xca & Ha-oai'],
-        hint: 'Một bán đảo rộng lớn ở tây bắc Bắc Mỹ và một quần đảo nổi tiếng giữa Thái Bình Dương.',
-        memory: 'Lãnh thổ Hoa Kỳ rộng thứ 3 thế giới (~9,8 triệu km²), gồm 3 bộ phận: Phần đất rộng lớn ở trung tâm Bắc Mỹ, bán đảo A-la-xca (tây bắc) và quần đảo Ha-oai (giữa Thái Bình Dương).'
-      },
-      {
-        id: 'us-2', subject: 'geo', semester: 'hk2', topic: 'geo_us', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Đặc điểm nổi bật về dân cư Hoa Kỳ mang lại lợi thế lớn về nguồn lao động có trình độ cao mà ít tốn chi phí đào tạo ban đầu là:',
-        options: [
-          'Thu hút rất nhiều người nhập cư có trình độ chuyên môn cao từ khắp thế giới.',
-          'Tỉ suất gia tăng tự nhiên của dân số cao nhất thế giới.',
-          'Dân cư phân bố hoàn toàn đồng đều từ Đông sang Tây.',
-          'Tỉ lệ dân nông thôn luôn cao hơn dân thành thị.'
-        ],
-        answer: 0,
-        keywords: ['Nhập cư đa sắc tộc', 'Nguồn lao động trình độ cao', 'Tiết kiệm chi phí đào tạo'],
-        hint: 'Hoa Kỳ nổi tiếng là "quốc gia của người nhập cư" với dòng chảy chất xám toàn cầu.',
-        memory: 'Hoa Kỳ có quy mô dân số đứng thứ 3 thế giới, thành phần dân cư đa dạng nhờ nhập cư → thu hút lượng lớn lao động trình độ cao, giàu kinh nghiệm mà không tốn chi phí đào tạo ban đầu.'
-      },
-      {
-        id: 'us-3', subject: 'geo', semester: 'hk2', topic: 'geo_us', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Trong cơ cấu công nghiệp Hoa Kỳ hiện đại, sự dịch chuyển phân bố sản xuất đang diễn ra mạnh mẽ theo hướng nào?',
-        options: [
-          'Từ vùng Đông Bắc (công nghiệp truyền thống) xuống phía Nam và ven Thái Bình Dương (công nghiệp công nghệ cao).',
-          'Từ ven Thái Bình Dương tập trung hoàn toàn về vùng Ngũ Hồ.',
-          'Từ đồng bằng trung tâm lên vùng núi Coóc-đi-e hiểm trở.',
-          'Chỉ tập trung duy nhất ở bán đảo A-la-xca.'
-        ],
-        answer: 0,
-        keywords: ['Đông Bắc → Nam & ven TBD', 'Vành đai Mặt trời', 'Thung lũng Silicon'],
-        hint: 'Gắn với sự nổi lên của các trung tâm công nghệ cao như Thung lũng Silicon (California) và Texas.',
-        memory: 'Công nghiệp Hoa Kỳ giảm tỉ trọng ngành truyền thống (luyện kim, dệt ở Đông Bắc), tăng mạnh công nghệ cao (điện tử, tin học, hàng không vũ trụ) → chuyển dịch mạnh về phía Nam và ven Thái Bình Dương ("Vành đai Mặt trời").'
-      },
-      {
-        id: 'us-4', subject: 'geo', semester: 'hk2', topic: 'geo_us', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Ngành kinh tế nào đóng góp tỉ trọng LỚN NHẤT trong cơ cấu GDP của Hoa Kỳ hiện nay?',
-        options: ['Dịch vụ (chiếm trên 75% GDP).', 'Công nghiệp và xây dựng.', 'Nông nghiệp, lâm nghiệp và thủy sản.', 'Khai thác khoáng sản thô.'],
-        answer: 0,
-        keywords: ['Dịch vụ > 75% GDP', 'Nền kinh tế hậu công nghiệp', 'Tài chính – Ngoại thương'],
-        hint: 'Hoa Kỳ là nền kinh tế dịch vụ – tài chính đứng đầu thế giới (Phố Wall, Hollywood, thương mại điện tử...).',
-        memory: 'Cơ cấu GDP Hoa Kỳ tiêu biểu cho nước siêu cường phát triển: Dịch vụ chiếm tỉ trọng áp đảo (trên 75% GDP), nổi bật là tài chính – ngân hàng, ngoại thương, giao thông vận tải và du lịch.'
-      },
-      {
-        id: 'us-5', subject: 'geo', semester: 'hk2', topic: 'geo_us', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Hình thức tổ chức sản xuất chủ yếu trong nền nông nghiệp hàng hóa hiện đại của Hoa Kỳ là:',
-        options: ['Các trang trại quy mô lớn, chuyên môn hóa và cơ giới hóa cao.', 'Hộ tiểu nông tự cung tự cấp.', 'Hợp tác xã thủ công nhỏ lẻ.', 'Du canh du cư trên vùng núi cao.'],
-        answer: 0,
-        keywords: ['Trang trại quy mô lớn', 'Chuyên môn hóa', 'Nông nghiệp hàng hóa'],
-        hint: 'Mỗi trang trại ở Hoa Kỳ có diện tích trung bình hàng trăm ha, dùng máy bay và robot canh tác.',
-        memory: 'Nông nghiệp Hoa Kỳ đứng hàng đầu thế giới dù chiếm tỉ trọng GDP rất nhỏ (~1%), nhờ tổ chức theo các TRANG TRẠI quy mô lớn, áp dụng công nghệ cao và chuyên môn hóa theo từng vành đai nông sản.'
-      },
-      {
-        id: 'us-6', subject: 'geo', semester: 'hk2', topic: 'geo_us', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Vùng đồng bằng Trung tâm rộng lớn và màu mỡ của Hoa Kỳ được bồi tụ chủ yếu bởi hệ thống sông nào?',
-        options: ['Hệ thống sông Mi-xi-xi-pi.', 'Hệ thống sông A-ma-dôn.', 'Hệ thống sông Nin.', 'Hệ thống sông Vôn-ga.'],
-        answer: 0,
-        keywords: ['Sông Mi-xi-xi-pi', 'Đồng bằng Trung tâm', 'Vựa ngũ cốc lớn nhất'],
-        hint: 'Con sông dài và lớn nhất khu vực Bắc Mỹ đổ ra vịnh Mê-hi-cô.',
-        memory: 'Đồng bằng Trung tâm Hoa Kỳ do hệ thống sông Mi-xi-xi-pi bồi tụ, đất phù sa màu mỡ, địa hình bằng phẳng → trở thành vùng trồng ngô, lúa mì, đậu tương hàng đầu thế giới.'
-      },
-
-      // -------------------- LIÊN BANG NGA (6 câu) --------------------
-      {
-        id: 'ru-1', subject: 'geo', semester: 'hk2', topic: 'geo_ru', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Liên bang Nga có diện tích đứng thứ mấy trên thế giới và nằm trên hai châu lục nào?',
-        options: [
-          'Lớn nhất thế giới (>17 triệu km²), nằm trên cả châu Âu và châu Á.',
-          'Thứ hai thế giới, nằm hoàn toàn ở châu Âu.',
-          'Thứ ba thế giới, nằm ở châu Á và châu Phi.',
-          'Lớn nhất thế giới, nằm hoàn toàn ở châu Á.'
-        ],
-        answer: 0,
-        keywords: ['Diện tích lớn nhất thế giới', '> 17 triệu km²', 'Ranh giới dãy U-ran (Á–Âu)'],
-        hint: 'Trải dài qua tới 11 múi giờ từ Đông Âu sang tận Thái Bình Dương!',
-        memory: 'Liên bang Nga có diện tích LỚN NHẤT thế giới (>17 triệu km²), trải dài từ Đông Âu sang Bắc Á với ranh giới tự nhiên giữa hai châu lục là dãy núi U-ran.'
-      },
-      {
-        id: 'ru-2', subject: 'geo', semester: 'hk2', topic: 'geo_ru', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Con sông nào là ranh giới tự nhiên phân chia địa hình Liên bang Nga thành hai miền rõ rệt: phía Tây chủ yếu là đồng bằng và phía Đông chủ yếu là núi – cao nguyên?',
-        options: ['Sông Ê-nít-xây.', 'Sông Vôn-ga.', 'Sông Ô-bi.', 'Sông Lê-na.'],
-        answer: 0,
-        keywords: ['Sông Ê-nít-xây', 'Tây: Đồng bằng Đông Âu & Tây Xi-bia', 'Đông: Núi & cao nguyên'],
-        hint: 'Con sông lớn chảy ở trung tâm nước Nga từ nam lên bắc đổ vào Bắc Băng Dương.',
-        memory: 'Ghi nhớ địa hình LB Nga: Sông Ê-nít-xây chia đôi lãnh thổ — phía Tây là đồng bằng Đông Âu (đất đen màu mỡ) và đồng bằng Tây Xi-bia (nhiều đầm lầy, giàu dầu khí); phía Đông là núi và cao nguyên Trung Xi-bia.'
-      },
-      {
-        id: 'ru-3', subject: 'geo', semester: 'hk2', topic: 'geo_ru', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Liên bang Nga đứng hàng đầu thế giới về diện tích loại rừng nào sau đây?',
-        options: ['Rừng lá kim (rừng tai-ga).', 'Rừng rậm nhiệt đới ẩm.', 'Rừng ngập mặn ven biển.', 'Rừng xích đạo thường xanh.'],
-        answer: 0,
-        keywords: ['Rừng tai-ga (lá kim)', 'Diện tích rừng lớn nhất thế giới', 'Khí hậu ôn đới lục địa'],
-        hint: 'Gắn liền với khí hậu ôn đới lục địa lạnh và cận cực phía bắc nước Nga.',
-        memory: 'Liên bang Nga có diện tích rừng đứng ĐẦU thế giới (~815 triệu ha), chủ yếu là rừng lá kim (TAI-GA) phân bố rộng khắp vùng Xi-bia.'
-      },
-      {
-        id: 'ru-4', subject: 'geo', semester: 'hk2', topic: 'geo_ru', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Đặc điểm nổi bật về dân số và phân bố dân cư của Liên bang Nga là:',
-        options: [
-          'Cơ cấu dân số già, dân số tập trung chủ yếu ở phần lãnh thổ châu Âu.',
-          'Dân số trẻ, tăng rất nhanh và tập trung chủ yếu ở vùng Viễn Đông.',
-          'Dân cư phân bố đều khắp vùng đồng bằng Tây Xi-bia.',
-          'Tỉ lệ dân nông thôn chiếm trên 75%.'
-        ],
-        answer: 0,
-        keywords: ['Dân số già', 'Tập trung ở phần châu Âu (~75%)', 'Mật độ thưa ở Xi-bia'],
-        hint: 'Vùng đồng bằng Đông Âu (Mát-xcơ-va, Xanh Pê-téc-bua) có khí hậu ôn hòa và lịch sử phát triển lâu đời nhất.',
-        memory: 'Dân cư LB Nga có xu hướng già hóa và tăng rất chậm/giảm; phân bố rất không đều: khoảng 75% dân số tập trung ở phần châu Âu (phía tây dãy U-ran), trong khi vùng Xi-bia rộng lớn rất thưa dân.'
-      },
-      {
-        id: 'ru-5', subject: 'geo', semester: 'hk2', topic: 'geo_ru', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Ngành công nghiệp trụ cột mang lại nguồn ngoại tệ lớn và vị thế chiến lược cho nền kinh tế Liên bang Nga là:',
-        options: [
-          'Công nghiệp khai thác dầu khí, năng lượng, luyện kim và hàng không – vũ trụ.',
-          'Công nghiệp sản xuất cao su thiên nhiên và chế biến cà phê.',
-          'Công nghiệp dệt may gia công giá rẻ.',
-          'Công nghiệp chế biến dừa và cọ dầu.'
-        ],
-        answer: 0,
-        keywords: ['Dầu khí & Năng lượng', 'Hàng không – Vũ trụ', 'Công nghiệp trụ cột Nga'],
-        hint: 'Nga có trữ lượng khí tự nhiên đứng đầu và giàu dầu mỏ, than đá, quặng sắt.',
-        memory: 'Công nghiệp là ngành xương sống của LB Nga: mạnh nhất là khai thác dầu mỏ – khí tự nhiên (Tây Xi-bia, U-ran), điện lực (điện hạt nhân, thủy điện), luyện kim, quốc phòng và hàng không vũ trụ.'
-      },
-      {
-        id: 'ru-6', subject: 'geo', semester: 'hk2', topic: 'geo_ru', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Loại hình giao thông vận tải đóng vai trò huyết mạch kết nối vùng phía Tây với vùng Viễn Đông rộng lớn của Liên bang Nga là:',
-        options: ['Đường sắt (tuyến xuyên Xi-bia) và đường ống.', 'Đường sông đóng băng quanh năm.', 'Đường bộ xe máy nội đô.', 'Đường thủy kênh đào nhiệt đới.'],
-        answer: 0,
-        keywords: ['Đường sắt xuyên Xi-bia', 'Đường ống dẫn dầu khí'],
-        hint: 'Tuyến đường sắt dài nhất thế giới nối Mát-xcơ-va tới tận Vla-đi-vô-xtốc bên Thái Bình Dương!',
-        memory: 'Nhờ lãnh thổ trải dài Đông – Tây và xuất khẩu dầu khí lớn, đường sắt (tuyến xuyên Xi-bia) và hệ thống đường ống là hai loại hình giao thông chiến lược của LB Nga.'
-      },
-
-      // -------------------- NHẬT BẢN (6 câu) --------------------
-      {
-        id: 'jp-1', subject: 'geo', semester: 'hk2', topic: 'geo_jp', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Trong 4 đảo lớn cấu tạo nên quần đảo Nhật Bản (Hô-cai-đô, Hôn-su, Xi-cô-cư, Kiu-xiu), đảo nào có diện tích lớn nhất và tập trung các trung tâm kinh tế hàng đầu?',
-        options: ['Đảo Hôn-su.', 'Đảo Hô-cai-đô.', 'Đảo Kiu-xiu.', 'Đảo Xi-cô-cư.'],
-        answer: 0,
-        keywords: ['Đảo Hôn-su lớn nhất', 'Tô-ky-ô, Ô-xa-ca, Na-gôi-a'],
-        hint: 'Thủ đô Tô-ky-ô, cố đô Ki-ô-tô và núi Phú Sĩ đều nằm trên hòn đảo trung tâm này!',
-        memory: 'Nhật Bản gồm 4 đảo chính (từ Bắc xuống Nam): Hô-cai-đô → HÔN-SU (lớn nhất, chiếm >60% diện tích, nơi có Tô-ky-ô, Ô-xa-ca) → Xi-cô-cư → Kiu-xiu.'
-      },
-      {
-        id: 'jp-2', subject: 'geo', semester: 'hk2', topic: 'geo_jp', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Vì sao vùng biển Nhật Bản hình thành nhiều ngư trường lớn với nguồn hải sản vô cùng phong phú?',
-        options: [
-          'Do có sự giao nhau giữa dòng biển nóng Kư-rô-si-ô và dòng biển lạnh Ô-y-a-si-ô.',
-          'Do vùng biển Nhật Bản hoàn toàn không có bão và sóng thần.',
-          'Do Nhật Bản nằm trong khu vực khí hậu xích đạo nóng quanh năm.',
-          'Do thềm lục địa Nhật Bản trải rộng nối liền với châu Úc.'
-        ],
-        answer: 0,
-        keywords: ['Dòng nóng Kư-rô-si-ô', 'Dòng lạnh Ô-y-a-si-ô', 'Ngư trường lớn'],
-        hint: 'Nơi dòng biển nóng và dòng biển lạnh gặp nhau luôn cực kỳ giàu sinh vật phù du thu hút đàn cá lớn!',
-        memory: 'Mẹo nhớ chắc điểm về biển Nhật Bản: Nơi giao nhau giữa dòng biển nóng Kư-rô-si-ô và dòng biển lạnh Ô-y-a-si-ô tạo nên các ngư trường rộng lớn hàng đầu thế giới.'
-      },
-      {
-        id: 'jp-3', subject: 'geo', semester: 'hk2', topic: 'geo_jp', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Thách thức lớn nhất về mặt tự nhiên đối với sự phát triển kinh tế – xã hội của Nhật Bản là:',
-        options: [
-          'Nghèo khoáng sản, địa hình chủ yếu là đồi núi, thường xuyên có động đất, núi lửa và sóng thần.',
-          'Diện tích hoang mạc cát nóng chiếm hơn 80% lãnh thổ.',
-          'Không có đường bờ biển nên khó phát triển giao thông hàng hải.',
-          'Thiếu hoàn toàn nguồn nước ngọt và lượng mưa rất thấp.'
-        ],
-        answer: 0,
-        keywords: ['Vành đai lửa Thái Bình Dương', 'Động đất, núi lửa, sóng thần', 'Nghèo khoáng sản'],
-        hint: 'Nhật Bản nằm ngay trên "Vành đai lửa Thái Bình Dương" và địa hình 80% là đồi núi.',
-        memory: 'Khó khăn tự nhiên điển hình của Nhật Bản: nghèo tài nguyên khoáng sản (trừ than đá, đồng trữ lượng nhỏ), 80% địa hình là đồi núi, nhiều thiên tai (động đất, núi lửa, sóng thần, bão).'
-      },
-      {
-        id: 'jp-4', subject: 'geo', semester: 'hk2', topic: 'geo_jp', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Đặc điểm dân số nổi bật hiện nay đang gây áp lực lớn cho nguồn lao động và phúc lợi xã hội của Nhật Bản là:',
-        options: [
-          'Tỉ lệ người già cao hàng đầu thế giới, tỉ suất sinh rất thấp và dân số đang giảm.',
-          'Tỉ lệ trẻ em dưới 15 tuổi chiếm trên 45% dân số.',
-          'Bùng nổ dân số do tỉ suất gia tăng tự nhiên quá cao.',
-          'Trình độ học vấn của người lao động còn thấp.'
-        ],
-        answer: 0,
-        keywords: ['Dân số siêu già', 'Tỉ suất sinh thấp', 'Thiếu lao động trẻ'],
-        hint: 'Tuổi thọ trung bình của người Nhật cao bậc nhất thế giới (~84 tuổi)!',
-        memory: 'Nhật Bản có cơ cấu dân số SIÊU GIÀ (tuổi thọ trung bình rất cao, tỉ suất sinh thấp) → thiếu hụt lao động trẻ, chi phí phúc lợi lớn; tuy nhiên người lao động Nhật nổi tiếng cần cù, kỷ luật và trình độ cao.'
-      },
-      {
-        id: 'jp-5', subject: 'geo', semester: 'hk2', topic: 'geo_jp', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Các trung tâm công nghiệp lớn nhất của Nhật Bản (Tô-ky-ô, I-ô-cô-ha-ma, Na-gôi-a, Ô-xa-ca) tập trung dày đặc nhất ở khu vực nào?',
-        options: [
-          'Vùng ven biển phía Thái Bình Dương của đảo Hôn-su.',
-          'Vùng trung tâm đồi núi phía bắc đảo Hô-cai-đô.',
-          'Phía tây ven biển Nhật Bản có mùa đông tuyết dày.',
-          'Các đảo san hô nhỏ ở cực nam.'
-        ],
-        answer: 0,
-        keywords: ['Ven Thái Bình Dương', 'Đảo Hôn-su', 'Nhập nguyên liệu – Xuất thành phẩm'],
-        hint: 'Gắn với các cảng biển nước sâu thuận lợi nhập khẩu nguyên liệu và xuất khẩu hàng công nghiệp!',
-        memory: 'Công nghiệp Nhật Bản phụ thuộc lớn vào nguyên liệu nhập khẩu và thị trường xuất khẩu → các trung tâm công nghiệp lớn tập trung chủ yếu dọc bờ Thái Bình Dương (nhất là đảo Hôn-su) nơi có nhiều vịnh sâu lập cảng lớn.'
-      },
-      {
-        id: 'jp-6', subject: 'geo', semester: 'hk2', topic: 'geo_jp', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Mặc dù diện tích đất nông nghiệp rất ít (<14%), nông nghiệp Nhật Bản vẫn đạt năng suất rất cao chủ yếu nhờ:',
-        options: [
-          'Phát triển theo hướng thâm canh, ứng dụng mạnh mẽ khoa học – công nghệ hiện đại.',
-          'Mở rộng diện tích đốt rừng làm nương rẫy.',
-          'Sử dụng hoàn toàn lao động thủ công không cần máy móc.',
-          'Chỉ trồng duy nhất cây chà là chịu hạn.'
-        ],
-        answer: 0,
-        keywords: ['Nông nghiệp thâm canh', 'Công nghệ cao', 'Đánh bắt & nuôi trồng thủy sản'],
-        hint: 'Đất chật người đông buộc Nhật Bản phải chọn giống tốt, nhà kính thông minh và cơ giới hóa tinh gọn.',
-        memory: 'Nông nghiệp Nhật Bản có diện tích canh tác nhỏ nên phát triển theo hướng THÂM CANH, công nghệ cao (lúa gạo, chè, dâu tằm, rau quả); bên cạnh đó đánh bắt và nuôi trồng thủy sản rất phát triển.'
-      },
-
-      // -------------------- TRUNG QUỐC (6 câu) --------------------
-      {
-        id: 'cn-1', subject: 'geo', semester: 'hk2', topic: 'geo_cn', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Ranh giới tự nhiên thường dùng để chia lãnh thổ Trung Quốc thành hai miền Đông và Tây có sự tương phản sâu sắc là đường kinh tuyến nào?',
-        options: ['Kinh tuyến 105°Đ.', 'Kinh tuyến 0° (Gốc).', 'Kinh tuyến 180°.', 'Kinh tuyến 90°T.'],
-        answer: 0,
-        keywords: ['Kinh tuyến 105°Đ', 'Miền Đông: đồng bằng – gió mùa', 'Miền Tây: núi cao – khô hạn'],
-        hint: 'Đường kinh tuyến đi gần vĩ độ miền Bắc Việt Nam kéo thẳng lên phía Bắc qua giữa Trung Quốc!',
-        memory: 'Kinh tuyến 105°Đ chia Trung Quốc thành 2 miền tương phản: Miền ĐÔNG (đồng bằng phù sa rộng lớn Hoa Bắc–Hoa Trung–Hoa Nam, khí hậu gió mùa, đông dân, kinh tế phát triển) và Miền TÂY (núi cao, sơn nguyên Tây Tạng, hoang mạc khô hạn, thưa dân).'
-      },
-      {
-        id: 'cn-2', subject: 'geo', semester: 'hk2', topic: 'geo_cn', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Vì sao khoảng 90% dân số và hầu hết các thành phố, trung tâm kinh tế lớn của Trung Quốc tập trung ở miền Đông?',
-        options: [
-          'Địa hình đồng bằng châu thổ màu mỡ, khí hậu gió mùa ẩm, nguồn nước dồi dào và giáp biển thuận lợi giao thương.',
-          'Miền Đông có nhiều hoang mạc rộng lớn và núi cao nhất thế giới.',
-          'Miền Tây hoàn toàn không có khoáng sản hay đồng cỏ.',
-          'Miền Đông hoàn toàn không có lũ lụt hay thiên tai.'
-        ],
-        answer: 0,
-        keywords: ['90% dân ở miền Đông', 'Đồng bằng châu thổ', 'Giáp biển giao thương'],
-        hint: '4 đồng bằng lớn (Đông Bắc, Hoa Bắc, Hoa Trung, Hoa Nam) + sông Hoàng Hà, Trường Giang đều nằm ở miền Đông!',
-        memory: 'Miền Đông Trung Quốc chiếm ~90% dân số và phần lớn GDP nhờ địa hình đồng bằng phù sa màu mỡ, khí hậu gió mùa mưa nhiều, sông lớn (Hoàng Hà, Trường Giang) và bờ biển dài có nhiều cảng lớn.'
-      },
-      {
-        id: 'cn-3', subject: 'geo', semester: 'hk2', topic: 'geo_cn', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Hai con sông lớn nhất bồi đắp nên các đồng bằng châu thổ phì nhiêu ở miền Đông Trung Quốc là:',
-        options: ['Sông Hoàng Hà và sông Trường Giang.', 'Sông Mê Công và sông Hồng.', 'Sông Hằng và sông Ấn.', 'Sông Vôn-ga và sông Ô-bi.'],
-        answer: 0,
-        keywords: ['Hoàng Hà (Hoa Bắc)', 'Trường Giang (Hoa Trung)', 'Đồng bằng phù sa'],
-        hint: 'Hai dòng sông "mẹ" của nền văn minh Trung Hoa, bắt nguồn từ sơn nguyên Tây Tạng chảy ra biển phía Đông.',
-        memory: 'Sông Hoàng Hà bồi đắp đồng bằng Hoa Bắc; sông Trường Giang (dài nhất châu Á) bồi đắp đồng bằng Hoa Trung và là tuyến đường thủy huyết mạch, giàu tiềm năng thủy điện (đập Tam Hiệp).'
-      },
-      {
-        id: 'cn-4', subject: 'geo', semester: 'hk2', topic: 'geo_cn', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Thế mạnh nổi bật về tài nguyên và nông nghiệp của miền Tây Trung Quốc là:',
-        options: [
-          'Giàu khoáng sản, thủy năng ở thượng nguồn và có đồng cỏ rộng phát triển chăn nuôi gia súc lớn.',
-          'Trồng lúa nước thâm canh 3 vụ/năm trên đồng bằng phù sa.',
-          'Đánh bắt hải sản xa bờ và nuôi tôm ven biển.',
-          'Trồng cây cao su và hồ tiêu nhiệt đới.'
-        ],
-        answer: 0,
-        keywords: ['Miền Tây TQ', 'Khoáng sản & thủy năng', 'Chăn nuôi gia súc lớn (cừu, bò yak)'],
-        hint: 'Khí hậu ôn đới lục địa khô hạn và sơn nguyên cao không trồng lúa nước được, nhưng giàu đồng cỏ và tài nguyên lòng đất!',
-        memory: 'Tuy khô hạn và hiểm trở, miền Tây Trung Quốc giàu khoáng sản (dầu khí, than, kim loại màu), trữ năng thủy điện lớn và có thảo nguyên rộng để chăn nuôi gia súc lớn (cừu, ngựa, bò Tây Tạng).'
-      },
-      {
-        id: 'cn-5', subject: 'geo', semester: 'hk2', topic: 'geo_cn', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Từ năm 1978, công cuộc cải cách – mở cửa của Trung Quốc đã tạo đột phá kinh tế mạnh mẽ nhất nhờ xây dựng mô hình nào dọc vùng duyên hải phía Đông?',
-        options: [
-          'Các đặc khu kinh tế và khu chế xuất mở cửa thu hút vốn đầu tư, công nghệ nước ngoài.',
-          'Đóng cửa hoàn toàn thị trường không giao thương với thế giới.',
-          'Chỉ tập trung phát triển nông nghiệp tự cấp tự túc.',
-          'Chuyển toàn bộ nhà máy lên đỉnh dãy Hi-ma-lay-a.'
-        ],
-        answer: 0,
-        keywords: ['Cải cách mở cửa 1978', 'Đặc khu kinh tế ven biển', 'Thâm Quyến, Thượng Hải'],
-        hint: 'Tiêu biểu như Thâm Quyến, Chu Hải, Sán Đầu, Hạ Môn, Hải Nam và Phố Đông (Thượng Hải)!',
-        memory: 'Từ năm 1978, Trung Quốc thực hiện cải cách – mở cửa, xây dựng các ĐẶC KHU KINH TẾ ven biển miền Đông thu hút mạnh FDI và công nghệ, đưa Trung Quốc trở thành nền kinh tế lớn thứ 2 thế giới ("công xưởng thế giới").'
-      },
-      {
-        id: 'cn-6', subject: 'geo', semester: 'hk2', topic: 'geo_cn', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Chính sách "phát triển miền Tây" của Trung Quốc trong những thập kỉ gần đây chủ yếu nhằm mục tiêu nào?',
-        options: [
-          'Khai thác hiệu quả tài nguyên miền Tây và thu hẹp chênh lệch phát triển giữa miền Đông với miền Tây.',
-          'Di dời toàn bộ thủ đô Bắc Kinh sang hoang mạc Tác-la Ma-can.',
-          'Ngừng phát triển công nghiệp ở Thượng Hải và Quảng Châu.',
-          'Chuyển miền Tây thành vùng trồng lúa nước lớn nhất thế giới.'
-        ],
-        answer: 0,
-        keywords: ['Phát triển miền Tây', 'Thu hẹp chênh lệch Đông – Tây', 'Đường sắt Thanh Hải – Tây Tạng'],
-        hint: 'Miền Đông quá tải và giàu có hơn miền Tây rất nhiều, nên cần phát triển hạ tầng giao thông kéo miền Tây đi lên.',
-        memory: 'Để giảm khoảng cách giàu nghèo giữa hai miền, Trung Quốc đẩy mạnh chiến lược phát triển miền Tây: đầu tư đường sắt cao tốc/đường ống dẫn khí từ Tây sang Đông và xây dựng các trung tâm công nghiệp mới (Trùng Khánh, Thành Đô, Tây An).'
-      },
-
-      // -------------------- Ô-XTRÂY-LI-A & CỘNG HÒA NAM PHI (6 câu) --------------------
-      {
-        id: 'auza-1', subject: 'geo', semester: 'hk2', topic: 'geo_auza', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Điểm độc đáo nhất về lãnh thổ của Ô-xtrây-li-a so với tất cả các quốc gia khác trên thế giới là:',
-        options: [
-          'Là quốc gia duy nhất chiếm trọn cả một lục địa.',
-          'Là quốc gia duy nhất nằm hoàn toàn ở Bắc bán cầu.',
-          'Là quốc gia có diện tích nhỏ nhất châu Đại Dương.',
-          'Là quốc gia không tiếp giáp với bất kỳ đại dương nào.'
-        ],
-        answer: 0,
-        keywords: ['Ô-xtrây-li-a', 'Chiếm trọn 1 lục địa', 'Nam bán cầu'],
-        hint: 'Nằm hoàn toàn ở Nam bán cầu giữa Ấn Độ Dương và Thái Bình Dương!',
-        memory: 'Ô-xtrây-li-a là quốc gia DUY NHẤT trên thế giới chiếm trọn cả một lục địa (diện tích thứ 6 thế giới), có hệ sinh vật đặc hữu cực kì độc đáo (chuột túi kangaroo, gấu túi koala, bạch đàn...).'
-      },
-      {
-        id: 'auza-2', subject: 'geo', semester: 'hk2', topic: 'geo_auza', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Vì sao phần lớn diện tích nội địa và phía Tây của Ô-xtrây-li-a có khí hậu khô hạn, hình thành nhiều hoang mạc rộng lớn?',
-        options: [
-          'Chí tuyến Nam chạy ngang qua giữa lãnh thổ, kết hợp dãy Trường Sơn Ô-xtrây-li-a phía Đông chắn gió ẩm và dòng biển lạnh phía Tây.',
-          'Do nằm quá gần cực Nam bị băng tuyết bao phủ quanh năm.',
-          'Do mưa quá nhiều quanh năm làm rửa trôi hết đất đai.',
-          'Do có quá nhiều sông lớn chảy qua trung tâm lục địa.'
-        ],
-        answer: 0,
-        keywords: ['Chí tuyến Nam', 'Dãy Trường Sơn chắn gió ẩm', 'Khí hậu khô hạn – hoang mạc'],
-        hint: 'Vùng áp cao cận chí tuyến + núi cao chắn gió tín phong đông nam từ Thái Bình Dương!',
-        memory: 'Phần lớn nội địa Ô-xtrây-li-a khô hạn (hoang mạc) do: đường Chí tuyến Nam đi qua giữa lãnh thổ (áp cao khô), dãy núi phía Đông chắn gió ẩm từ Thái Bình Dương và dòng biển lạnh chảy ven bờ Tây.'
-      },
-      {
-        id: 'auza-3', subject: 'geo', semester: 'hk2', topic: 'geo_auza', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Mặt hàng xuất khẩu thế mạnh nổi tiếng toàn cầu của Ô-xtrây-li-a trong công nghiệp khai khoáng và nông nghiệp là:',
-        options: [
-          'Quặng sắt, than đá, bô-xít; len cừu, thịt bò và lúa mì.',
-          'Lúa gạo nước, cao su thiên nhiên và hạt tiêu.',
-          'Dầu cọ, cà phê vối và ca cao.',
-          'Gỗ rừng taiga và cá hồi Bắc Cực.'
-        ],
-        answer: 0,
-        keywords: ['Quặng sắt, than, bô-xít', 'Len cừu, lúa mì, thịt bò', 'Cường quốc xuất khẩu'],
-        hint: 'Ô-xtrây-li-a có số lượng cừu nhiều gấp nhiều lần dân số và là nhà cung cấp quặng sắt số 1 thế giới!',
-        memory: 'Ô-xtrây-li-a là cường quốc kinh tế phát triển cao: dẫn đầu thế giới về xuất khẩu quặng sắt, than đá, bô-xít, uranium; nông nghiệp trang trại hiện đại nổi tiếng về LEN CỪU, thịt bò, sữa và lúa mì.'
-      },
-      {
-        id: 'auza-4', subject: 'geo', semester: 'hk2', topic: 'geo_auza', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Cộng hòa Nam Phi nằm ở vị trí địa lí chiến lược nào của châu Phi?',
-        options: [
-          'Nằm ở cực nam châu Phi, nơi gặp nhau giữa Đại Tây Dương và Ấn Độ Dương (Mũi Hảo Vọng).',
-          'Nằm ở cực bắc châu Phi, giáp biển Địa Trung Hải.',
-          'Nằm sâu trong nội địa sa mạc Xa-ha-ra, không giáp biển.',
-          'Nằm trên đảo Ma-đa-gát-xca ở phía đông châu Phi.'
-        ],
-        answer: 0,
-        keywords: ['Cực nam châu Phi', 'Mũi Hảo Vọng', 'Đại Tây Dương – Ấn Độ Dương'],
-        hint: 'Tuyến hàng hải quốc tế quan trọng nối châu Âu với châu Á vòng qua mũi đất nổi tiếng này!',
-        memory: 'Cộng hòa Nam Phi nằm ở cực nam châu Phi, giáp cả Đại Tây Dương và Ấn Độ Dương (gắn với tuyến hàng hải quốc tế qua Mũi Hảo Vọng) → vị trí giao thương biển cực kì thuận lợi.'
-      },
-      {
-        id: 'auza-5', subject: 'geo', semester: 'hk2', topic: 'geo_auza', level: 'Nhận biết', source: 'SGK HK2',
-        q: 'Nguồn tài nguyên khoáng sản đặc biệt quý giá giúp Cộng hòa Nam Phi đứng hàng đầu thế giới là:',
-        options: [
-          'Vàng, kim cương, bạch kim (platin), crom và mangan.',
-          'Dầu mỏ và khí tự nhiên chiếm 70% thế giới.',
-          'Cao su tự nhiên và dầu cọ.',
-          'Gỗ lim nhiệt đới và thiếc phù sa.'
-        ],
-        answer: 0,
-        keywords: ['Vàng, kim cương, bạch kim', 'Crom, mangan', 'Khoáng sản số 1 châu Phi'],
-        hint: 'Thành phố Giô-han-ne-xbớc của Nam Phi được mệnh danh là "Thành phố Vàng"!',
-        memory: 'Cộng hòa Nam Phi cực kì giàu khoáng sản kim loại quý và quý hiếm: đứng hàng đầu thế giới về BẠCH KIM (platin), crom, mangan, vàng và kim cương — động lực lớn của ngành khai khoáng và xuất khẩu.'
-      },
-      {
-        id: 'auza-6', subject: 'geo', semester: 'hk2', topic: 'geo_auza', level: 'Thông hiểu', source: 'SGK HK2',
-        q: 'Nhận định nào sau đây ĐÚNG về vị thế kinh tế và xã hội của Cộng hòa Nam Phi trong khu vực châu Phi?',
-        options: [
-          'Là một trong những nền kinh tế phát triển và công nghiệp hóa hàng đầu châu Phi, nhưng vẫn đối mặt chênh lệch giàu nghèo và tỉ lệ thất nghiệp cao.',
-          'Là quốc gia thuần nông lạc hậu nhất châu Phi, hoàn toàn chưa có công nghiệp.',
-          'Không có tài nguyên khoáng sản nên chỉ sống bằng du lịch.',
-          'Dân số ít nhất châu Phi và thu nhập bình quân cao hơn cả Hoa Kỳ.'
-        ],
-        answer: 0,
-        keywords: ['Kinh tế phát triển hàng đầu châu Phi', 'Dịch vụ & Công nghiệp phát triển', 'Thách thức: bất bình đẳng'],
-        hint: 'Nam Phi là thành viên châu Phi duy nhất trong nhóm G20 và BRICS ban đầu, nhưng vẫn còn di sản bất bình đẳng xã hội.',
-        memory: 'Cộng hòa Nam Phi có nền kinh tế phát triển hàng đầu châu Phi (dịch vụ & công nghiệp chiếm tỉ trọng cao, hạ tầng tốt nhất lục địa), tuy nhiên vẫn phải giải quyết vấn đề thất nghiệp và chênh lệch giàu nghèo.'
-      }
-    ];
-
-    // =========================================================================
-    // NGÂN HÀNG 60 CÂU HỎI HÓA HỌC 11 (GDPT 2018 — 30 CÂU HK1 + 30 CÂU HK2)
-    // Biên soạn chuẩn từ Sổ tay Kiến thức Hóa học 11 (14 trang)
-    // =========================================================================
+    // GEO_HK2_BANK loaded from ./geo_hk2_data.js (1000 questions)
     const CHEM_BANK = [
       // ==================== HÓA 11 HK1 — CHƯƠNG 1: CÂN BẰNG, pH & CHUẨN ĐỘ ====================
       {
@@ -4609,6 +4221,7 @@ function renderGeoMascotSVG(mood = 'idle') {
     let game = null;
     let lastScreenBeforeOverlay = 'home';
     let notebookFilter = 'all';
+    let notebookLimit = 40;
     let resultFilter = 'all';
     let playersTab = 'rank';
     let pendingStartCustomIds = null;
@@ -4784,6 +4397,7 @@ function renderGeoMascotSVG(mood = 'idle') {
       config.subject = newSub;
       config.topicId = 'all';
       notebookFilter = 'all';
+      notebookLimit = 40;
       applySubjectAndSemesterUI();
     }
 
@@ -4792,6 +4406,7 @@ function renderGeoMascotSVG(mood = 'idle') {
       config.semester = newSem;
       config.topicId = 'all';
       notebookFilter = 'all';
+      notebookLimit = 40;
       applySubjectAndSemesterUI();
     }
 
@@ -5965,6 +5580,7 @@ function renderGeoMascotSVG(mood = 'idle') {
         btn.addEventListener('click', () => {
           SoundFX.pop();
           notebookFilter = btn.dataset.nb;
+          notebookLimit = 40;
           row.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           renderNotebook();
@@ -6018,7 +5634,9 @@ function renderGeoMascotSVG(mood = 'idle') {
         return;
       }
 
-      container.innerHTML = filtered.map(q => {
+      const visibleItems = filtered.slice(0, notebookLimit);
+      const remainCount = filtered.length - visibleItems.length;
+      container.innerHTML = visibleItems.map(q => {
         const meta = TOPIC_META[q.topic] || { name: 'Ôn tập 11', color: '#bae6fd' };
         const isSaved = progress.saved.has(q.id);
         const isWrong = progress.wrong.has(q.id);
@@ -6048,7 +5666,22 @@ function renderGeoMascotSVG(mood = 'idle') {
             </div>
           </article>
         `;
-      }).join('');
+      }).join('') + (remainCount > 0 ? `
+        <div class="col-span-full flex justify-center pt-2">
+          <button id="btn-nb-load-more" type="button" class="comic-btn bg-[#fde047] hover:bg-[#facc15] px-6 py-3 text-sm sm:text-base">
+            ➕ Xem thêm ${Math.min(40, remainCount)} thẻ ghi nhớ (còn ${remainCount} thẻ)
+          </button>
+        </div>
+      ` : '');
+
+      const loadMoreBtn = document.getElementById('btn-nb-load-more');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          SoundFX.pop();
+          notebookLimit += 40;
+          renderNotebook();
+        });
+      }
 
       container.querySelectorAll('.nb-star-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -6063,7 +5696,7 @@ function renderGeoMascotSVG(mood = 'idle') {
       });
     }
 
-    document.getElementById('nb-search').addEventListener('input', renderNotebook);
+    document.getElementById('nb-search').addEventListener('input', () => { notebookLimit = 40; renderNotebook(); });
 
     // =========================================================================
     // 12. TOP-LEVEL & MOBILE BOTTOM NAVIGATION WIRING
