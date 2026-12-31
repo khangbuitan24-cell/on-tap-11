@@ -1,13 +1,13 @@
 {
-  "name": "Ôn Tập Lớp 11 — Địa Lí & Hóa Học",
+  "name": "Ôn Tập Lớp 11 — Tết Nguyên Đán • Địa Lí & Hóa Học",
   "short_name": "Ôn Tập 11",
-  "description": "Ứng dụng trắc nghiệm hoạt hình Địa lí 11 & Hóa học 11 (Học kì 1 & Học kì 2) kèm Thẻ Ghi Nhớ Siêu Tốc, Sổ Tay & Bảng Vàng — chạy mượt cả khi Offline!",
+  "description": "Ứng dụng trắc nghiệm Địa lí 11 & Hóa học 11 chủ đề Tết Nguyên Đán truyền thống đỏ vàng với hoa mai, bánh chưng, pháo Tết và bao lì xì ghi nhớ — chạy mượt cả khi Offline!",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fffdf5",
-  "theme_color": "#38bdf8",
+  "background_color": "#7f1d1d",
+  "theme_color": "#b91c1c",
   "lang": "vi",
   "categories": ["education", "games"],
   "icons": [
