@@ -4,7 +4,7 @@
 // =========================================================================
 
 // -------------------------------------------------------------------------
-// 1. CÂU HỎI TRẮC NGHIỆM BỔ SUNG HÓA HỌC 11 — CUỐI KÌ 1 (65 CÂU MỚI)
+// 1. CÂU HỎI TRẮC NGHIỆM BỔ SUNG HÓA HỌC 11 — CUỐI KÌ 1 (150 CÂU — ĐÃ CỘNG THÊM 100 CÂU ÔN TẬP HK1)
 //    Bao gồm: Chương 1, Chương 2, Chương 3 và Chuyên đề Đồng phân mạch hở
 // -------------------------------------------------------------------------
 const CHEM_HK1_EXTRA_BANK = [
@@ -619,6 +619,1407 @@ const CHEM_HK1_EXTRA_BANK = [
     keywords: ['Chống viết trùng đồng phân', 'Tìm mạch chính dài nhất', 'Đối xứng trục & đánh số'],
     hint: 'Hai công thức vẽ khác hướng nhưng cùng mạch chính và cùng bộ chỉ số vị trí (cùng tên IUPAC) thực chất chỉ là 1 chất!',
     memory: 'Bí kíp 3 bước viết đồng phân mạch hở không sót – không trùng: (1) Tính độ bất bão hòa k → xác định loại nhóm chức/liên kết bội. (2) Giảm dần mạch C chính từ dài đến ngắn, chỉ gắn nhánh ở C giữa (không gắn đầu mạch). (3) Xét trục đối xứng khi gắn liên kết bội/nhóm chức và kiểm tra lại hóa trị IV của mọi nguyên tử C!'
+  },
+  // ==================== BỔ SUNG +100 CÂU ÔN TẬP HÓA HỌC 11 HK1 (NĂM MỚI 2027) ====================
+  {
+    id: 'chem-c1-23', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Khi một phản ứng thuận nghịch đã đạt đến trạng thái cân bằng hóa học, phát biểu nào sau đây là SAI?',
+    options: [
+      'Phản ứng thuận và phản ứng nghịch đều dừng lại hoàn toàn.',
+      'Tốc độ phản ứng thuận bằng tốc độ phản ứng nghịch (vt = vn ≠ 0).',
+      'Nồng độ của các chất tham gia và sản phẩm không thay đổi theo thời gian.',
+      'Cân bằng hóa học là một cân bằng động.'
+    ],
+    answer: 0,
+    keywords: ['Cân bằng động', 'vt = vn ≠ 0', 'Phản ứng không dừng lại'],
+    hint: 'Ở trạng thái cân bằng động, hai chiều phản ứng vẫn tiếp tục xảy ra với tốc độ bằng nhau.',
+    memory: 'Cân bằng hóa học là cân bằng ĐỘNG: phản ứng thuận và nghịch KHÔNG dừng lại mà diễn ra đồng thời với tốc độ bằng nhau (vt = vn), khiến nồng độ mọi chất giữ nguyên.'
+  },
+  {
+    id: 'chem-c1-24', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Vai trò của CHẤT XÚC TÁC đối với một phản ứng thuận nghịch là gì?',
+    options: [
+      'Làm tăng đồng thời tốc độ phản ứng thuận và nghịch như nhau, giúp hệ nhanh đạt cân bằng nhưng không làm chuyển dịch cân bằng.',
+      'Chỉ làm tăng tốc độ phản ứng thuận nên làm tăng hiệu suất sản phẩm.',
+      'Làm tăng giá trị hằng số cân bằng KC của phản ứng.',
+      'Làm chuyển dịch cân bằng theo chiều tỏa nhiệt.'
+    ],
+    answer: 0,
+    keywords: ['Chất xúc tác', 'Không làm dịch chuyển cân bằng', 'Nhanh đạt trạng thái cân bằng'],
+    hint: 'Xúc tác làm giảm năng lượng hoạt hóa cho cả hai chiều như nhau nên vị trí cân bằng giữ nguyên!',
+    memory: 'Chất xúc tác KHÔNG làm chuyển dịch cân bằng và KHÔNG làm thay đổi KC; nó chỉ làm tăng tốc độ cả 2 chiều như nhau để hệ mau đạt trạng thái cân bằng.'
+  },
+  {
+    id: 'chem-c1-25', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Cho phản ứng dị thể: C(s) + CO₂(g) ⇌ 2CO(g). Biểu thức hằng số cân bằng KC của phản ứng là:',
+    options: [
+      'KC = [CO]² / [CO₂].',
+      'KC = [CO]² / ([C]·[CO₂]).',
+      'KC = [CO] / [CO₂].',
+      'KC = ([C]·[CO₂]) / [CO]².'
+    ],
+    answer: 0,
+    keywords: ['Cân bằng dị thể', 'Bỏ chất rắn (s)', 'KC = [CO]² / [CO₂]'],
+    hint: 'Nồng độ của chất rắn nguyên chất C(s) là hằng số nên không đưa vào biểu thức KC!',
+    memory: 'Khi viết biểu thức KC: luôn lấy tích nồng độ sản phẩm (mũ hệ số) chia tích nồng độ chất tham gia (mũ hệ số), và BỎ QUA chất rắn (s) cũng như dung môi lỏng nguyên chất.'
+  },
+  {
+    id: 'chem-c1-26', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Xét cân bằng trong bình kín: 2NO₂(g, màu nâu đỏ) ⇌ N₂O₄(g, không màu), ΔrH°298 = −58 kJ. Khi ngâm bình chứa hỗn hợp khí vào cốc NƯỚC ĐÁ (hạ nhiệt độ), màu nâu đỏ trong bình thay đổi ra sao?',
+    options: [
+      'Nhạt màu dần vì cân bằng chuyển dịch theo chiều thuận (tỏa nhiệt) tạo thêm N₂O₄ không màu.',
+      'Đậm màu dần vì cân bằng chuyển dịch theo chiều nghịch tạo thêm NO₂.',
+      'Không đổi màu vì áp suất không đổi.',
+      'Chuyển sang màu xanh lam do tạo thành N₂O₃.'
+    ],
+    answer: 0,
+    keywords: ['2NO₂ (nâu đỏ) ⇌ N₂O₄ (không màu)', 'Hạ t° → chiều tỏa nhiệt', 'Màu nhạt dần'],
+    hint: 'ΔrH° < 0 nghĩa là chiều thuận tỏa nhiệt. Ngâm nước đá là hạ nhiệt độ → cân bằng dịch theo chiều tỏa nhiệt!',
+    memory: 'Thí nghiệm kinh điển SGK Hóa 11: 2NO₂ (nâu đỏ) ⇌ N₂O₄ (không màu), ΔrH° < 0. Ngâm nước đá (lạnh) → dịch thuận → màu NHẠT dần. Ngâm nước nóng → dịch nghịch → màu ĐẬM dần.'
+  },
+  {
+    id: 'chem-c1-27', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Cho cân bằng: PCl₅(g) ⇌ PCl₃(g) + Cl₂(g). Nếu TĂNG ÁP SUẤT chung của hệ (ở nhiệt độ không đổi), cân bằng sẽ chuyển dịch theo chiều nào?',
+    options: [
+      'Chiều nghịch (từ 2 mol khí sang 1 mol khí).',
+      'Chiều thuận (từ 1 mol khí sang 2 mol khí).',
+      'Không chuyển dịch vì đều là chất khí.',
+      'Chiều thuận rồi sau đó dừng hẳn.'
+    ],
+    answer: 0,
+    keywords: ['Tăng áp suất → giảm số mol khí', 'PCl₅ (1 mol) ⇌ PCl₃ + Cl₂ (2 mol)', 'Chiều nghịch'],
+    hint: 'Tăng áp suất luôn làm cân bằng dịch chuyển theo chiều làm GIẢM số mol phân tử khí!',
+    memory: 'Nguyên lí Le Chatelier về áp suất: Tăng P → dịch về phía ÍT mol khí hơn; Giảm P → dịch về phía NHIỀU mol khí hơn. Ở đây vế trái có 1 mol khí < vế phải 2 mol khí → tăng P dịch chiều nghịch.'
+  },
+  {
+    id: 'chem-c1-28', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong phản ứng sản xuất vôi sống: CaCO₃(s) ⇌ CaO(s) + CO₂(g), ΔrH°298 = +179,2 kJ. Để thu được nhiều CaO hơn (cân bằng dịch theo chiều thuận), người ta cần thực hiện biện pháp nào?',
+    options: [
+      'Nung ở nhiệt độ cao và liên tục dẫn khí CO₂ thoát ra ngoài.',
+      'Hạ nhiệt độ lò nung và nén thêm khí CO₂ vào lò.',
+      'Tăng áp suất khí CO₂ và thêm thật nhiều chất xúc tác.',
+      'Đậy kín hoàn toàn lò nung ở nhiệt độ phòng.'
+    ],
+    answer: 0,
+    keywords: ['Nung vôi thu nhiệt (ΔrH° > 0)', 'Tăng t° → dịch thuận', 'Giảm [CO₂] → dịch thuận'],
+    hint: 'Phản ứng thuận thu nhiệt (ΔrH° > 0) và sinh ra khí CO₂. Làm thế nào để đẩy cân bằng sang phải?',
+    memory: 'CaCO₃ ⇌ CaO + CO₂ (ΔrH° > 0): tăng nhiệt độ (dịch chiều thu nhiệt = chiều thuận) và hút/thổi khí CO₂ ra ngoài (giảm nồng độ sản phẩm → dịch thuận) giúp nung vôi đạt hiệu suất cao.'
+  },
+  {
+    id: 'chem-c1-29', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Cho cân bằng: CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g). Ở nhiệt độ T, nồng độ lúc cân bằng là [CO] = 0,2 M; [H₂O] = 0,5 M; [CO₂] = 0,4 M; [H₂] = 0,4 M. Giá trị KC ở nhiệt độ T là:',
+    options: [
+      '1,6.',
+      '0,625.',
+      '0,8.',
+      '3,2.'
+    ],
+    answer: 0,
+    keywords: ['KC = ([CO₂]·[H₂])/([CO]·[H₂O])', '(0,4 × 0,4)/(0,2 × 0,5)', 'KC = 1,6'],
+    hint: 'Thay trực tiếp các nồng độ cân bằng vào biểu thức KC = ([CO₂]·[H₂]) / ([CO]·[H₂O]).',
+    memory: 'KC = (0,4 × 0,4) / (0,2 × 0,5) = 0,16 / 0,10 = 1,6. Chú ý kiểm tra hệ số phương trình đều bằng 1.'
+  },
+  {
+    id: 'chem-c1-30', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Xét phản ứng: H₂(g) + I₂(g) ⇌ 2HI(g). Ban đầu cho vào bình kín [H₂] = 1,0 M và [I₂] = 1,0 M. Khi đạt cân bằng, nồng độ [HI] = 1,6 M. Giá trị hằng số cân bằng KC của phản ứng ở nhiệt độ này là:',
+    options: [
+      '64.',
+      '16.',
+      '8.',
+      '32.'
+    ],
+    answer: 0,
+    keywords: ['Bảng Ban đầu – Phản ứng – Cân bằng', '[H₂]cb = [I₂]cb = 0,2 M', 'KC = 1,6² / (0,2 × 0,2) = 64'],
+    hint: 'Tạo ra 1,6 M HI thì lượng H₂ và I₂ đã phản ứng mỗi chất là 1,6 / 2 = 0,8 M → còn lại 0,2 M!',
+    memory: 'Lập bảng 3 dòng: Tạo 1,6 M HI ⇒ phản ứng 0,8 M H₂ và 0,8 M I₂ ⇒ lúc cân bằng [H₂] = [I₂] = 1,0 − 0,8 = 0,2 M. Vậy KC = (1,6)² / (0,2 × 0,2) = 2,56 / 0,04 = 64.'
+  },
+  {
+    id: 'chem-c1-31', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Xét cân bằng: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g). Ở nhiệt độ T, nồng độ ban đầu [SO₂] = 0,8 M; [O₂] = 0,6 M. Khi cân bằng có 50% lượng SO₂ đã phản ứng. Nồng độ cân bằng của [SO₂], [O₂], [SO₃] lần lượt là:',
+    options: [
+      '0,4 M; 0,4 M; 0,4 M.',
+      '0,4 M; 0,2 M; 0,4 M.',
+      '0,4 M; 0,4 M; 0,8 M.',
+      '0,4 M; 0,3 M; 0,4 M.'
+    ],
+    answer: 0,
+    keywords: ['50% SO₂ phản ứng = 0,4 M', 'O₂ phản ứng = 0,2 M', 'Tỉ lệ 2 : 1 : 2'],
+    hint: '50% của 0,8 M là 0,4 M SO₂ phản ứng. Theo hệ số 2 : 1 : 2 thì O₂ phản ứng 0,2 M và SO₃ sinh ra 0,4 M!',
+    memory: 'Theo tỉ lệ mol 2SO₂ : 1O₂ : 2SO₃: Δ[SO₂] = 0,4 M ⇒ Δ[O₂] = 0,2 M, Δ[SO₃] = 0,4 M. Lúc cân bằng: [SO₂] = 0,8 − 0,4 = 0,4 M; [O₂] = 0,6 − 0,2 = 0,4 M; [SO₃] = 0,4 M.'
+  },
+  {
+    id: 'chem-c1-32', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Phương trình điện li nào sau đây được viết ĐÚNG?',
+    options: [
+      'CH₃COOH ⇌ CH₃COO⁻ + H⁺.',
+      'Na₂SO₄ ⇌ 2Na⁺ + SO₄²⁻.',
+      'HCl ⇌ H⁺ + Cl⁻.',
+      'HF → H⁺ + F⁻.'
+    ],
+    answer: 0,
+    keywords: ['Điện li yếu dùng ⇌', 'Điện li mạnh dùng →', 'CH₃COOH là acid yếu'],
+    hint: 'Nhớ quy tắc mũi tên: chất điện li mạnh dùng (→), chất điện li yếu dùng (⇌)!',
+    memory: 'CH₃COOH và HF là acid yếu phải dùng mũi tên ⇌; còn Na₂SO₄ và HCl là chất điện li mạnh phải dùng mũi tên một chiều →.'
+  },
+  {
+    id: 'chem-c1-33', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Hòa tan 0,1 mol Al₂(SO₄)₃ vào nước thu được 500 mL dung dịch (coi muối điện li hoàn toàn). Nồng độ mol của ion Al³⁺ và SO₄²⁻ trong dung dịch lần lượt là:',
+    options: [
+      '0,4 M và 0,6 M.',
+      '0,2 M và 0,3 M.',
+      '0,2 M và 0,6 M.',
+      '0,4 M và 0,2 M.'
+    ],
+    answer: 0,
+    keywords: ['CM = 0,1 / 0,5 = 0,2 M', 'Al₂(SO₄)₃ → 2Al³⁺ + 3SO₄²⁻', '[Al³⁺] = 0,4 M; [SO₄²⁻] = 0,6 M'],
+    hint: 'Tính CM của Al₂(SO₄)₃ trước (0,1 / 0,5 = 0,2 M), sau đó nhân lần lượt với 2 và 3!',
+    memory: 'CM(Al₂(SO₄)₃) = 0,1 / 0,5 = 0,2 M. Vì Al₂(SO₄)₃ → 2Al³⁺ + 3SO₄²⁻ nên [Al³⁺] = 2 × 0,2 = 0,4 M và [SO₄²⁻] = 3 × 0,2 = 0,6 M.'
+  },
+  {
+    id: 'chem-c1-34', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Một dung dịch chứa 0,2 mol Na⁺; 0,1 mol Mg²⁺; 0,1 mol Cl⁻ và x mol SO₄²⁻. Theo định luật bảo toàn điện tích, giá trị của x là:',
+    options: [
+      '0,15 mol.',
+      '0,30 mol.',
+      '0,20 mol.',
+      '0,10 mol.'
+    ],
+    answer: 0,
+    keywords: ['Bảo toàn điện tích', 'Σn(+) = Σn(−)', '0,2×1 + 0,1×2 = 0,1×1 + 2x'],
+    hint: 'Tổng số mol điện tích dương = tổng số mol điện tích âm: 0,2·1 + 0,1·2 = 0,1·1 + x·2.',
+    memory: 'Bảo toàn điện tích: 0,2×1 + 0,1×2 = 0,1×1 + 2x ⇒ 0,4 = 0,1 + 2x ⇒ 2x = 0,3 ⇒ x = 0,15 mol.'
+  },
+  {
+    id: 'chem-c1-35', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Theo thuyết Brønsted – Lowry, khái niệm nào sau đây ĐÚNG về acid và base?',
+    options: [
+      'Acid là chất cho proton (H⁺), base là chất nhận proton (H⁺).',
+      'Acid là chất nhận proton (H⁺), base là chất cho proton (H⁺).',
+      'Acid chỉ là chất phân li ra H⁺ trong nước, base chỉ là chất có sẵn nhóm OH.',
+      'Acid là chất nhường electron, base là chất nhận electron.'
+    ],
+    answer: 0,
+    keywords: ['Thuyết Brønsted – Lowry', 'Acid cho H⁺', 'Base nhận H⁺'],
+    hint: 'Câu thần chú ngắn gọn: "Acid CHO H⁺ – Base NHẬN H⁺"!',
+    memory: 'Thuyết Brønsted – Lowry tổng quát hơn thuyết Arrhenius: Acid là chất/ion NHƯỜNG proton (H⁺), Base là chất/ion NHẬN proton (H⁺). Giải thích được tính base của NH₃, CO₃²⁻...'
+  },
+  {
+    id: 'chem-c1-36', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong phản ứng thuận nghịch: CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻. Theo thuyết Brønsted – Lowry, ở chiều thuận vai trò của CO₃²⁻ và H₂O lần lượt là:',
+    options: [
+      'Base và acid.',
+      'Acid và base.',
+      'Cả hai đều là acid.',
+      'Chất oxi hóa và chất khử.'
+    ],
+    answer: 0,
+    keywords: ['CO₃²⁻ nhận H⁺ → base', 'H₂O nhường H⁺ → acid', 'Thủy phân anion gốc acid yếu'],
+    hint: 'Quan sát xem chất nào nhận thêm 1 H⁺ (CO₃²⁻ → HCO₃⁻) và chất nào mất đi 1 H⁺ (H₂O → OH⁻)!',
+    memory: 'CO₃²⁻ nhận H⁺ để thành HCO₃⁻ nên CO₃²⁻ là BASE; H₂O nhường H⁺ để thành OH⁻ nên H₂O là ACID. Đó cũng là lí do dung dịch Na₂CO₃ có môi trường kiềm (pH > 7).'
+  },
+  {
+    id: 'chem-c1-37', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong phản ứng: NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺. Theo thuyết Brønsted – Lowry, cặp acid – base liên hợp trong phản ứng là:',
+    options: [
+      'NH₄⁺ / NH₃ và H₃O⁺ / H₂O.',
+      'NH₄⁺ / H₂O và NH₃ / H₃O⁺.',
+      'NH₄⁺ / H₃O⁺ và NH₃ / H₂O.',
+      'Không có cặp acid – base liên hợp.'
+    ],
+    answer: 0,
+    keywords: ['Cặp acid – base liên hợp', 'Hơn kém nhau 1 H⁺', 'NH₄⁺ / NH₃ và H₃O⁺ / H₂O'],
+    hint: 'Một cặp acid – base liên hợp gồm hai tiểu phân hơn kém nhau đúng 1 proton H⁺!',
+    memory: 'Acid liên hợp luôn có nhiều hơn base liên hợp đúng 1 ion H⁺: NH₄⁺ (acid) ↔ NH₃ (base) và H₃O⁺ (acid) ↔ H₂O (base).'
+  },
+  {
+    id: 'chem-c1-38', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong nước tinh khiết ở 25°C, tích số ion của nước Kw = [H⁺]·[OH⁻] có giá trị bằng:',
+    options: [
+      '1,0 × 10⁻¹⁴.',
+      '1,0 × 10⁻⁷.',
+      '14.',
+      '7.'
+    ],
+    answer: 0,
+    keywords: ['Tích số ion của nước', 'Kw = [H⁺][OH⁻] = 10⁻¹⁴ ở 25°C', 'pH + pOH = 14'],
+    hint: 'Trong nước nguyên chất ở 25°C, [H⁺] = [OH⁻] = 10⁻⁷ M, nhân lại ra bao nhiêu?',
+    memory: 'Ở 25°C: Kw = [H⁺]·[OH⁻] = 10⁻⁷ × 10⁻⁷ = 10⁻¹⁴ ⇒ pH + pOH = 14 cho mọi dung dịch loãng ở 25°C.'
+  },
+  {
+    id: 'chem-c1-39', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Dung dịch có môi trường trung tính ở 25°C thỏa mãn điều kiện nào sau đây?',
+    options: [
+      '[H⁺] = [OH⁻] = 10⁻⁷ M (pH = 7).',
+      '[H⁺] > 10⁻⁷ M (pH < 7).',
+      '[H⁺] < 10⁻⁷ M (pH > 7).',
+      '[H⁺] = 0 M và [OH⁻] = 0 M.'
+    ],
+    answer: 0,
+    keywords: ['Môi trường trung tính', 'pH = 7', '[H⁺] = [OH⁻] = 10⁻⁷ M'],
+    hint: 'Trong môi trường trung tính ở 25°C, nồng độ H⁺ và OH⁻ bằng nhau và cùng bằng 10⁻⁷ M.',
+    memory: 'Ở 25°C: pH < 7 là môi trường acid ([H⁺] > 10⁻⁷ M); pH = 7 là trung tính ([H⁺] = [OH⁻] = 10⁻⁷ M); pH > 7 là base ([H⁺] < 10⁻⁷ M).'
+  },
+  {
+    id: 'chem-c1-40', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Dung dịch H₂SO₄ nồng độ 0,0005 M (coi điện li hoàn toàn cả 2 nấc) có giá trị pH bằng bao nhiêu?',
+    options: [
+      'pH = 3.',
+      'pH = 3,3.',
+      'pH = 4.',
+      'pH = 11.'
+    ],
+    answer: 0,
+    keywords: ['H₂SO₄ → 2H⁺ + SO₄²⁻', '[H⁺] = 2 × 0,0005 = 10⁻³ M', 'pH = 3'],
+    hint: 'Nhớ nhân hệ số 2 cho H₂SO₄: [H⁺] = 2 × 0,0005 = 0,001 = 10⁻³ M!',
+    memory: 'H₂SO₄ điện li 2 H⁺ ⇒ [H⁺] = 2 × 0,0005 = 0,001 = 10⁻³ M ⇒ pH = −lg(10⁻³) = 3.'
+  },
+  {
+    id: 'chem-c1-41', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Khi pha loãng 100 lần một dung dịch NaOH có pH = 13 bằng nước cất, giá trị pH của dung dịch thu được là:',
+    options: [
+      'pH = 11.',
+      'pH = 12.',
+      'pH = 10.',
+      'pH = 13.'
+    ],
+    answer: 0,
+    keywords: ['Pha loãng base 100 = 10² lần', 'pH base giảm đi 2 đơn vị', '13 − 2 = 11'],
+    hint: 'Pha loãng base mạnh 10ⁿ lần thì [OH⁻] giảm 10ⁿ lần → pOH tăng n → pH GIẢM n đơn vị!',
+    memory: 'Mẹo pha loãng cực nhanh: Pha loãng 10ⁿ lần ⇒ Acid mạnh: pH TĂNG thêm n (nhưng < 7); Base mạnh: pH GIẢM đi n (nhưng > 7). Ở đây 100 = 10² ⇒ pH = 13 − 2 = 11.'
+  },
+  {
+    id: 'chem-c1-42', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Trộn 100 mL dung dịch HCl 0,12 M với 100 mL dung dịch NaOH 0,10 M. Giá trị pH của dung dịch thu được sau khi trộn là:',
+    options: [
+      'pH = 2.',
+      'pH = 1.',
+      'pH = 12.',
+      'pH = 7.'
+    ],
+    answer: 0,
+    keywords: ['nH⁺ = 0,012; nOH⁻ = 0,010', 'nH⁺ dư = 0,002 mol', '[H⁺] = 0,002 / 0,2 = 0,01 M → pH = 2'],
+    hint: 'Tính n(H⁺) dư = 0,012 − 0,010 = 0,002 mol, rồi chia cho TỔNG thể tích 0,2 L!',
+    memory: 'n(H⁺) = 0,012 mol; n(OH⁻) = 0,010 mol ⇒ H⁺ dư 0,002 mol. Tổng V = 0,1 + 0,1 = 0,2 L ⇒ [H⁺] = 0,002 / 0,2 = 0,01 = 10⁻² M ⇒ pH = 2.'
+  },
+  {
+    id: 'chem-c1-43', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Trộn 200 mL dung dịch NaOH 0,015 M với 300 mL dung dịch HCl 0,010 M. Giá trị pH của dung dịch sau phản ứng là:',
+    options: [
+      'pH = 7.',
+      'pH = 2.',
+      'pH = 12.',
+      'pH = 11.'
+    ],
+    answer: 0,
+    keywords: ['nOH⁻ = 0,2 × 0,015 = 0,003 mol', 'nH⁺ = 0,3 × 0,010 = 0,003 mol', 'Trung hòa vừa đủ → pH = 7'],
+    hint: 'So sánh n(OH⁻) = 0,2 × 0,015 và n(H⁺) = 0,3 × 0,010!',
+    memory: 'n(OH⁻) = 0,003 mol = n(H⁺) = 0,003 mol ⇒ phản ứng trung hòa vừa đủ tạo dung dịch NaCl trung tính có pH = 7.'
+  },
+  {
+    id: 'chem-c1-44', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'So sánh giá trị pH của 2 dung dịch có cùng nồng độ 0,1 M là HCl (pH₁) và CH₃COOH (pH₂). Nhận xét nào sau đây ĐÚNG?',
+    options: [
+      'pH₁ = 1 < pH₂ < 7 (do CH₃COOH là acid yếu, chỉ điện li một phần).',
+      'pH₁ = pH₂ = 1 (vì cùng có 1 nguyên tử H linh động).',
+      'pH₁ > pH₂ > 7.',
+      'pH₂ = 1 < pH₁.'
+    ],
+    answer: 0,
+    keywords: ['Acid mạnh vs acid yếu cùng CM', '[H⁺](CH₃COOH) < 0,1 M', 'pH(HCl) < pH(CH₃COOH)'],
+    hint: 'Acid yếu điện li không hoàn toàn nên [H⁺] nhỏ hơn nồng độ ban đầu 0,1 M → pH lớn hơn 1!',
+    memory: 'Cùng nồng độ 0,1 M: HCl điện li hoàn toàn nên [H⁺] = 0,1 M ⇒ pH₁ = 1; còn CH₃COOH điện li một phần nên [H⁺] < 0,1 M ⇒ 1 < pH₂ < 7.'
+  },
+  {
+    id: 'chem-c1-45', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Dãy dung dịch muối nào sau đây ĐỀU có môi trường trung tính (pH ≈ 7), không làm đổi màu quỳ tím?',
+    options: [
+      'NaCl, KNO₃, Na₂SO₄, BaCl₂.',
+      'Na₂CO₃, CH₃COONa, K₂S, Na₃PO₄.',
+      'NH₄Cl, FeCl₃, Al(NO₃)₃, CuSO₄.',
+      'NaCl, Na₂CO₃, NH₄Cl, K₂SO₄.'
+    ],
+    answer: 0,
+    keywords: ['Muối của acid mạnh + base mạnh', 'Không bị thủy phân', 'pH = 7'],
+    hint: 'Muối tạo từ cation của base mạnh (Na⁺, K⁺, Ba²⁺, Ca²⁺) và anion của acid mạnh (Cl⁻, NO₃⁻, SO₄²⁻) không bị thủy phân!',
+    memory: 'Quy tắc môi trường muối: Mạnh + Mạnh → pH = 7 (NaCl, KNO₃, Na₂SO₄); Base mạnh + Acid yếu → pH > 7 (Na₂CO₃, CH₃COONa); Base yếu + Acid mạnh → pH < 7 (NH₄Cl, AlCl₃, FeCl₃, CuSO₄).'
+  },
+  {
+    id: 'chem-c1-46', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Để khử chua cho đất trồng trọt có độ pH thấp (pH khoảng 4,5–5,0), nông dân thường bón chất nào sau đây?',
+    options: [
+      'Vôi sống (CaO), vôi tôi (Ca(OH)₂) hoặc bột đá vôi (CaCO₃).',
+      'Phân đạm ammonium sulfate (NH₄)₂SO₄.',
+      'Dung dịch sulfuric acid loãng H₂SO₄.',
+      'Muối ăn sodium chloride NaCl.'
+    ],
+    answer: 0,
+    keywords: ['Khử chua đất (pH thấp)', 'Bón vôi CaO / Ca(OH)₂ / CaCO₃', 'Trung hòa H⁺'],
+    hint: 'Đất chua chứa dư ion H⁺ (acid), cần bón chất có tính base để trung hòa!',
+    memory: 'Vôi (CaO, Ca(OH)₂) hoặc bột đá vôi (CaCO₃) giúp trung hòa acid dư trong đất chua, nâng pH lên mức thích hợp (6,0–7,0) cho cây trồng.'
+  },
+  {
+    id: 'chem-c1-47', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Dịch vị dạ dày của người chứa HCl giúp tiêu hóa thức ăn, có khoảng pH tự nhiên là bao nhiêu và thuốc kháng acid thường chứa thành phần nào?',
+    options: [
+      'pH ≈ 1,5 – 3,5; thuốc kháng acid thường chứa NaHCO₃, Mg(OH)₂ hoặc Al(OH)₃.',
+      'pH ≈ 8,0 – 9,5; thuốc kháng acid chứa H₂SO₄ loãng.',
+      'pH ≈ 7,35 – 7,45; thuốc kháng acid chứa NaOH đặc.',
+      'pH ≈ 11,0 – 12,0; thuốc kháng acid chứa CH₃COOH.'
+    ],
+    answer: 0,
+    keywords: ['Dịch vị dạ dày pH 1,5–3,5', 'Thuốc kháng acid: NaHCO₃, Mg(OH)₂, Al(OH)₃'],
+    hint: 'Dạ dày có môi trường acid mạnh (pH thấp); thuốc giảm đau dạ dày dùng base yếu/muối an toàn để trung hòa bớt HCl dư.',
+    memory: 'Mốc pH sinh học hay gặp trong đề: Dịch vị dạ dày pH ≈ 1,5–3,5; Máu người pH ≈ 7,35–7,45. Thuốc kháng acid dùng NaHCO₃, Mg(OH)₂, Al(OH)₃ (tuyệt đối không uống NaOH/KOH).'
+  },
+  {
+    id: 'chem-c1-48', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Trong phương pháp chuẩn độ acid – base, dụng cụ thủy tinh hình ống dài có vạch chia chính xác và khóa vặn phía dưới dùng để nhỏ từng giọt dung dịch chuẩn là:',
+    options: [
+      'Burette.',
+      'Bình tam giác (Erlenmeyer).',
+      'Ống đong chia vạch thô.',
+      'Phễu chiết.'
+    ],
+    answer: 0,
+    keywords: ['Dụng cụ chuẩn độ', 'Burette (khóa nhỏ giọt)', 'Pipette hút thể tích chính xác'],
+    hint: 'Dung dịch đã biết nồng độ (dung dịch chuẩn) được rót vào ống có khóa nhỏ giọt phía trên bình tam giác.',
+    memory: 'Bộ 3 dụng cụ chuẩn độ kinh điển: Burette (chứa dung dịch chuẩn, nhỏ từng giọt), Pipette (hút chính xác thể tích dung dịch cần xác định), Bình tam giác (chứa dung dịch cần chuẩn độ + vài giọt chỉ thị).'
+  },
+  {
+    id: 'chem-c1-49', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Chuẩn độ 20,0 mL dung dịch HCl chưa biết nồng độ bằng dung dịch NaOH 0,10 M. Thể tích dung dịch NaOH tiêu tốn trung bình sau 3 lần chuẩn độ là 15,0 mL. Nồng độ mol của dung dịch HCl là:',
+    options: [
+      '0,075 M.',
+      '0,150 M.',
+      '0,133 M.',
+      '0,050 M.'
+    ],
+    answer: 0,
+    keywords: ['Chuẩn độ 1:1', 'C(HCl)·V(HCl) = C(NaOH)·V(NaOH)', '0,10 × 15 / 20 = 0,075 M'],
+    hint: 'Vì HCl + NaOH → NaCl + H₂O (tỉ lệ 1:1), ta có C₁·V₁ = C₂·V₂!',
+    memory: 'C(HCl) = (C(NaOH) × V(NaOH)) / V(HCl) = (0,10 × 15,0) / 20,0 = 0,075 M.'
+  },
+  {
+    id: 'chem-c1-50', subject: 'chem', semester: 'hk1', topic: 'chem_c1', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Nhỏ vài giọt chất chỉ thị phenolphthalein vào từng ống nghiệm chứa dung dịch: (1) NaOH; (2) NH₃; (3) HCl; (4) Na₂CO₃; (5) NaCl. Số dung dịch chuyển sang màu HỒNG là:',
+    options: [
+      '3 dung dịch (NaOH, NH₃, Na₂CO₃).',
+      '2 dung dịch (NaOH, NH₃).',
+      '1 dung dịch (NaOH).',
+      '4 dung dịch (NaOH, NH₃, Na₂CO₃, NaCl).'
+    ],
+    answer: 0,
+    keywords: ['Phenolphthalein hóa hồng ở pH > 8,2', 'NaOH, NH₃, Na₂CO₃ đều có môi trường base'],
+    hint: 'Nhớ rằng muối Na₂CO₃ bị thủy phân tạo môi trường kiềm (pH > 7) nên cũng làm phenolphthalein hóa hồng!',
+    memory: 'NaOH (base mạnh), NH₃ (base yếu) và Na₂CO₃ (muối thủy phân tạo OH⁻) đều có môi trường kiềm làm phenolphthalein hóa hồng; HCl và NaCl không làm đổi màu phenolphthalein.'
+  },
+  {
+    id: 'chem-c2-23', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Cấu tạo phân tử khí nitrogen (N₂) gồm loại liên kết nào và có năng lượng liên kết (Eb) xấp xỉ bao nhiêu?',
+    options: [
+      'Một liên kết ba N≡N (gồm 1 liên kết σ và 2 liên kết π), Eb ≈ 945 kJ/mol.',
+      'Một liên kết đôi N=N (gồm 1 liên kết σ và 1 liên kết π), Eb ≈ 498 kJ/mol.',
+      'Một liên kết đơn N–N rất yếu, Eb ≈ 160 kJ/mol.',
+      'Liên kết ion giữa N³⁺ và N³⁻.'
+    ],
+    answer: 0,
+    keywords: ['Liên kết ba N≡N', '1σ + 2π', 'Eb = 945 kJ/mol'],
+    hint: 'Nguyên tử N (nhóm VA) có 5e lớp ngoài cùng, cần góp chung 3 cặp electron để đạt bát tử!',
+    memory: 'Phân tử N≡N có liên kết ba cực bền (1σ + 2π, Eb ≈ 945 kJ/mol) nên rất trơ ở nhiệt độ thường, chỉ phản ứng ở nhiệt độ cao hoặc có xúc tác/tia lửa điện.'
+  },
+  {
+    id: 'chem-c2-24', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Ứng dụng nào sau đây của khí N₂ lỏng (nhiệt độ sôi −196°C) và khí N₂ dựa trên tính trơ hóa học & nhiệt độ sôi rất thấp?',
+    options: [
+      'Bảo quản mẫu sinh học (máu, tế bào, phôi), làm môi trường trơ đóng gói thực phẩm chống ôi thiu và bơm lốp xe.',
+      'Dùng làm chất duy trì sự cháy trong tên lửa đẩy.',
+      'Dùng để khử trùng nước uống sinh hoạt thay cho chlorine.',
+      'Dùng để hòa tan đá vôi trong sản xuất xi măng.'
+    ],
+    answer: 0,
+    keywords: ['N₂ lỏng (−196°C)', 'Bảo quản mẫu sinh học', 'Môi trường trơ đóng gói thực phẩm'],
+    hint: 'Trong túi bim bim (snack) người ta bơm khí N₂ để chống giập và chống oxi hóa dầu mỡ!',
+    memory: 'Ứng dụng thực tiễn của N₂: tổng hợp NH₃ (sản xuất phân đạm, HNO₃), tạo bầu khí quyển trơ bảo quản thực phẩm/luyện kim/chống cháy nổ, và N₂ lỏng (−196°C) bảo quản tế bào/mẫu sinh học.'
+  },
+  {
+    id: 'chem-c2-25', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Các số oxi hóa phổ biến của nguyên tố nitrogen trong các hợp chất NH₃, N₂, NO, NO₂, HNO₃ lần lượt là:',
+    options: [
+      '−3; 0; +2; +4; +5.',
+      '+3; 0; +2; +4; +5.',
+      '−3; 0; +1; +3; +5.',
+      '−3; +1; +2; +4; +6.'
+    ],
+    answer: 0,
+    keywords: ['Số oxi hóa của N: −3 đến +5', 'NH₃ (−3), NO (+2), NO₂ (+4), HNO₃ (+5)'],
+    hint: 'Tính nhẩm nhanh với H = +1 và O = −2: tổng số oxi hóa trong phân tử trung hòa bằng 0!',
+    memory: 'Nitrogen (nhóm VA) có đầy đủ bậc oxi hóa từ −3 đến +5: NH₃ (−3), N₂ (0), N₂O (+1), NO (+2), HNO₂ (+3), NO₂ (+4), HNO₃ (+5). Vì N₂ ở mức 0 trung gian nên vừa có tính oxi hóa vừa có tính khử.'
+  },
+  {
+    id: 'chem-c2-26', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong công nghiệp, quy trình Haber – Bosch tổng hợp ammonia (N₂ + 3H₂ ⇌ 2NH₃, ΔrH°298 = −91,8 kJ) thường được thực hiện ở điều kiện thực tế tối ưu nào?',
+    options: [
+      'Nhiệt độ 400–450°C, áp suất khoảng 200 bar, xúc tác bột sắt (Fe).',
+      'Nhiệt độ phòng 25°C, áp suất 1 bar, không cần xúc tác.',
+      'Nhiệt độ 3000°C, áp suất 0,1 bar, xúc tác V₂O₅.',
+      'Nhiệt độ 100°C, áp suất 1 bar, xúc tác H₂SO₄ đặc.'
+    ],
+    answer: 0,
+    keywords: ['Quy trình Haber – Bosch', '400–450°C, ~200 bar', 'Xúc tác Fe'],
+    hint: 'Phản ứng tỏa nhiệt nên không chọn nhiệt độ quá cao, nhưng cần 400–450°C + xúc tác Fe để tốc độ đủ nhanh!',
+    memory: 'Điều kiện Haber – Bosch chuẩn SGK GDPT 2018: t° = 400–450°C (cân bằng giữa tốc độ & hiệu suất), P ≈ 200 bar (tăng P dịch chiều thuận giảm số mol khí), xúc tác Fe.'
+  },
+  {
+    id: 'chem-c2-27', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Thí nghiệm úp bình cầu chứa đầy khí NH₃ khô vào chậu nước có pha vài giọt phenolphthalein thấy nước phun mạnh vào bình như đài phun nước và chuyển sang màu HỒNG. Thí nghiệm này chứng minh điều gì?',
+    options: [
+      'Khí NH₃ tan rất nhiều trong nước (gây giảm áp suất trong bình) và dung dịch NH₃ có tính base.',
+      'Khí NH₃ rất ít tan trong nước và có tính acid mạnh.',
+      'Khí NH₃ nặng hơn không khí và có tính oxi hóa mạnh.',
+      'Khí NH₃ phản ứng nổ với phenolphthalein.'
+    ],
+    answer: 0,
+    keywords: ['Thí nghiệm phun nước NH₃', 'Tan rất nhiều trong nước', 'Tính base → màu hồng'],
+    hint: 'Nước bị hút mạnh lên bình do khí tan nhanh tạo chân không; màu hồng của phenolphthalein chứng tỏ môi trường gì?',
+    memory: 'Thí nghiệm đài phun nước màu hồng chứng minh đồng thời 2 tính chất của NH₃: (1) tan cực tốt trong nước (~700 L khí / 1 L nước) nhờ liên kết hydrogen và (2) dung dịch có tính base yếu (OH⁻ làm phenolphthalein hóa hồng).'
+  },
+  {
+    id: 'chem-c2-28', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Khi đưa hai đũa thủy tinh, một đũa nhúng dung dịch NH₃ đặc và một đũa nhúng dung dịch HCl đặc lại gần nhau, hiện tượng quan sát được là:',
+    options: [
+      'Xuất hiện đám khói trắng dày đặc do tạo thành các tinh thể muối NH₄Cl rất nhỏ.',
+      'Xuất hiện khí màu nâu đỏ bay ra mạnh.',
+      'Có tiếng nổ lớn và ngọn lửa màu xanh.',
+      'Không có hiện tượng gì xảy ra.'
+    ],
+    answer: 0,
+    keywords: ['NH₃(g) + HCl(g) → NH₄Cl(s)', 'Khói trắng NH₄Cl', 'Tính base của NH₃'],
+    hint: 'NH₃ và HCl đặc đều dễ bay hơi, gặp nhau tạo ngay muối ammonium chloride dạng hạt rắn mịn!',
+    memory: 'NH₃(g) + HCl(g) → NH₄Cl(s, khói trắng). Phản ứng này minh họa tính base của NH₃ và cũng dùng để phát hiện rò rỉ khí NH₃/HCl.'
+  },
+  {
+    id: 'chem-c2-29', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Nhỏ từ từ đến DƯ dung dịch NH₃ vào ống nghiệm chứa dung dịch CuSO₄, hiện tượng quan sát được theo đúng trình tự là:',
+    options: [
+      'Ban đầu xuất hiện kết tủa xanh lam Cu(OH)₂, sau đó kết tủa tan dần tạo dung dịch màu xanh thẫm [Cu(NH₃)₄](OH)₂.',
+      'Chỉ xuất hiện kết tủa xanh lam Cu(OH)₂ và không tan khi thêm dư NH₃.',
+      'Xuất hiện kết tủa trắng rồi chuyển thành kết tủa đen CuO.',
+      'Dung dịch mất màu hoàn toàn và có bọt khí H₂ thoát ra.'
+    ],
+    answer: 0,
+    keywords: ['Cu²⁺ + NH₃ → Cu(OH)₂↓ xanh lam', 'NH₃ dư hòa tan tạo phức xanh thẫm [Cu(NH₃)₄]²⁺'],
+    hint: 'NH₃ dư có khả năng tạo phức tan màu xanh thẫm rất đặc trưng với Cu(OH)₂ (và Zn(OH)₂, AgCl)!',
+    memory: 'Nhỏ NH₃ vào CuSO₄: lúc đầu tạo kết tủa xanh lam Cu(OH)₂; thêm NH₃ dư thì kết tủa tan tạo dung dịch phức chất [Cu(NH₃)₄]²⁺ màu xanh lam thẫm. (Chú ý: Al(OH)₃ và Fe(OH)₃ KHÔNG tan trong NH₃ dư!).'
+  },
+  {
+    id: 'chem-c2-30', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Vì sao trong nông nghiệp, người ta KHUYÊN KHÔNG nên bón phân đạm ammonium (như NH₄NO₃, (NH₄)₂SO₄) cùng lúc với vôi sống (CaO) hoặc vôi tôi (Ca(OH)₂)?',
+    options: [
+      'Vì ion NH₄⁺ phản ứng với OH⁻ tạo khí NH₃ bay hơi, gây thất thoát đạm và làm giảm tác dụng khử chua của vôi.',
+      'Vì chúng phản ứng tạo ra kết tủa đá vôi làm nghẽn rễ cây.',
+      'Vì hỗn hợp này bốc cháy ngay ở nhiệt độ phòng.',
+      'Vì tạo ra khí Cl₂ độc hại cho cây trồng.'
+    ],
+    answer: 0,
+    keywords: ['NH₄⁺ + OH⁻ → NH₃↑ + H₂O', 'Mất đạm', 'Không bón đạm ammonium cùng vôi'],
+    hint: 'Vôi gặp nước tạo môi trường kiềm OH⁻; muối ammonium gặp OH⁻ sẽ sinh ra khí gì?',
+    memory: 'NH₄⁺ + OH⁻ → NH₃↑ + H₂O. Bón chung phân đạm ammonium với vôi làm bay mất khí NH₃ (mất đạm) và tiêu hao vôi (giảm hiệu quả khử chua).'
+  },
+  {
+    id: 'chem-c2-31', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Khi đun nóng tinh thể NH₄Cl trong ống nghiệm khô, thấy muối biến mất ở đáy ống và bám lại thành lớp tinh thể trắng ở phần miệng ống nghiệm lạnh hơn. Giải thích đúng là:',
+    options: [
+      'NH₄Cl bị nhiệt phân thành khí NH₃ và HCl, lên phần miệng ống lạnh hai khí kết hợp lại thành NH₄Cl rắn.',
+      'NH₄Cl bay hơi vật lí thành hơi NH₄Cl rồi ngưng tụ mà không bị phân hủy.',
+      'NH₄Cl phản ứng với O₂ không khí tạo ra N₂ và Cl₂.',
+      'NH₄Cl biến thành muối ăn NaCl bám trên thành ống.'
+    ],
+    answer: 0,
+    keywords: ['Nhiệt phân NH₄Cl', 'NH₄Cl(s) ⇌ NH₃(g) + HCl(g)', 'Tạo lại tinh thể ở chỗ lạnh'],
+    hint: 'Các muối ammonium đều kém bền nhiệt và dễ bị nhiệt phân khi đun nóng!',
+    memory: 'Ở đáy ống nóng: NH₄Cl(s) → NH₃(g) + HCl(g). Lên miệng ống lạnh: NH₃(g) + HCl(g) → NH₄Cl(s) (bám trắng lại thành ống).'
+  },
+  {
+    id: 'chem-c2-32', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Câu ca dao "Lúa chiêm lấp ló đầu bờ / Hễ nghe tiếng sấm phất cờ mà lên" liên quan đến quá trình hóa học tự nhiên nào sau đây?',
+    options: [
+      'Tia lửa điện (sấm sét) giúp N₂ kết hợp O₂ tạo NO → NO₂ → HNO₃ theo nước mưa rơi xuống tạo muối nitrate (phân đạm tự nhiên).',
+      'Sấm sét biến khí CO₂ trong không khí thành tinh bột cho cây lúa.',
+      'Sấm sét chuyển khí H₂ thành khí NH₃ rơi xuống ruộng.',
+      'Âm thanh sấm làm rễ cây lúa hấp thụ thêm muối ăn NaCl.'
+    ],
+    answer: 0,
+    keywords: ['Sấm sét tạo đạm nitrate', 'N₂ + O₂ → 2NO → NO₂ → HNO₃', 'Phân đạm tự nhiên'],
+    hint: 'Nhiệt độ rất cao (~3000°C) của tia sét đủ phá vỡ liên kết ba N≡N để phản ứng với O₂!',
+    memory: 'Chuỗi phản ứng sấm sét: N₂ + O₂ ⇌ 2NO (~3000°C) → 2NO + O₂ → 2NO₂ → 4NO₂ + O₂ + 2H₂O → 4HNO₃ → tạo ion NO₃⁻ cung cấp đạm cho lúa.'
+  },
+  {
+    id: 'chem-c2-33', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong phân tử nitric acid (HNO₃), số oxi hóa và cộng hóa trị (số liên kết cộng hóa trị tạo thành) của nguyên tử nitrogen lần lượt là:',
+    options: [
+      'Số oxi hóa +5 và cộng hóa trị 4.',
+      'Số oxi hóa +5 và cộng hóa trị 5.',
+      'Số oxi hóa +4 và cộng hóa trị 4.',
+      'Số oxi hóa +3 và cộng hóa trị 3.'
+    ],
+    answer: 0,
+    keywords: ['Cấu tạo HNO₃', 'Số oxi hóa +5', 'Cộng hóa trị 4 (không có phân lớp 2d)'],
+    hint: 'Cẩn thận bẫy kinh điển! Nitrogen thuộc chu kì 2 chỉ có tối đa 4 orbital hóa trị (2s và 2p) nên cộng hóa trị tối đa là 4!',
+    memory: 'Bẫy cực hay ra thi: Trong HNO₃ (H–O–N(=O)→O), N có số oxi hóa +5 nhưng CỘNG HÓA TRỊ = 4 (gồm 3 liên kết cộng hóa trị thường + 1 liên kết cho–nhận với O), KHÔNG bao giờ có hóa trị 5.'
+  },
+  {
+    id: 'chem-c2-34', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Khí NO (nitric oxide) không màu khi tiếp xúc với không khí ở điều kiện thường sẽ lập tức chuyển sang màu gì?',
+    options: [
+      'Màu nâu đỏ do bị O₂ oxi hóa ngay thành khí NO₂.',
+      'Màu vàng lục do tạo thành khí Cl₂.',
+      'Màu tím do tạo hơi I₂.',
+      'Không đổi màu vì NO trơ với O₂ ở nhiệt độ thường.'
+    ],
+    answer: 0,
+    keywords: ['2NO + O₂ → 2NO₂', 'NO không màu → NO₂ nâu đỏ', 'Nhận biết khí NO'],
+    hint: 'NO rất dễ kết hợp với O₂ ngay ở nhiệt độ thường tạo ra khí màu nâu đỏ!',
+    memory: '2NO (không màu) + O₂ → 2NO₂ (màu nâu đỏ). Đây là hiện tượng nhận biết đặc trưng của khí NO thoát ra ngoài không khí.'
+  },
+  {
+    id: 'chem-c2-35', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Cho các chất sau tác dụng với dung dịch HNO₃ đặc nóng dư: Fe, FeO, Fe(OH)₂, Fe₂O₃. Sản phẩm muối sắt thu được trong cả 4 phản ứng đều là:',
+    options: [
+      'Fe(NO₃)₃ (muối sắt(III) nitrate).',
+      'Fe(NO₃)₂ (muối sắt(II) nitrate).',
+      'Hỗn hợp Fe(NO₃)₂ và Fe(NO₃)₃.',
+      'Không phản ứng với Fe₂O₃.'
+    ],
+    answer: 0,
+    keywords: ['HNO₃ đặc nóng dư', 'Oxi hóa Fe, Fe(II) lên Fe(III)', 'Tạo Fe(NO₃)₃'],
+    hint: 'HNO₃ đặc nóng dư có tính oxi hóa rất mạnh, luôn đưa sắt từ 0 hoặc +2 lên mức oxi hóa cao nhất +3!',
+    memory: 'Với HNO₃ đặc nóng dư: Fe, FeO, Fe(OH)₂ bị oxi hóa lên Fe(NO₃)₃ (kèm khí NO₂); còn Fe₂O₃ đã là sắt(+3) nên chỉ xảy ra phản ứng trao đổi acid–base tạo Fe(NO₃)₃ + H₂O (không sinh khí).'
+  },
+  {
+    id: 'chem-c2-36', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Hòa tan hoàn toàn 5,4 g Al (M = 27) trong dung dịch HNO₃ đặc nóng dư thu được V lít khí NO₂ (sản phẩm khử duy nhất, ở đkc 25°C, 1 bar). Giá trị của V là:',
+    options: [
+      '14,874 L.',
+      '4,958 L.',
+      '7,437 L.',
+      '9,916 L.'
+    ],
+    answer: 0,
+    keywords: ['nAl = 0,2 mol', 'Bảo toàn e: 3·nAl = 1·nNO₂ = 0,6 mol', 'V = 0,6 × 24,79 = 14,874 L'],
+    hint: 'Bảo toàn electron: Al nhường 3e; N(+5) → N(+4) nhận 1e ⇒ n(NO₂) = 3 × n(Al)! Nhớ nhân 24,79 ở đkc!',
+    memory: 'n(Al) = 5,4 / 27 = 0,2 mol. Bảo toàn e: 3 × n(Al) = 1 × n(NO₂) ⇒ n(NO₂) = 0,6 mol ⇒ V(đkc) = 0,6 × 24,79 = 14,874 lít.'
+  },
+  {
+    id: 'chem-c2-37', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Hòa tan hoàn toàn 8,4 g Fe (M = 56) trong dung dịch HNO₃ loãng dư thu được khí NO là sản phẩm khử duy nhất (đkc). Thể tích khí NO thu được là:',
+    options: [
+      '3,7185 L.',
+      '2,479 L.',
+      '7,437 L.',
+      '1,859 L.'
+    ],
+    answer: 0,
+    keywords: ['nFe = 8,4/56 = 0,15 mol', '3·nFe = 3·nNO ⇒ nNO = 0,15 mol', 'V = 0,15 × 24,79 = 3,7185 L'],
+    hint: 'Fe → Fe³⁺ + 3e và N⁺⁵ + 3e → NO ⇒ số mol NO bằng đúng số mol Fe!',
+    memory: 'n(Fe) = 8,4 / 56 = 0,15 mol. Vì HNO₃ loãng dư nên Fe lên Fe³⁺ (nhường 3e), tạo NO (nhận 3e) ⇒ n(NO) = n(Fe) = 0,15 mol ⇒ V = 0,15 × 24,79 = 3,7185 lít.'
+  },
+  {
+    id: 'chem-c2-38', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Hai nguyên tố dinh dưỡng chính khi dư thừa trong nước sông, ao hồ sẽ gây ra hiện tượng PHÚ DƯỠNG là:',
+    options: [
+      'Nitrogen (NO₃⁻, NH₄⁺) và Phosphorus (PO₄³⁻).',
+      'Sodium (Na⁺) và Potassium (K⁺).',
+      'Calcium (Ca²⁺) và Magnesium (Mg²⁺).',
+      'Chlorine (Cl⁻) và Fluorine (F⁻).'
+    ],
+    answer: 0,
+    keywords: ['Phú dưỡng (Eutrophication)', 'Dư thừa N và P', 'Tảo nở hoa, thiếu O₂ hòa tan'],
+    hint: 'Đây là hai nguyên tố chính có trong phân bón hóa học, nước thải sinh hoạt và chất tẩy rửa!',
+    memory: 'Phú dưỡng xảy ra khi nước chứa quá nhiều dinh dưỡng N (NO₃⁻, NH₄⁺) và P (PO₄³⁻) từ phân bón/nước thải chưa xử lí → tảo bùng phát mạnh, che ánh sáng và phân hủy làm cạn O₂ hòa tan, gây chết cá.'
+  },
+  {
+    id: 'chem-c2-39', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Ở điều kiện thường, đơn chất lưu huỳnh (sulfur) tồn tại dưới dạng phân tử mạch vòng gồm bao nhiêu nguyên tử S và có màu sắc gì?',
+    options: [
+      'Phân tử vòng S₈, chất rắn màu vàng.',
+      'Phân tử S₂, chất khí màu vàng lục.',
+      'Phân tử S₄, chất lỏng màu nâu đỏ.',
+      'Mạng tinh thể kim loại màu trắng bạc.'
+    ],
+    answer: 0,
+    keywords: ['Phân tử vòng S₈', 'Chất rắn màu vàng', 'Không tan trong nước'],
+    hint: 'Lưu huỳnh có dạng vòng 8 nguyên tử gấp khúc giống chiếc vương miện màu vàng!',
+    memory: 'Đơn chất sulfur ở điều kiện thường là chất rắn màu vàng, cấu tạo vòng S₈, không tan trong nước nhưng tan nhiều trong dung môi không phân cực như CS₂.'
+  },
+  {
+    id: 'chem-c2-40', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong hai phản ứng: (1) Fe + S → FeS (t°) và (2) S + O₂ → SO₂ (t°), vai trò của đơn chất lưu huỳnh (S) lần lượt là:',
+    options: [
+      'Chất oxi hóa (ở phản ứng 1) và chất khử (ở phản ứng 2).',
+      'Chất khử (ở phản ứng 1) và chất oxi hóa (ở phản ứng 2).',
+      'Cả hai phản ứng đều là chất oxi hóa.',
+      'Cả hai phản ứng đều là chất khử.'
+    ],
+    answer: 0,
+    keywords: ['S(0) → S(−2) trong FeS: oxi hóa', 'S(0) → S(+4) trong SO₂: khử'],
+    hint: 'Nhớ quy tắc "Khử tăng – Oxi hóa giảm": số oxi hóa của S trong FeS là −2 (giảm), trong SO₂ là +4 (tăng)!',
+    memory: 'S có số oxi hóa trung gian 0: khi tác dụng kim loại/H₂ tạo S(−2) → S thể hiện tính OXI HÓA; khi tác dụng O₂/F₂/HNO₃ đặc tạo S(+4/+6) → S thể hiện tính KHỬ.'
+  },
+  {
+    id: 'chem-c2-41', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Khí sulfur dioxide (SO₂) KHÔNG có ứng dụng nào sau đây trong đời sống và công nghiệp?',
+    options: [
+      'Dùng làm khí thở cho bệnh nhân trong bệnh viện.',
+      'Sản xuất sulfuric acid (H₂SO₄).',
+      'Tẩy trắng bột giấy trong công nghiệp sản xuất giấy.',
+      'Diệt nấm mốc, bảo quản một số loại hoa quả sấy khô với liều lượng cho phép.'
+    ],
+    answer: 0,
+    keywords: ['SO₂ là khí độc, mùi hắc', 'Sản xuất H₂SO₄, tẩy trắng bột giấy, chống mốc'],
+    hint: 'SO₂ là khí độc, mùi hắc gây viêm đường hô hấp và là tác nhân gây mưa acid!',
+    memory: 'SO₂ là khí độc gây kích ứng đường hô hấp (không thể dùng làm khí thở); ứng dụng chính là sản xuất H₂SO₄, tẩy trắng bột giấy và diệt nấm mốc bảo quản thực phẩm khô đúng liều lượng.'
+  },
+  {
+    id: 'chem-c2-42', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Để phân biệt khí SO₂ và khí CO₂ bằng một thuốc thử duy nhất, ta có thể dẫn lần lượt từng khí qua dung dịch nào sau đây?',
+    options: [
+      'Dung dịch nước bromine (Br₂, màu vàng nâu) hoặc dung dịch KMnO₄ (màu tím) — chỉ SO₂ làm mất màu.',
+      'Dung dịch nước vôi trong Ca(OH)₂ dư — chỉ CO₂ tạo kết tủa trắng.',
+      'Dung dịch NaCl — chỉ SO₂ tạo kết tủa trắng.',
+      'Giấy quỳ tím khô — chỉ SO₂ hóa đỏ.'
+    ],
+    answer: 0,
+    keywords: ['Phân biệt SO₂ và CO₂', 'SO₂ làm mất màu nước Br₂ / KMnO₄', 'CO₂ không có tính khử'],
+    hint: 'Cả SO₂ và CO₂ đều làm đục nước vôi trong (CaSO₃↓ và CaCO₃↓), nên phải dùng tính KHỬ của SO₂ để phân biệt!',
+    memory: 'Bẫy hay gặp: Cả SO₂ và CO₂ đều làm đục nước vôi trong! Để phân biệt (hoặc loại bỏ SO₂ khỏi CO₂), dùng nước Br₂ hoặc dung dịch KMnO₄: SO₂ có tính khử làm mất màu, còn CO₂ không phản ứng.'
+  },
+  {
+    id: 'chem-c2-43', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong công nghiệp sản xuất H₂SO₄ theo phương pháp tiếp xúc, giai đoạn oxi hóa SO₂ thành SO₃ (2SO₂ + O₂ ⇌ 2SO₃) sử dụng chất xúc tác đặc trưng nào?',
+    options: [
+      'Vanadium(V) oxide (V₂O₅) ở nhiệt độ khoảng 450–500°C.',
+      'Bột sắt (Fe) ở áp suất 200 bar.',
+      'Lưới platinum (Pt) ở 850°C.',
+      'Bột nickel (Ni) ở 150°C.'
+    ],
+    answer: 0,
+    keywords: ['Phương pháp tiếp xúc', 'Xúc tác V₂O₅, 450–500°C', '2SO₂ + O₂ ⇌ 2SO₃'],
+    hint: 'Nhớ 3 xúc tác công nghiệp kinh điển của Chương 2: Fe (tổng hợp NH₃), Pt (oxi hóa NH₃ tạo NO), còn V₂O₅ dùng cho phản ứng nào?',
+    memory: 'Bộ 3 xúc tác Chương 2 bắt buộc thuộc lòng: (1) Tổng hợp NH₃: Fe; (2) Oxi hóa NH₃ → NO (sản xuất HNO₃): Pt; (3) Oxi hóa SO₂ → SO₃ (sản xuất H₂SO₄): V₂O₅ ở 450–500°C.'
+  },
+  {
+    id: 'chem-c2-44', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Dung dịch H₂SO₄ đặc có tính háo nước mạnh nên thường dùng làm khô nhiều chất khí ẩm. Khí nào sau đây KHÔNG THỂ làm khô bằng H₂SO₄ đặc?',
+    options: [
+      'NH₃ và H₂S.',
+      'CO₂ và SO₂.',
+      'O₂ và N₂.',
+      'HCl và Cl₂.'
+    ],
+    answer: 0,
+    keywords: ['Làm khô khí bằng H₂SO₄ đặc', 'Không làm khô khí có tính base (NH₃) hoặc khử mạnh (H₂S, HI)'],
+    hint: 'Chất làm khô chỉ được hút hơi nước mà KHÔNG ĐƯỢC phản ứng hóa học với khí cần làm khô!',
+    memory: 'H₂SO₄ đặc phản ứng ngay với NH₃ (tính base → (NH₄)₂SO₄) và oxi hóa H₂S (tính khử → S↓ + SO₂) nên KHÔNG dùng làm khô NH₃, H₂S. Nó làm khô tốt CO₂, SO₂, O₂, N₂, Cl₂, HCl.'
+  },
+  {
+    id: 'chem-c2-45', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Cho một lá đồng (Cu) vào dung dịch H₂SO₄ loãng và một lá đồng khác vào dung dịch H₂SO₄ đặc, đun nóng. Hiện tượng quan sát được ở hai ống nghiệm là:',
+    options: [
+      'Với H₂SO₄ loãng: không có hiện tượng; với H₂SO₄ đặc nóng: đồng tan tạo dung dịch xanh lam và có khí mùi hắc SO₂ thoát ra.',
+      'Cả hai ống nghiệm đều có bọt khí H₂ không màu thoát ra mạnh.',
+      'Với H₂SO₄ loãng đồng tan nhanh hơn với H₂SO₄ đặc nóng.',
+      'Cả hai ống nghiệm đều không có hiện tượng gì vì Cu đứng sau H.'
+    ],
+    answer: 0,
+    keywords: ['Cu không tác dụng H₂SO₄ loãng', 'Cu + 2H₂SO₄ đặc nóng → CuSO₄ + SO₂↑ + 2H₂O'],
+    hint: 'Cu đứng sau H nên không đẩy được H₂ từ acid loãng, nhưng H₂SO₄ đặc nóng oxi hóa được cả Cu và Ag nhờ S(+6)!',
+    memory: 'H₂SO₄ loãng chỉ có tính acid (không phản ứng Cu, Ag). H₂SO₄ đặc nóng có tính oxi hóa mạnh: Cu + 2H₂SO₄(đặc, t°) → CuSO₄ (xanh lam) + SO₂↑ (mùi hắc) + 2H₂O.'
+  },
+  {
+    id: 'chem-c2-46', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Hòa tan hoàn toàn 6,4 g Cu (M = 64) trong dung dịch H₂SO₄ đặc nóng dư thu được V lít khí SO₂ duy nhất (ở đkc: 25°C, 1 bar). Giá trị của V là:',
+    options: [
+      '2,479 L.',
+      '4,958 L.',
+      '1,2395 L.',
+      '3,7185 L.'
+    ],
+    answer: 0,
+    keywords: ['nCu = 0,1 mol', 'Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O', 'nSO₂ = nCu = 0,1 mol → V = 2,479 L'],
+    hint: 'Bảo toàn e: Cu nhường 2e; S(+6) → S(+4) nhận 2e ⇒ n(SO₂) = n(Cu) = 0,1 mol!',
+    memory: 'n(Cu) = 6,4 / 64 = 0,1 mol. Vì 2·n(Cu) = 2·n(SO₂) ⇒ n(SO₂) = 0,1 mol ⇒ V(SO₂, đkc) = 0,1 × 24,79 = 2,479 lít.'
+  },
+  {
+    id: 'chem-c2-47', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Hòa tan hoàn toàn 11,2 g Fe (M = 56) trong dung dịch H₂SO₄ đặc nóng dư thu được V lít khí SO₂ duy nhất (ở đkc). Giá trị của V là:',
+    options: [
+      '7,437 L.',
+      '4,958 L.',
+      '2,479 L.',
+      '3,7185 L.'
+    ],
+    answer: 0,
+    keywords: ['nFe = 0,2 mol', '3·nFe = 2·nSO₂ ⇒ nSO₂ = 0,3 mol', 'V = 0,3 × 24,79 = 7,437 L'],
+    hint: 'H₂SO₄ đặc nóng dư oxi hóa Fe lên Fe³⁺ (nhường 3e), còn S(+6) → SO₂ (nhận 2e): 3·n(Fe) = 2·n(SO₂)!',
+    memory: 'n(Fe) = 11,2 / 56 = 0,2 mol. Bảo toàn e: 3 × 0,2 = 2 × n(SO₂) ⇒ n(SO₂) = 0,3 mol ⇒ V = 0,3 × 24,79 = 7,437 lít.'
+  },
+  {
+    id: 'chem-c2-48', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Muối sulfate nào sau đây không tan trong nước và acid, có khả năng cản tia X nên được dùng làm chất cản quang trong chụp X-quang đường tiêu hóa và phụ gia sơn trắng?',
+    options: [
+      'Barium sulfate (BaSO₄).',
+      'Magnesium sulfate (MgSO₄).',
+      'Copper(II) sulfate (CuSO₄).',
+      'Ammonium sulfate ((NH₄)₂SO₄).'
+    ],
+    answer: 0,
+    keywords: ['BaSO₄ kết tủa trắng', 'Không tan trong nước và acid', 'Chất cản quang X-quang, sơn trắng'],
+    hint: 'Đây cũng chính là kết tủa trắng bền dùng để nhận biết ion SO₄²⁻!',
+    memory: 'Ứng dụng 4 muối sulfate quan trọng SGK Hóa 11: BaSO₄ (cản quang X-quang, sơn, giấy); CaSO₄ (thạch cao bó bột, xây dựng); MgSO₄ (bổ sung Mg cho cây, thuốc nhuận tràng); (NH₄)₂SO₄ (phân đạm SA).'
+  },
+  {
+    id: 'chem-c2-49', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Nếu chẳng may bị giọt H₂SO₄ đặc bắn vào da tay trong phòng thí nghiệm, bước sơ cứu ĐẦU TIÊN và ĐÚNG NHẤT cần làm ngay lập tức là:',
+    options: [
+      'Xả rửa ngay vùng da bị dính acid dưới vòi nước sạch chảy liên tục ít nhất 15–20 phút, sau đó mới trung hòa nhẹ bằng dung dịch NaHCO₃ loãng và đi y tế.',
+      'Đổ ngay dung dịch NaOH đặc lên vết bỏng để trung hòa thật nhanh.',
+      'Lấy khăn khô lau qua rồi băng kín lại mà không cần rửa nước.',
+      'Bôi kem đánh răng hoặc dầu ăn trực tiếp lên vết bỏng acid.'
+    ],
+    answer: 0,
+    keywords: ['Sơ cứu bỏng H₂SO₄ đặc', 'Xả nước lạnh chảy liên tục 15–20 phút', 'Không dùng NaOH đặc'],
+    hint: 'Cần loại bỏ acid và tản nhiệt tức thì bằng dòng nước chảy mạnh, tuyệt đối không đổ kiềm mạnh lên da!',
+    memory: 'An toàn phòng thí nghiệm: Bỏng H₂SO₄ đặc → xả ngay dưới vòi nước sạch chảy liên tục 15–20 phút (làm trôi acid và giảm nhiệt tỏa ra), sau đó có thể rửa nhẹ bằng NaHCO₃ loãng và đến cơ sở y tế.'
+  },
+  {
+    id: 'chem-c2-50', subject: 'chem', semester: 'hk1', topic: 'chem_c2', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Một mẫu oleum có công thức H₂SO₄·3SO₃. Phần trăm khối lượng của nguyên tố lưu huỳnh (S = 32, O = 16, H = 1) trong mẫu oleum này gần nhất với:',
+    options: [
+      '37,87%.',
+      '32,65%.',
+      '40,00%.',
+      '28,40%.'
+    ],
+    answer: 0,
+    keywords: ['M(H₂SO₄·3SO₃) = 98 + 3×80 = 338', '4 nguyên tử S → 4×32 = 128', '%S = 128 / 338 ≈ 37,87%'],
+    hint: 'Tính M = 98 + 3 × 80 = 338 g/mol, tổng khối lượng S là (1 + 3) × 32 = 128 g!',
+    memory: 'Trong H₂SO₄·3SO₃ có 4 nguyên tử S (mS = 4 × 32 = 128) và M = 98 + 3 × 80 = 338 ⇒ %m(S) = (128 / 338) × 100% ≈ 37,87%.'
+  },
+  {
+    id: 'chem-c3-21', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Dãy nào sau đây gồm TOÀN CÁC HỢP CHẤT HỮU CƠ?',
+    options: [
+      'CH₄, C₂H₅OH, CH₃COOH, CH₃NH₂.',
+      'CO₂, CH₄, C₂H₆, Na₂CO₃.',
+      'HCN, CaC₂, CH₃Cl, C₆H₆.',
+      'CO, H₂CO₃, C₂H₄, C₆H₁₂O₆.'
+    ],
+    answer: 0,
+    keywords: ['Hợp chất hữu cơ là hợp chất của C', 'Trừ CO, CO₂, H₂CO₃, muối carbonate, carbide, cyanide'],
+    hint: 'Loại ngay những dãy có chứa CO, CO₂, H₂CO₃, Na₂CO₃, CaC₂, HCN (đây đều là chất vô cơ)!',
+    memory: 'Hợp chất hữu cơ là hợp chất của carbon (TRỪ các oxide của carbon như CO, CO₂; muối carbonate; cyanide; carbide như CaC₂, Al₄C₃ là hợp chất vô cơ).'
+  },
+  {
+    id: 'chem-c3-22', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Chất nào sau đây là HYDROCARBON (chỉ gồm hai nguyên tố C và H)?',
+    options: [
+      'C₆H₆ (benzene) và C₃H₆ (propene).',
+      'C₂H₅OH (ethanol) và CH₃CHO (ethanal).',
+      'CH₃Cl (chloromethane) và CH₃NH₂ (methylamine).',
+      'CH₃COOH (acetic acid) và C₆H₁₂O₆ (glucose).'
+    ],
+    answer: 0,
+    keywords: ['Hydrocarbon: chỉ gồm C và H', 'Dẫn xuất hydrocarbon: có thêm O, N, Cl, Br...'],
+    hint: 'Hydrocarbon chỉ chứa đúng 2 nguyên tố Carbon (C) và Hydrogen (H), không có O, N hay halogen!',
+    memory: 'Hợp chất hữu cơ chia 2 nhóm lớn: Hydrocarbon (chỉ gồm C và H: alkane, alkene, alkyne, arene) và Dẫn xuất hydrocarbon (có thêm nguyên tố khác như O, N, halogen X...).'
+  },
+  {
+    id: 'chem-c3-23', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Để tách riêng ethanol (nhiệt độ sôi 78,3°C) ra khỏi hỗn hợp lỏng đồng nhất với nước (nhiệt độ sôi 100°C), phương pháp hiệu quả nhất là:',
+    options: [
+      'Chưng cất phân đoạn (rượu sôi và ngưng tụ trước ở ~78°C).',
+      'Chiết bằng phễu chiết (vì ethanol không tan trong nước).',
+      'Kết tinh phân đoạn ở nhiệt độ phòng.',
+      'Lọc qua giấy lọc thông thường.'
+    ],
+    answer: 0,
+    keywords: ['Chưng cất ethanol – nước', 'Khác nhau nhiệt độ sôi (78,3°C vs 100°C)', 'Hỗn hợp lỏng tan lẫn'],
+    hint: 'Ethanol tan vô hạn trong nước tạo hỗn hợp đồng nhất (không tách lớp được), nhưng có nhiệt độ sôi thấp hơn nước rõ rệt!',
+    memory: 'Hai chất lỏng TAN LẪN vào nhau có nhiệt độ sôi khác nhau (như nấu rượu thủ công tách ethanol 78,3°C khỏi nước 100°C) → dùng phương pháp CHƯNG CẤT.'
+  },
+  {
+    id: 'chem-c3-24', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Để tách tinh dầu sả, tinh dầu vỏ bưởi hoặc tinh dầu hoa hồng ra khỏi nguyên liệu thực vật bằng dòng hơi nước nóng, người ta sử dụng phương pháp nào?',
+    options: [
+      'Chưng cất lôi cuốn hơi nước (sau đó chiết tách lớp tinh dầu nổi trên nước).',
+      'Kết tinh lại từ dung dịch bão hòa.',
+      'Nhiệt phân trực tiếp ở 1000°C.',
+      'Điện phân dung dịch.'
+    ],
+    answer: 0,
+    keywords: ['Chưng cất lôi cuốn hơi nước', 'Tách tinh dầu thực vật', 'Tinh dầu nhẹ hơn, không tan trong nước'],
+    hint: 'Hơi nước nóng kéo theo tinh dầu bay hơi, ngưng tụ thành hỗn hợp 2 lớp rồi gạn tách tinh dầu!',
+    memory: 'Tách tinh dầu thiên nhiên (sả, bưởi, quế, bạc hà): dùng Chưng cất lôi cuốn hơi nước, rồi dùng phễu chiết tách lớp tinh dầu không tan (thường nhẹ hơn nước, nổi lên trên).'
+  },
+  {
+    id: 'chem-c3-25', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Khi tách hỗn hợp chất hữu cơ bằng phương pháp CHIẾT LỎNG – LỎNG bằng phễu chiết (ví dụ tách β-carotene từ nước ép cà rốt bằng dung môi hexane), điều kiện bắt buộc của hai dung môi là:',
+    options: [
+      'Hai dung môi không tan lẫn vào nhau (tách thành 2 lớp rõ rệt) và chất cần tách tan tốt hơn nhiều trong dung môi chiết.',
+      'Hai dung môi phải tan hoàn toàn vào nhau thành một lớp đồng nhất.',
+      'Hai dung môi phải có phản ứng hóa học mãnh liệt với nhau.',
+      'Chất cần tách phải không tan trong cả hai dung môi.'
+    ],
+    answer: 0,
+    keywords: ['Chiết lỏng – lỏng', 'Hai dung môi không trộn lẫn', 'Phễu chiết tách 2 lớp'],
+    hint: 'Phễu chiết chỉ xả tách được từng lớp khi 2 chất lỏng không tan vào nhau (như nước và hexane/dầu ăn)!',
+    memory: 'Nguyên tắc chiết lỏng–lỏng: dùng 2 dung môi KHÔNG tan lẫn (ví dụ nước và hexane), chất hữu cơ tan tốt trong dung môi chiết sẽ di chuyển sang lớp đó rồi mở khóa phễu chiết tách riêng.'
+  },
+  {
+    id: 'chem-c3-26', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong phương pháp SẮC KÍ CỘT tách hỗn hợp hai sắc tố A và B trên cột nhồi bột silica gel (pha tĩnh), người ta thấy chất A di chuyển xuống dưới nhanh hơn và ra khỏi cột trước chất B. Kết luận nào ĐÚNG?',
+    options: [
+      'Chất A bị pha tĩnh hấp phụ YẾU hơn (hoặc hòa tan trong pha động tốt hơn) so với chất B.',
+      'Chất A bị pha tĩnh hấp phụ MẠNH hơn rất nhiều so với chất B.',
+      'Chất A có khối lượng mol luôn lớn gấp đôi chất B.',
+      'Chất B không tan trong bất kì dung môi nào.'
+    ],
+    answer: 0,
+    keywords: ['Sắc kí cột', 'Pha tĩnh (silica gel / Al₂O₃)', 'Hấp phụ yếu hơn → ra khỏi cột trước'],
+    hint: 'Chất nào bám chặt vào cột (hấp phụ mạnh) sẽ bị giữ lại lâu hơn và đi chậm hơn!',
+    memory: 'Quy luật sắc kí cột: Chất bị pha tĩnh hấp phụ YẾU hơn (và tan tốt trong pha động hơn) → trôi theo dung môi NHANH hơn → ra khỏi cột TRƯỚC.'
+  },
+  {
+    id: 'chem-c3-27', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Để tinh chế chất rắn hữu cơ (ví dụ benzoic acid lẫn tạp chất) bằng phương pháp KẾT TINH LẠI, người ta chọn dung môi sao cho chất cần tinh chế có đặc điểm nào?',
+    options: [
+      'Tan nhiều trong dung môi nóng nhưng tan rất ít trong dung môi lạnh.',
+      'Tan rất ít ở cả nhiệt độ nóng lẫn nhiệt độ lạnh.',
+      'Tan vô hạn ở cả nhiệt độ nóng lẫn nhiệt độ lạnh.',
+      'Phản ứng hóa học tạo thành chất khí với dung môi.'
+    ],
+    answer: 0,
+    keywords: ['Phương pháp kết tinh', 'Độ tan thay đổi mạnh theo nhiệt độ', 'Nóng tan nhiều – Lạnh kết tinh'],
+    hint: 'Hòa tan hết ở nhiệt độ cao rồi để nguội cho chất tinh khiết tách thành tinh thể rắn!',
+    memory: 'Kết tinh dựa trên sự thay đổi độ tan theo nhiệt độ: hòa tan chất rắn trong dung môi nóng (tạo dung dịch bão hòa), lọc bỏ tạp chất không tan rồi làm lạnh để chất tinh khiết kết tinh lại.'
+  },
+  {
+    id: 'chem-c3-28', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Nhóm chức là gì trong phân tử hợp chất hữu cơ?',
+    options: [
+      'Là nguyên tử hoặc nhóm nguyên tử gây ra những tính chất hóa học đặc trưng của hợp chất hữu cơ.',
+      'Là tất cả các nguyên tử carbon nằm ở đầu mạch.',
+      'Là số lượng nguyên tử hydrogen có trong phân tử.',
+      'Là liên kết đơn C–C trong mạch carbon.'
+    ],
+    answer: 0,
+    keywords: ['Nhóm chức', 'Gây ra tính chất hóa học đặc trưng', '–OH, –CHO, –COOH, –COO–, –NH₂'],
+    hint: 'Ví dụ nhóm –OH quyết định tính chất alcohol, nhóm –COOH quyết định tính chất carboxylic acid!',
+    memory: 'Nhóm chức là nguyên tử hoặc nhóm nguyên tử quyết định tính chất hóa học đặc trưng của phân tử hợp chất hữu cơ (như –OH, –CHO, –CO–, –COOH, –COO–, –NH₂).'
+  },
+  {
+    id: 'chem-c3-29', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Cho các chất: CH₃–CH₂–OH, CH₃–CO–CH₃, CH₃–CHO, CH₃–COOH. Chất nào có phổ hồng ngoại (IR) xuất hiện peak sắc nhọn mạnh của C=O (~1715 cm⁻¹) nhưng KHÔNG có tín hiệu O–H (3500–2500 cm⁻¹) và KHÔNG có cặp peak C–H của aldehyde (2830–2695 cm⁻¹)?',
+    options: [
+      'CH₃–CO–CH₃ (ketone / acetone).',
+      'CH₃–CH₂–OH (alcohol / ethanol).',
+      'CH₃–CHO (aldehyde / ethanal).',
+      'CH₃–COOH (carboxylic acid / acetic acid).'
+    ],
+    answer: 0,
+    keywords: ['Phổ IR Ketone', 'Có C=O (~1715 cm⁻¹)', 'Không có O–H và không có C–H aldehyde'],
+    hint: 'Loại alcohol (có O–H, không C=O), loại acid (có dải O–H rất rộng), loại aldehyde (có cặp peak C–H 2830–2695 cm⁻¹)!',
+    memory: 'Mẹo đọc phổ IR phân biệt 4 nhóm chức chứa O: Alcohol (chỉ có O–H tù 3500–3200); Acid (C=O + O–H rất rộng 3300–2500); Aldehyde (C=O + cặp C–H 2830–2695); Ketone/Ester (có C=O, KHÔNG có O–H và KHÔNG có cặp C–H aldehyde).'
+  },
+  {
+    id: 'chem-c3-30', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trên phổ hồng ngoại (IR) của một hợp chất hữu cơ chứa N (như ethylamine CH₃CH₂NH₂), dải hấp thụ đặc trưng của liên kết N–H thường nằm ở vùng số sóng nào?',
+    options: [
+      '3500 – 3300 cm⁻¹.',
+      '1750 – 1660 cm⁻¹.',
+      '1300 – 1000 cm⁻¹.',
+      '700 – 500 cm⁻¹.'
+    ],
+    answer: 0,
+    keywords: ['Phổ IR liên kết N–H (amine)', 'Vùng 3500 – 3300 cm⁻¹'],
+    hint: 'Liên kết N–H nằm gần vùng của O–H alcohol (3500–3300 cm⁻¹) nhưng thường nhọn hơn (amine bậc I có 2 mũi nhỏ)!',
+    memory: 'Số sóng đặc trưng trên phổ IR cần nhớ: O–H alcohol (3500–3200, tù rộng), N–H amine (3500–3300), O–H acid (3300–2500, rất rộng), C–H aldehyde (2830–2695), C=O (1750–1660, sắc nhọn mạnh).'
+  },
+  {
+    id: 'chem-c3-31', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Bằng phổ hồng ngoại (IR), làm thế nào phân biệt nhanh hai đồng phân C₂H₄O₂ là acetic acid (CH₃COOH) và methyl formate (HCOOCH₃)?',
+    options: [
+      'CH₃COOH có dải hấp thụ O–H rất rộng ở 3300–2500 cm⁻¹, còn HCOOCH₃ thì không có.',
+      'HCOOCH₃ không có peak C=O ở vùng 1750–1700 cm⁻¹.',
+      'CH₃COOH không có peak C=O ở vùng 1750–1700 cm⁻¹.',
+      'Phổ IR của hai chất hoàn toàn giống hệt nhau.'
+    ],
+    answer: 0,
+    keywords: ['Phân biệt Acid và Ester bằng IR', 'Cả hai đều có C=O', 'Chỉ Acid có dải O–H 3300–2500 cm⁻¹'],
+    hint: 'Cả acid và ester đều có nhóm C=O (~1710–1740 cm⁻¹), sự khác biệt nằm ở nhóm –OH!',
+    memory: 'Phân biệt Carboxylic acid và Ester bằng phổ IR: Cả hai đều có peak C=O mạnh (~1710–1750 cm⁻¹), nhưng CHỈ carboxylic acid có thêm dải O–H cực rộng vùng 3300–2500 cm⁻¹.'
+  },
+  {
+    id: 'chem-c3-32', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Hợp chất hữu cơ X có công thức đơn giản nhất là C₂H₅O. Biết trên phổ khối lượng (MS) của X có peak ion phân tử [M⁺] lớn nhất tại m/z = 90. Công thức phân tử của X là:',
+    options: [
+      'C₄H₁₀O₂.',
+      'C₂H₅O.',
+      'C₆H₁₅O₃.',
+      'C₃H₆O₃.'
+    ],
+    answer: 0,
+    keywords: ['CTĐGN C₂H₅O (M = 45)', 'M(X) = 90 ⇒ n = 90/45 = 2', 'CTPT: C₄H₁₀O₂'],
+    hint: 'Tính khối lượng mol của đơn vị C₂H₅O = 24 + 5 + 16 = 45, rồi lấy 90 chia 45!',
+    memory: '(C₂H₅O)n có M = 45n = 90 ⇒ n = 2 ⇒ Công thức phân tử là C₄H₁₀O₂.'
+  },
+  {
+    id: 'chem-c3-33', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Phân tích nguyên tố một hợp chất hữu cơ Y (chứa C, H, O) thu được: %C = 54,55%; %H = 9,09%; %O = 36,36%. Phổ MS của Y có peak ion phân tử [M⁺] ở m/z = 88. Công thức phân tử của Y là:',
+    options: [
+      'C₄H₈O₂.',
+      'C₂H₄O.',
+      'C₃H₆O₃.',
+      'C₅H₁₂O.'
+    ],
+    answer: 0,
+    keywords: ['x:y:z = 4,546 : 9,09 : 2,272 = 2:4:1', 'CTĐGN: C₂H₄O (M=44)', 'M=88 ⇒ C₄H₈O₂'],
+    hint: 'Chia phần trăm cho 12, 1, 16 để tìm tỉ lệ tối giản, hoặc tính thẳng C = (54,55 × 88)/(12 × 100) ≈ 4!',
+    memory: 'Cách bấm siêu nhanh khi đã biết M = 88: số C = (54,55×88)/1200 ≈ 4; số H = (9,09×88)/100 ≈ 8; số O = (36,36×88)/1600 ≈ 2 ⇒ CTPT: C₄H₈O₂.'
+  },
+  {
+    id: 'chem-c3-34', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Phân tích một hydrocarbon X có 85,71% C và 14,29% H về khối lượng. Phổ MS của X cho giá trị [M⁺] = 56. Công thức phân tử của X là:',
+    options: [
+      'C₄H₈.',
+      'C₄H₁₀.',
+      'C₃H₆.',
+      'C₅H₁₀.'
+    ],
+    answer: 0,
+    keywords: ['%C = 85,71%, %H = 14,29% → CH₂', 'M = 56 ⇒ 14n = 56 ⇒ n = 4', 'CTPT: C₄H₈'],
+    hint: 'Tỉ lệ C : H = (85,71/12) : (14,29/1) = 7,14 : 14,29 = 1 : 2 → CTĐGN là CH₂ (M = 14)!',
+    memory: 'CTĐGN của X là CH₂ ⇒ CTPT (CH₂)n với 14n = 56 ⇒ n = 4 ⇒ X là C₄H₈.'
+  },
+  {
+    id: 'chem-c3-35', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Vận dụng', source: 'Ôn cuối kì 1',
+    q: 'Đốt cháy hoàn toàn 0,1 mol một hợp chất hữu cơ X (chỉ chứa C, H, O) thu được 7,437 lít khí CO₂ (đkc: 25°C, 1 bar) và 7,2 g H₂O. Biết tỉ khối hơi của X so với H₂ bằng 30. Công thức phân tử của X là:',
+    options: [
+      'C₃H₈O.',
+      'C₃H₆O.',
+      'C₂H₄O₂.',
+      'C₃H₆O₂.'
+    ],
+    answer: 0,
+    keywords: ['nCO₂ = 7,437/24,79 = 0,3 mol → 3C', 'nH₂O = 7,2/18 = 0,4 mol → 8H', 'M = 60 ⇒ 1O → C₃H₈O'],
+    hint: 'Tính số C = nCO₂ / nX = 0,3 / 0,1 = 3; số H = 2·nH₂O / nX = 0,8 / 0,1 = 8; rồi dùng M = 30 × 2 = 60 tìm số O!',
+    memory: 'nCO₂ = 7,437 / 24,79 = 0,3 mol ⇒ C = 3; nH₂O = 7,2 / 18 = 0,4 mol ⇒ H = 8. M(X) = 30 × 2 = 60 ⇒ số O = (60 − 3×12 − 8×1) / 16 = 1 ⇒ CTPT là C₃H₈O.'
+  },
+  {
+    id: 'chem-c3-36', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Độ bất bão hòa k của các phân tử C₃H₈, C₄H₆, C₅H₁₀O₂ lần lượt là:',
+    options: [
+      '0; 2; 1.',
+      '0; 1; 2.',
+      '1; 2; 1.',
+      '0; 2; 2.'
+    ],
+    answer: 0,
+    keywords: ['k = (2C + 2 − H) / 2', 'C₃H₈: k=0', 'C₄H₆: k=2; C₅H₁₀O₂: k=1'],
+    hint: 'Áp dụng k = (2C + 2 − H) / 2 (nguyên tử O không ảnh hưởng đến k)!',
+    memory: 'Tính nhanh k: C₃H₈ có k = (6+2−8)/2 = 0; C₄H₆ có k = (8+2−6)/2 = 2; C₅H₁₀O₂ có k = (10+2−10)/2 = 1.'
+  },
+  {
+    id: 'chem-c3-37', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong phân tử C₂H₄ (ethylene, CH₂=CH₂) có tổng cộng bao nhiêu liên kết σ (xích-ma) và bao nhiêu liên kết π (pi)?',
+    options: [
+      '5 liên kết σ và 1 liên kết π.',
+      '4 liên kết σ và 2 liên kết π.',
+      '6 liên kết σ và 0 liên kết π.',
+      '1 liên kết σ và 5 liên kết π.'
+    ],
+    answer: 0,
+    keywords: ['Liên kết đơn = 1σ', 'Liên kết đôi = 1σ + 1π', '4 C–H (4σ) + 1 C=C (1σ+1π) = 5σ, 1π'],
+    hint: 'Mỗi liên kết đơn là 1σ; liên kết đôi C=C gồm 1σ và 1π. Đếm tổng các liên kết C–H và C=C!',
+    memory: 'Trong CH₂=CH₂ có 4 liên kết đơn C–H (4σ) và 1 liên kết đôi C=C (1σ + 1π) ⇒ tổng 5 liên kết σ và 1 liên kết π.'
+  },
+  {
+    id: 'chem-c3-38', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong phân tử C₂H₂ (acetylene, H–C≡C–H) có bao nhiêu liên kết σ và bao nhiêu liên kết π?',
+    options: [
+      '3 liên kết σ và 2 liên kết π.',
+      '2 liên kết σ và 3 liên kết π.',
+      '4 liên kết σ và 1 liên kết π.',
+      '5 liên kết σ và 0 liên kết π.'
+    ],
+    answer: 0,
+    keywords: ['Liên kết ba C≡C = 1σ + 2π', '2 C–H (2σ) + C≡C (1σ+2π)', '3σ và 2π'],
+    hint: 'Mỗi liên kết ba gồm 1 liên kết σ và 2 liên kết π, cộng thêm 2 liên kết đơn C–H!',
+    memory: 'H–C≡C–H có 2 liên kết đơn C–H (2σ) và 1 liên kết ba C≡C (1σ + 2π) ⇒ tổng 3 liên kết σ và 2 liên kết π.'
+  },
+  {
+    id: 'chem-c3-39', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Hai chất được gọi là ĐỒNG ĐẲNG của nhau khi thỏa mãn điều kiện nào sau đây?',
+    options: [
+      'Có thành phần phân tử hơn kém nhau một hay nhiều nhóm –CH₂– và có tính chất hóa học tương tự nhau (cấu tạo tương tự).',
+      'Có cùng công thức phân tử nhưng khác công thức cấu tạo.',
+      'Chỉ cần hơn kém nhau nhóm –CH₂–, không cần cùng loại nhóm chức.',
+      'Có cùng khối lượng mol phân tử và cùng nhiệt độ sôi.'
+    ],
+    answer: 0,
+    keywords: ['Đồng đẳng', 'Hơn kém k nhóm –CH₂–', 'Cấu tạo & tính chất hóa học tương tự'],
+    hint: 'Phải đủ CẢ HAI vế: hơn kém nhau 1 hay nhiều nhóm –CH₂– VÀ cấu tạo/tính chất hóa học tương tự nhau!',
+    memory: 'Bẫy hay gặp: CH₃–CH₂–OH và CH₃–O–CH₂–CH₃ hơn kém nhau 1 nhóm CH₂ nhưng KHÔNG phải đồng đẳng (một chất là alcohol, một chất là ether). Đồng đẳng phải cùng dãy/nhóm chức!'
+  },
+  {
+    id: 'chem-c3-40', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Cặp chất nào sau đây KHÔNG phải là đồng đẳng của nhau?',
+    options: [
+      'CH₃–OH (methanol) và CH₃–O–CH₃ (dimethyl ether).',
+      'CH₃–OH (methanol) và CH₃–CH₂–OH (ethanol).',
+      'HCOOH (formic acid) và CH₃COOH (acetic acid).',
+      'CH₄ (methane) và CH₃–CH₂–CH₃ (propane).'
+    ],
+    answer: 0,
+    keywords: ['Alcohol vs Ether', 'Khác nhóm chức → không phải đồng đẳng', 'Hơn kém 1 CH₂ là bẫy'],
+    hint: 'Kiểm tra loại nhóm chức của cả hai chất trong mỗi cặp!',
+    memory: 'CH₃–OH là alcohol (chứa nhóm –OH), còn CH₃–O–CH₃ là ether (chứa cầu –O–). Dù công thức hơn kém 1 nhóm CH₂ (CH₄O vs C₂H₆O) nhưng khác loại cấu tạo nên KHÔNG phải đồng đẳng.'
+  },
+  {
+    id: 'chem-c3-41', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Cặp chất nào sau đây là ĐỒNG PHÂN của nhau?',
+    options: [
+      'CH₃–CH₂–CHO (propanal) và CH₃–CO–CH₃ (propanone).',
+      'CH₃–OH và CH₃–CH₂–OH.',
+      'CH₂=CH₂ và CH≡CH.',
+      'C₂H₆ và C₃H₈.'
+    ],
+    answer: 0,
+    keywords: ['Đồng phân: cùng CTPT, khác CTCT', 'Cùng C₃H₆O', 'Aldehyde và Ketone'],
+    hint: 'Đếm tổng số C, H, O của hai chất trong từng cặp: đồng phân phải có CÙNG công thức phân tử!',
+    memory: 'CH₃–CH₂–CHO và CH₃–CO–CH₃ đều có CTPT C₃H₆O nhưng khác nhóm chức (aldehyde vs ketone) nên là đồng phân nhóm chức của nhau.'
+  },
+  {
+    id: 'chem-c3-42', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Công thức khung phân tử có dạng đường gấp khúc gồm 4 đoạn thẳng nối tiếp không nhánh (có 5 đỉnh/đầu mút, toàn liên kết đơn) biểu diễn chất nào sau đây?',
+    options: [
+      'Pentane (CH₃–CH₂–CH₂–CH₂–CH₃, CTPT C₅H₁₂).',
+      'Butane (CH₃–CH₂–CH₂–CH₃, CTPT C₄H₁₀).',
+      'Hexane (C₆H₁₄).',
+      'Cyclopentane (C₅H₁₀).'
+    ],
+    answer: 0,
+    keywords: ['Công thức khung phân tử', '5 đỉnh/đầu mút = 5 nguyên tử C', '4 đoạn đơn = pentane C₅H₁₂'],
+    hint: 'Mỗi đầu mút và mỗi đỉnh gấp khúc là 1 nguyên tử C: 4 đoạn thẳng nối tiếp tạo thành 5 điểm C!',
+    memory: 'Đọc công thức khung phân tử: số C = tổng số đầu mút + đỉnh gấp khúc (không ghi nguyên tố khác). 4 đoạn thẳng nối tiếp = 5 nguyên tử C → pentane (C₅H₁₂). Nhớ không đếm nhầm số đoạn thành số C!'
+  },
+  {
+    id: 'chem-c3-43', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Nhận biết', source: 'Ôn cuối kì 1',
+    q: 'Theo thuyết cấu tạo hóa học của Butlerov, nguyên nhân khiến ethanol (C₂H₆O, lỏng, phản ứng Na) và dimethyl ether (C₂H₆O, khí, không phản ứng Na) có tính chất rất khác nhau là:',
+    options: [
+      'Do thứ tự liên kết giữa các nguyên tử trong phân tử (cấu tạo hóa học) khác nhau.',
+      'Do khối lượng phân tử của hai chất khác nhau.',
+      'Do hóa trị của nguyên tử carbon trong hai chất khác nhau.',
+      'Do thành phần phần trăm khối lượng các nguyên tố khác nhau.'
+    ],
+    answer: 0,
+    keywords: ['Thuyết cấu tạo hóa học Butlerov', 'Tính chất phụ thuộc cấu tạo hóa học', 'Ethanol vs Dimethyl ether'],
+    hint: 'Hai chất có cùng CTPT C₂H₆O (cùng M, cùng % nguyên tố) nhưng trật tự liên kết khác nhau!',
+    memory: 'Nội dung cốt lõi thuyết Butlerov: Tính chất của các chất phụ thuộc vào thành phần phân tử và CẤU TẠO HÓA HỌC (thứ tự liên kết các nguyên tử).'
+  },
+  {
+    id: 'chem-c3-44', subject: 'chem', semester: 'hk1', topic: 'chem_c3', level: 'Thông hiểu', source: 'Ôn cuối kì 1',
+    q: 'Trong công thức cấu tạo của một hợp chất hữu cơ, các liên kết hóa học giữa nguyên tử carbon với các nguyên tử khác chủ yếu thuộc loại liên kết nào?',
+    options: [
+      'Liên kết cộng hóa trị (đơn, đôi hoặc ba).',
+      'Liên kết ion thuần túy.',
+      'Liên kết kim loại.',
+      'Chỉ có liên kết cho – nhận.'
+    ],
+    answer: 0,
+    keywords: ['Liên kết cộng hóa trị', 'Hóa trị IV của C', 'Độ âm điện trung bình'],
+    hint: 'Carbon có 4 electron lớp ngoài cùng và độ âm điện trung bình (2,55) nên khó nhường hoặc nhận hẳn 4 electron!',
+    memory: 'Liên kết chủ yếu trong hợp chất hữu cơ là liên kết cộng hóa trị (ít phân cực hoặc không phân cực), vì vậy đa số hợp chất hữu cơ có nhiệt độ nóng chảy/sôi thấp, ít tan trong nước và dễ cháy.'
+  },
+  {
+    id: 'chem-iso-17', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Nhận biết', source: 'Đồng phân mạch hở',
+    q: 'Bắt đầu từ phân tử alkane có ít nhất bao nhiêu nguyên tử carbon mới xuất hiện đồng phân mạch carbon (mạch không nhánh và mạch nhánh)?',
+    options: [
+      'Từ 4 nguyên tử carbon (C₄H₁₀: butane và isobutane).',
+      'Từ 2 nguyên tử carbon (C₂H₆).',
+      'Từ 3 nguyên tử carbon (C₃H₈).',
+      'Từ 5 nguyên tử carbon (C₅H₁₂).'
+    ],
+    answer: 0,
+    keywords: ['Alkane từ C₄ mới có đồng phân', 'CH₄, C₂H₆, C₃H₈ chỉ có 1 CTCT', 'C₄H₁₀ có 2 đồng phân'],
+    hint: 'Với 3 nguyên tử C, dù vẽ thẳng hay bẻ góc chữ L thì vẫn chỉ có 1 mạch liên tiếp 3C duy nhất!',
+    memory: 'CH₄ (1), C₂H₆ (1), C₃H₈ (1) KHÔNG có đồng phân. Từ C₄H₁₀ (2) trở đi mới có đồng phân mạch carbon: C₅H₁₂ (3), C₆H₁₄ (5).'
+  },
+  {
+    id: 'chem-iso-18', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Thông hiểu', source: 'Đồng phân mạch hở',
+    q: 'Trong 3 đồng phân cấu tạo của pentane (C₅H₁₂), công thức cấu tạo nào có 1 nguyên tử carbon bậc IV (liên kết trực tiếp với 4 nguyên tử carbon khác)?',
+    options: [
+      'C(CH₃)₄ (2,2-dimethylpropane / neopentane).',
+      'CH₃–CH₂–CH₂–CH₂–CH₃ (pentane).',
+      'CH₃–CH(CH₃)–CH₂–CH₃ (2-methylbutane / isopentane).',
+      'Không có đồng phân nào của C₅H₁₂ có carbon bậc IV.'
+    ],
+    answer: 0,
+    keywords: ['Neopentane C(CH₃)₄', 'Carbon bậc IV ở trung tâm', '3 đồng phân C₅H₁₂'],
+    hint: 'Mạch chính ngắn nhất của C₅H₁₂ là mạch 3C với 2 nhánh –CH₃ cùng gắn vào C ở giữa (hình chữ thập)!',
+    memory: '3 đồng phân của C₅H₁₂: (1) mạch 5C không nhánh (pentane); (2) mạch 4C + 1 nhánh (2-methylbutane, có C bậc III); (3) mạch 3C + 2 nhánh trên cùng C giữa (2,2-dimethylpropane, có 1 C bậc IV).'
+  },
+  {
+    id: 'chem-iso-19', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Thông hiểu', source: 'Đồng phân mạch hở',
+    q: 'Cặp chất CH₂=CH–CH₂–CH₃ (but-1-ene) và CH₃–CH=CH–CH₃ (but-2-ene) thuộc loại đồng phân cấu tạo nào?',
+    options: [
+      'Đồng phân vị trí liên kết bội (cùng mạch 4C không nhánh, khác vị trí nối đôi C=C).',
+      'Đồng phân mạch carbon.',
+      'Đồng phân nhóm chức.',
+      'Không phải đồng phân mà là đồng đẳng.'
+    ],
+    answer: 0,
+    keywords: ['But-1-ene vs But-2-ene', 'Đồng phân vị trí liên kết đôi', 'Cùng mạch 4C không nhánh'],
+    hint: 'Cả hai đều có mạch 4C không nhánh, chỉ khác vị trí nối đôi ở C1 hay C2!',
+    memory: '3 đồng phân cấu tạo alkene của C₄H₈ gồm: but-1-ene và but-2-ene (đồng phân vị trí liên kết đôi với nhau), và 2-methylpropene (đồng phân mạch carbon với hai chất kia).'
+  },
+  {
+    id: 'chem-iso-20', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Ứng với công thức phân tử C₅H₁₀, có bao nhiêu đồng phân CẤU TẠO mạch hở (alkene, không tính đồng phân hình học)?',
+    options: [
+      '5 đồng phân.',
+      '3 đồng phân.',
+      '4 đồng phân.',
+      '6 đồng phân.'
+    ],
+    answer: 0,
+    keywords: ['C₅H₁₀ alkene mạch hở = 5 đồng phân cấu tạo', 'Mạch 5C: 2; Mạch 4C+1 nhánh: 3'],
+    hint: 'Liệt kê từng khung mạch: khung 5C thẳng gắn nối đôi được 2 vị trí; khung 4C có 1 nhánh gắn nối đôi được 3 vị trí; khung chữ thập C(CH₃)₄ không gắn được nối đôi!',
+    memory: '5 đồng phân cấu tạo alkene của C₅H₁₀: (1) pent-1-ene, (2) pent-2-ene, (3) 2-methylbut-1-ene, (4) 3-methylbut-1-ene, (5) 2-methylbut-2-ene. (Khung neopentane không thể gắn nối đôi vì C giữa đã đủ hóa trị IV!).'
+  },
+  {
+    id: 'chem-iso-21', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Ứng với công thức phân tử C₅H₈, có bao nhiêu đồng phân ALKYNE mạch hở (chứa 1 liên kết ba C≡C)?',
+    options: [
+      '3 đồng phân.',
+      '2 đồng phân.',
+      '4 đồng phân.',
+      '5 đồng phân.'
+    ],
+    answer: 0,
+    keywords: ['C₅H₈ alkyne = 3 đồng phân', 'Pent-1-yne, Pent-2-yne, 3-methylbut-1-yne'],
+    hint: 'Thử gắn nối ba C≡C vào mạch 5C (2 vị trí) và mạch 4C có 1 nhánh (chú ý hóa trị IV của C nhánh, chỉ gắn được 1 vị trí)!',
+    memory: '3 đồng phân alkyne của C₅H₈: (1) CH≡C–CH₂–CH₂–CH₃ (pent-1-yne); (2) CH₃–C≡C–CH₂–CH₃ (pent-2-yne); (3) CH≡C–CH(CH₃)–CH₃ (3-methylbut-1-yne).'
+  },
+  {
+    id: 'chem-iso-22', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Thông hiểu', source: 'Đồng phân mạch hở',
+    q: 'Ứng với công thức phân tử C₄H₁₀O, TỔNG số đồng phân cấu tạo mạch hở (gồm cả alcohol và ether) là bao nhiêu?',
+    options: [
+      '7 đồng phân (4 alcohol + 3 ether).',
+      '5 đồng phân (3 alcohol + 2 ether).',
+      '6 đồng phân (4 alcohol + 2 ether).',
+      '4 đồng phân (2 alcohol + 2 ether).'
+    ],
+    answer: 0,
+    keywords: ['C₄H₁₀O tổng 7 đồng phân', '4 alcohol (butan-1-ol, butan-2-ol, 2-methylpropan-1-ol, 2-methylpropan-2-ol)', '3 ether'],
+    hint: 'Gốc –C₄H₉ có 4 kiểu cấu tạo → 4 alcohol. Với ether R–O–R′ chia 4C thành (1C–O–3C có 2 kiểu nhánh/thẳng) và (2C–O–2C có 1 kiểu) → 3 ether!',
+    memory: 'Con số vàng cần nhớ với C₄H₁₀O: 4 alcohol + 3 ether = 7 đồng phân cấu tạo. (Ether: CH₃–O–CH₂CH₂CH₃, CH₃–O–CH(CH₃)₂ và CH₃CH₂–O–CH₂CH₃).'
+  },
+  {
+    id: 'chem-iso-23', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Trong 4 đồng phân alcohol mạch hở của C₄H₁₀O, có bao nhiêu alcohol bậc I, bậc II và bậc III lần lượt?',
+    options: [
+      '2 alcohol bậc I; 1 alcohol bậc II; 1 alcohol bậc III.',
+      '1 alcohol bậc I; 2 alcohol bậc II; 1 alcohol bậc III.',
+      '3 alcohol bậc I; 1 alcohol bậc II; 0 alcohol bậc III.',
+      '2 alcohol bậc I; 2 alcohol bậc II; 0 alcohol bậc III.'
+    ],
+    answer: 0,
+    keywords: ['Bậc alcohol = bậc của C gắn –OH', 'C₄H₁₀O: 2 bậc I, 1 bậc II, 1 bậc III'],
+    hint: 'Xét bậc của nguyên tử C trực tiếp mang nhóm –OH trong 4 chất: CH₃CH₂CH₂CH₂OH, CH₃CH(OH)CH₂CH₃, (CH₃)₂CHCH₂OH, (CH₃)₃COH!',
+    memory: '4 alcohol C₄H₁₀O: 2 bậc I (butan-1-ol, 2-methylpropan-1-ol), 1 bậc II (butan-2-ol), 1 bậc III (2-methylpropan-2-ol / tert-butyl alcohol).'
+  },
+  {
+    id: 'chem-iso-24', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Thông hiểu', source: 'Đồng phân mạch hở',
+    q: 'Ứng với công thức phân tử C₃H₇Cl có bao nhiêu đồng phân cấu tạo mạch hở?',
+    options: [
+      '2 đồng phân (1-chloropropane và 2-chloropropane).',
+      '1 đồng phân.',
+      '3 đồng phân.',
+      '4 đồng phân.'
+    ],
+    answer: 0,
+    keywords: ['Gốc –C₃H₇ có 2 đồng phân (propyl, isopropyl)', 'C₃H₇Cl có 2 đồng phân'],
+    hint: 'Mạch 3C đối xứng nên chỉ có 2 vị trí khác nhau để gắn nguyên tử Cl: đầu mạch (C1) hoặc giữa mạch (C2)!',
+    memory: 'Số đồng phân gốc alkyl no (–CnH2n+1) siêu hữu ích: –CH₃ (1), –C₂H₅ (1), –C₃H₇ (2), –C₄H₉ (4), –C₅H₁₁ (8). Áp dụng ngay cho R–Cl, R–Br, R–OH, R–NH₂!'
+  },
+  {
+    id: 'chem-iso-25', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Ứng với công thức phân tử C₂H₄Cl₂ có bao nhiêu đồng phân cấu tạo mạch hở?',
+    options: [
+      '2 đồng phân (CHCl₂–CH₃ và CH₂Cl–CH₂Cl).',
+      '1 đồng phân.',
+      '3 đồng phân.',
+      '4 đồng phân.'
+    ],
+    answer: 0,
+    keywords: ['C₂H₄Cl₂ có 2 đồng phân', '1,1-dichloroethane và 1,2-dichloroethane'],
+    hint: 'Hai nguyên tử Cl có thể cùng gắn trên 1 nguyên tử C (vị trí 1,1) hoặc gắn trên 2 nguyên tử C khác nhau (vị trí 1,2)!',
+    memory: 'Dẫn xuất 2 nguyên tử halogen C₂H₄Cl₂ có 2 đồng phân vị trí: CH₃–CHCl₂ (1,1-dichloroethane) và ClCH₂–CH₂Cl (1,2-dichloroethane).'
+  },
+  {
+    id: 'chem-iso-26', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Ứng với công thức phân tử C₃H₆Cl₂ có bao nhiêu đồng phân cấu tạo mạch hở?',
+    options: [
+      '4 đồng phân.',
+      '2 đồng phân.',
+      '3 đồng phân.',
+      '5 đồng phân.'
+    ],
+    answer: 0,
+    keywords: ['C₃H₆Cl₂ = 4 đồng phân', '1,1-; 2,2-; 1,2-; 1,3-dichloropropane'],
+    hint: 'Đặt 2 nguyên tử Cl lên mạch 3C (1–2–3): cùng 1 C có (1,1) và (2,2); khác C có (1,2) và (1,3)!',
+    memory: '4 đồng phân của C₃H₆Cl₂: (1) CHCl₂–CH₂–CH₃ (1,1); (2) CH₃–CCl₂–CH₃ (2,2); (3) CH₂Cl–CHCl–CH₃ (1,2); (4) CH₂Cl–CH₂–CH₂Cl (1,3). (Lưu ý 3,3 trùng 1,1 và 2,3 trùng 1,2!).'
+  },
+  {
+    id: 'chem-iso-27', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Ứng với công thức phân tử C₄H₈O (k = 1), có bao nhiêu đồng phân CARBONYL mạch hở (gồm aldehyde và ketone)?',
+    options: [
+      '3 đồng phân (2 aldehyde và 1 ketone).',
+      '2 đồng phân (1 aldehyde và 1 ketone).',
+      '4 đồng phân (2 aldehyde và 2 ketone).',
+      '3 đồng phân (1 aldehyde và 2 ketone).'
+    ],
+    answer: 0,
+    keywords: ['C₄H₈O carbonyl = 3', '2 aldehyde: C₃H₇–CHO (2 gốc C₃H₇)', '1 ketone: CH₃–CO–C₂H₅'],
+    hint: 'Aldehyde có dạng C₃H₇–CHO (mà gốc C₃H₇ có 2 kiểu); Ketone có dạng R–CO–R′ với tổng 3C hai bên nên chỉ có 1C và 2C!',
+    memory: 'C₄H₈O có 3 đồng phân carbonyl bền: 2 aldehyde (CH₃CH₂CH₂CHO và (CH₃)₂CHCHO) + 1 ketone (CH₃–CO–CH₂CH₃, butanone).'
+  },
+  {
+    id: 'chem-iso-28', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Ứng với công thức phân tử C₄H₈O₂, có bao nhiêu đồng phân ĐƠN CHỨC mạch hở (tính cả carboxylic acid và ester)?',
+    options: [
+      '6 đồng phân (2 carboxylic acid và 4 ester).',
+      '4 đồng phân (2 carboxylic acid và 2 ester).',
+      '5 đồng phân (2 carboxylic acid và 3 ester).',
+      '6 đồng phân (3 carboxylic acid và 3 ester).'
+    ],
+    answer: 0,
+    keywords: ['C₄H₈O₂ đơn chức = 6', '2 acid: C₃H₇COOH', '4 ester: HCOOC₃H₇ (2), CH₃COOC₂H₅ (1), C₂H₅COOCH₃ (1)'],
+    hint: 'Acid dạng C₃H₇–COOH có 2 chất; Ester R–COO–R′ có 3 cặp (0C+3C: 2 chất; 1C+2C: 1 chất; 2C+1C: 1 chất)!',
+    memory: 'Con số vàng C₄H₈O₂: 2 carboxylic acid (butanoic acid, 2-methylpropanoic acid) + 4 ester (propyl formate, isopropyl formate, ethyl acetate, methyl propanoate) = 6 đồng phân đơn chức.'
+  },
+  {
+    id: 'chem-iso-29', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Ứng với công thức phân tử C₃H₉N (k = 0), có bao nhiêu đồng phân AMINE mạch hở?',
+    options: [
+      '4 đồng phân (2 amine bậc I, 1 amine bậc II, 1 amine bậc III).',
+      '3 đồng phân (2 amine bậc I, 1 amine bậc II).',
+      '2 đồng phân (1 amine bậc I, 1 amine bậc II).',
+      '5 đồng phân.'
+    ],
+    answer: 0,
+    keywords: ['C₃H₉N = 4 amine', 'Bậc I: C₃H₇NH₂ (2)', 'Bậc II: CH₃–NH–C₂H₅ (1); Bậc III: (CH₃)₃N (1)'],
+    hint: 'Đừng quên amine bậc III trimethylamine N(CH₃)₃ nhé!',
+    memory: '4 amine của C₃H₉N: bậc I gồm CH₃CH₂CH₂NH₂ và (CH₃)₂CHNH₂; bậc II là CH₃–NH–CH₂CH₃; bậc III là (CH₃)₃N. (Mẹo: công thức đếm nhanh amine no đơn chức là 2ⁿ⁻¹ với n ≤ 4 → 2² = 4!).'
+  },
+  {
+    id: 'chem-iso-30', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Thông hiểu', source: 'Đồng phân mạch hở',
+    q: 'Công thức cấu tạo nào sau đây viết SAI HÓA TRỊ của nguyên tử carbon?',
+    options: [
+      'CH₃–CH(CH₃)=CH–CH₃.',
+      'CH₂=C(CH₃)–CH₃.',
+      'CH≡C–CH(CH₃)–CH₃.',
+      'CH₃–C(CH₃)₂–CH₃.'
+    ],
+    answer: 0,
+    keywords: ['Kiểm tra hóa trị IV của C', '–CH(CH₃)= có 5 liên kết → SAI'],
+    hint: 'Đếm tổng số liên kết quanh từng nguyên tử C: 1 nối đơn = 1, 1 nối đôi = 2, 1 nối ba = 3, mỗi nguyên tử H = 1!',
+    memory: 'Trong CH₃–CH(CH₃)=CH–CH₃, nguyên tử C thứ 2 liên kết với: 1 nhóm CH₃ bên trái (1) + 1 nguyên tử H (1) + 1 nhánh CH₃ (1) + 1 nối đôi bên phải (2) = hóa trị 5 → SAI! Phải bỏ H thành CH₃–C(CH₃)=CH–CH₃.'
+  },
+  {
+    id: 'chem-iso-31', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Thông hiểu', source: 'Đồng phân mạch hở',
+    q: 'Xét 3 công thức thu gọn: (1) CH₃–CH₂–CH(CH₃)–CH₃; (2) CH₃–CH(CH₃)–CH₂–CH₃; (3) (CH₃)₂CH–CH₂–CH₃. Nhận xét nào sau đây ĐÚNG?',
+    options: [
+      'Cả 3 công thức đều biểu diễn CÙNG MỘT CHẤT duy nhất (2-methylbutane).',
+      'Đây là 3 đồng phân cấu tạo khác nhau của C₅H₁₂.',
+      '(1) và (2) là 2 đồng phân vị trí nhánh khác nhau.',
+      'Chỉ có (1) và (3) trùng nhau, còn (2) là chất khác.'
+    ],
+    answer: 0,
+    keywords: ['Bẫy lật ngược công thức', 'Đều là 2-methylbutane', 'CÙNG 1 chất'],
+    hint: 'Lật ngược công thức (1) từ phải sang trái sẽ ra ngay công thức (2); gộp 2 nhóm CH₃ ở đầu sẽ ra (3)!',
+    memory: 'Mẹo tránh viết trùng: đánh số mạch chính 4C từ đầu GẦN nhánh hơn → cả (1), (2), (3) đều có nhánh –CH₃ ở vị trí C số 2 nên tất cả chỉ là MỘT chất 2-methylbutane.'
+  },
+  {
+    id: 'chem-iso-32', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Hợp chất hữu cơ X có công thức phân tử C₄H₈O₂. Trên phổ hồng ngoại (IR) của X xuất hiện đồng thời peak sắc nhọn mạnh ở 1712 cm⁻¹ và dải hấp thụ rất rộng ở 3300 – 2500 cm⁻¹. Số công thức cấu tạo phù hợp với X là:',
+    options: [
+      '2 công thức cấu tạo (CH₃CH₂CH₂COOH và (CH₃)₂CHCOOH).',
+      '4 công thức cấu tạo (4 ester).',
+      '6 công thức cấu tạo (2 acid và 4 ester).',
+      '1 công thức cấu tạo duy nhất.'
+    ],
+    answer: 0,
+    keywords: ['IR có C=O + dải O–H 3300–2500 → Carboxylic acid', 'C₄H₈O₂ dạng C₃H₇COOH', '2 đồng phân acid'],
+    hint: 'Dải rộng 3300–2500 cm⁻¹ kèm peak C=O 1712 cm⁻¹ khẳng định X là carboxylic acid C₃H₇–COOH!',
+    memory: 'Phổ IR loại bỏ 4 ester, chỉ giữ lại carboxylic acid C₃H₇–COOH → vì gốc C₃H₇ có 2 cấu tạo (mạch thẳng và mạch nhánh) nên X có đúng 2 công thức cấu tạo.'
+  },
+  {
+    id: 'chem-iso-33', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Hợp chất hữu cơ Y có CTPT C₄H₈O. Phổ IR của Y có peak sắc nhọn mạnh ở 1725 cm⁻¹ và cặp 2 peak đặc trưng ở 2820 cm⁻¹ và 2720 cm⁻¹. Y có thể là những chất nào?',
+    options: [
+      'CH₃–CH₂–CH₂–CHO (butanal) hoặc (CH₃)₂CH–CHO (2-methylpropanal).',
+      'CH₃–CO–CH₂–CH₃ (butanone).',
+      'CH₂=CH–CH₂–CH₂–OH.',
+      'CH₃–O–CH=CH–CH₃.'
+    ],
+    answer: 0,
+    keywords: ['IR có C=O (1725) + cặp C–H (2820, 2720) → Aldehyde', '2 đồng phân aldehyde C₄H₈O'],
+    hint: 'Cặp 2 peak ở vùng 2830–2695 cm⁻¹ là "dấu vân tay" của nhóm –CHO (aldehyde)!',
+    memory: 'Có peak C=O và cặp peak C–H (2830–2695 cm⁻¹) ⇒ Y chắc chắn là aldehyde (C₃H₇–CHO) ⇒ có 2 đồng phân mạch carbon là butanal và 2-methylpropanal.'
+  },
+  {
+    id: 'chem-iso-34', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Thông hiểu', source: 'Đồng phân mạch hở',
+    q: 'Cho CTPT C₄H₆ (độ bất bão hòa k = 2). Ngoài 2 đồng phân alkyne (có 1 liên kết ba), C₄H₆ còn có bao nhiêu đồng phân ALKADIENE mạch hở (có 2 liên kết đôi C=C)?',
+    options: [
+      '2 đồng phân (CH₂=CH–CH=CH₂ và CH₂=C=CH–CH₃).',
+      '1 đồng phân duy nhất.',
+      '3 đồng phân.',
+      '4 đồng phân.'
+    ],
+    answer: 0,
+    keywords: ['k = 2 mạch hở: 1 nối ba hoặc 2 nối đôi', 'Buta-1,3-diene và Buta-1,2-diene'],
+    hint: 'Với mạch 4C đặt 2 nối đôi có 2 cách: (1,3) là liên hợp và (1,2) là liền kề; còn mạch 3C+1 nhánh không đặt được 2 nối đôi!',
+    memory: 'Hợp chất mạch hở k = 2 (như C₄H₆) có 2 dạng chính: 1 liên kết ba (but-1-yne, but-2-yne) HOẶC 2 liên kết đôi (buta-1,3-diene, buta-1,2-diene) ⇒ tổng 4 đồng phân cấu tạo mạch hở.'
+  },
+  {
+    id: 'chem-iso-35', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Thông hiểu', source: 'Đồng phân mạch hở',
+    q: 'Cho hai đồng phân C₄H₁₀O là CH₃–CH₂–CH₂–CH₂–OH và CH₃–CH(CH₃)–CH₂–OH. Chúng thuộc loại đồng phân nào với nhau?',
+    options: [
+      'Đồng phân mạch carbon (cùng nhóm chức –OH ở đầu mạch C1, khác mạch không nhánh và mạch nhánh).',
+      'Đồng phân nhóm chức.',
+      'Đồng phân vị trí nhóm chức (cùng mạch không nhánh).',
+      'Đồng phân hình học cis – trans.'
+    ],
+    answer: 0,
+    keywords: ['Butan-1-ol vs 2-methylpropan-1-ol', 'Đồng phân mạch carbon', 'Khác khung C'],
+    hint: 'Một chất có khung 4C không nhánh, chất kia có khung 3C + 1 nhánh –CH₃!',
+    memory: 'Cả hai đều có nhóm –OH gắn ở C số 1 nhưng bộ khung carbon khác nhau (4C thẳng vs 3C + 1 nhánh) → đồng phân mạch carbon.'
+  },
+  {
+    id: 'chem-iso-36', subject: 'chem', semester: 'hk1', topic: 'chem_iso', level: 'Vận dụng', source: 'Đồng phân mạch hở',
+    q: 'Một alkane X có công thức phân tử C₆H₁₄. Khi thay thế 1 nguyên tử H trong X bằng 1 nguyên tử Cl chỉ thu được ĐÚNG 2 dẫn xuất monochloro đồng phân (C₆H₁₃Cl). Công thức cấu tạo của X là:',
+    options: [
+      '(CH₃)₂CH–CH(CH₃)₂ (2,3-dimethylbutane).',
+      'CH₃–CH₂–CH₂–CH₂–CH₂–CH₃ (hexane).',
+      'CH₃–CH(CH₃)–CH₂–CH₂–CH₃ (2-methylpentane).',
+      '(CH₃)₃C–CH₂–CH₃ (2,2-dimethylbutane).'
+    ],
+    answer: 0,
+    keywords: ['Tính đối xứng trục phân tử', '2,3-dimethylbutane có 2 vị trí H khác nhau', 'Thế Cl tạo đúng 2 sản phẩm'],
+    hint: 'Xét trục đối xứng của từng đồng phân C₆H₁₄: chất nào chỉ có đúng 2 loại nguyên tử H tương đương nhau (4 nhóm –CH₃ như nhau và 2 nhóm –CH– như nhau)?',
+    memory: '2,3-dimethylbutane (CH₃)₂CH–CH(CH₃)₂ đối xứng cực cao: 4 nhóm –CH₃ tương đương (vị trí 1) và 2 nhóm –CH– tương đương (vị trí 2) → thế 1 Cl chỉ cho đúng 2 sản phẩm! (Hexane cho 3; 2,2-dimethylbutane cho 3; 2-methylpentane cho 5).'
   }
 ];
 
