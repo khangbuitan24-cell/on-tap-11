@@ -16,6 +16,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%2338bdf8' stroke='%231e293b' stroke-width='4'/%3E%3Cpath d='M16 26c6-8 16-6 14 4-2 8-10 10-14 6z' fill='%234ade80'/%3E%3Cpath d='M38 16c8 2 14 10 12 18-3 6-12 4-14-4-2-6-2-12 2-14z' fill='%234ade80'/%3E%3C/svg%3E" />
   <script src="./tailwindcss.min.js"></script>
   <script src="./geo_hk2_data.js"></script>
+  <script src="./chem_hk1_extra.js"></script>
   <style>
     :root {
       --ink: #1e293b;
@@ -1197,6 +1198,275 @@
     #btn-install-app {
       animation: softPulseInstall 2.6s ease-in-out infinite;
     }
+
+    /* ==================== CHEM HK1 HUB, ISOMER STUDIO & THEORY ==================== */
+    .chem-hub-btn {
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+    .chem-hub-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--ink);
+    }
+    .chem-hub-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* Isomer Structural Assembly Board */
+    .iso-canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f8fafc 100%);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: inset 0 2px 0 rgba(148, 163, 184, 0.25), 0 4px 0 var(--ink);
+      overflow: hidden;
+    }
+    .iso-board-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 205px;
+    }
+    .iso-bond-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .iso-slot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-width: 68px;
+      height: 46px;
+      padding: 0 10px;
+      border: 3px dashed #64748b;
+      border-radius: 15px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+      z-index: 2;
+    }
+    .iso-slot:hover {
+      background: #fef9c3;
+      border-color: var(--ink);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .iso-slot.slot-target {
+      border: 3px solid #ea580c;
+      background: #ffedd5;
+      box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.35);
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+    .iso-slot.filled {
+      border: 3px solid var(--ink);
+      border-style: solid;
+      background: #fde047;
+      color: #0f172a;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+    .iso-slot.filled.kind-alkyl { background: #bae6fd; }
+    .iso-slot.filled.kind-core  { background: #fde68a; }
+    .iso-slot.filled.kind-bond  { background: #ddd6fe; }
+    .iso-slot.filled.kind-func  { background: #fbcfe8; }
+    .iso-slot.filled.kind-distractor { background: #e2e8f0; }
+    @keyframes isoSlotPop {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      45% { transform: translate(-50%, -50%) scale(1.12); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes isoSlotShake {
+      0%, 100% { transform: translate(-50%, -50%); }
+      25% { transform: translate(calc(-50% - 6px), -50%); }
+      50% { transform: translate(calc(-50% + 6px), -50%); }
+      75% { transform: translate(calc(-50% - 4px), -50%); }
+    }
+    .iso-slot.slot-ok {
+      background: #86efac !important;
+      border-color: #14532d !important;
+      box-shadow: 0 4px 0 #14532d !important;
+      animation: isoSlotPop 0.38s ease;
+    }
+    .iso-slot.slot-err {
+      background: #fecdd3 !important;
+      border-color: #9f1239 !important;
+      box-shadow: 0 4px 0 #9f1239 !important;
+      animation: isoSlotShake 0.38s ease;
+    }
+    .iso-piece {
+      border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      box-shadow: 0 4px 0 var(--ink);
+      padding: 8px 15px;
+      font-weight: 900;
+      font-size: 15px;
+      color: #0f172a;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+    }
+    .iso-piece.kind-alkyl { background: #bae6fd; }
+    .iso-piece.kind-core  { background: #fde68a; }
+    .iso-piece.kind-bond  { background: #ddd6fe; }
+    .iso-piece.kind-func  { background: #fbcfe8; }
+    .iso-piece.kind-distractor { background: #e2e8f0; }
+    .iso-piece:hover:not(.used) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--ink);
+    }
+    .iso-piece.picked {
+      outline: 3px solid #ea580c;
+      outline-offset: 2px;
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 7px 0 var(--ink);
+    }
+    .iso-piece.used {
+      opacity: 0.3;
+      box-shadow: none;
+      transform: scale(0.94);
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+
+    /* Visual Sorting Cards & Buckets */
+    .sort-card {
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--ink);
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      user-select: none;
+    }
+    .sort-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--ink);
+    }
+    .sort-card.picked {
+      background: #fef08a;
+      outline: 3px solid #ea580c;
+      transform: translateY(-3px) scale(1.02);
+    }
+    .sort-card.card-ok {
+      background: #dcfce7 !important;
+      border-color: #15803d !important;
+    }
+    .sort-card.card-err {
+      background: #ffe4e6 !important;
+      border-color: #be123c !important;
+    }
+    .sort-bucket {
+      border: 3px dashed var(--ink);
+      border-radius: 20px;
+      padding: 10px;
+      min-height: 120px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-style 0.14s ease;
+      cursor: pointer;
+    }
+    .sort-bucket.bucket-ready {
+      border-style: solid;
+      box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.32);
+    }
+
+    /* Essay Quick Chemistry Symbol Bar */
+    .chem-sym-btn {
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      background: #ffffff;
+      box-shadow: 0 2px 0 var(--ink);
+      padding: 4px 9px;
+      font-weight: 900;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+    .chem-sym-btn:hover { background: #fef08a; transform: translateY(-1px); }
+    .chem-sym-btn:active { transform: translateY(2px); box-shadow: none; }
+
+    /* Theory Active Recall Blur */
+    .recall-mode .theory-point strong,
+    .recall-mode .theory-point code,
+    .recall-mode .theory-point u {
+      background: #1e293b;
+      color: transparent !important;
+      border-radius: 6px;
+      padding: 0 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .recall-mode .theory-point .revealed {
+      background: #fef08a !important;
+      color: #0f172a !important;
+    }
+
+    /* 3D Flip Flashcards */
+    .flashcard-scene {
+      perspective: 1100px;
+    }
+    .flashcard-box {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.34, 1.32, 0.64, 1);
+    }
+    .flashcard-box.flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 7px 0 var(--ink);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard-front {
+      background: linear-gradient(135deg, #fffdf5 0%, #fef9c3 100%);
+    }
+    .flashcard-back {
+      background: linear-gradient(135deg, #ecfdf5 0%, #bbf7d0 100%);
+      transform: rotateY(180deg);
+    }
+
+    @media (max-width: 520px) {
+      .iso-slot {
+        min-width: 54px;
+        height: 40px;
+        font-size: 12.5px;
+        padding: 0 6px;
+      }
+      .iso-piece {
+        padding: 7px 11px;
+        font-size: 13.5px;
+      }
+      .flashcard-box {
+        min-height: 260px;
+      }
+    }
   </style>
 </head>
 <body data-device="desktop" data-screen="home" data-subject="geo">
@@ -1224,8 +1494,8 @@
   <!-- Main App Shell -->
   <div id="app-shell" class="relative z-10 max-w-4xl mx-auto px-3 sm:px-5 pt-3 pb-10">
     <!-- Top Cartoon Navigation Bar -->
-    <header id="top-header" class="comic-card-sm px-3 sm:px-5 py-2.5 mb-4 flex items-center justify-between gap-2 bg-[#fffdf5]">
-      <button id="btn-logo-home" type="button" class="flex items-center gap-2 text-left cursor-pointer bg-transparent border-0 p-0 min-w-0">
+    <header id="top-header" class="comic-card-sm px-3 sm:px-5 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-2 bg-[#fffdf5]">
+      <button id="btn-logo-home" type="button" class="flex items-center gap-2 text-left cursor-pointer bg-transparent border-0 p-0 min-w-[175px]">
         <div id="header-logo-icon" class="logo-icon w-10 h-10 rounded-2xl bg-[#38bdf8] border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-xl shrink-0">
           🌍
         </div>
@@ -1233,11 +1503,11 @@
           <div id="header-logo-title" class="logo-title font-black text-base sm:text-lg leading-tight tracking-tight text-[#1e293b] truncate">
             ĐỊA LÍ 11 <span class="text-[#ea580c]">• HK1</span>
           </div>
-          <div id="header-logo-sub" class="logo-sub text-xs font-bold text-[#475569]">Địa lí &amp; Hóa học 11 — Hoạt Hình</div>
+          <div id="header-logo-sub" class="logo-sub text-xs font-bold text-[#475569] truncate">Địa lí &amp; Hóa học 11 — Hoạt Hình</div>
         </div>
       </button>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <button id="btn-install-app" type="button" class="comic-btn bg-[#fde047] hover:bg-[#facc15] px-2.5 py-1.5 text-xs flex items-center gap-1" title="Cài thành App lên màn hình Điện thoại hoặc Máy tính">
           <span>📲</span>
           <span class="hidden sm:inline">Cài App</span>
@@ -1275,8 +1545,8 @@
           <div class="text-xs sm:text-sm font-black text-[#1e293b] flex items-center gap-1.5">
             <span>🎯</span> Chọn Môn Học &amp; Học Kì Ôn Tập
           </div>
-          <span class="text-[11px] font-extrabold text-[#475569] bg-[#fef9c3] px-2.5 py-0.5 rounded-full border border-[#1e293b]">
-            2 môn • 2 học kì • 1.137 câu hỏi
+          <span id="total-bank-pill" class="text-[11px] font-extrabold text-[#475569] bg-[#fef9c3] px-2.5 py-0.5 rounded-full border border-[#1e293b]">
+            2 môn • 2 học kì • 1.185 câu hỏi
           </span>
         </div>
 
@@ -1300,9 +1570,9 @@
               <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#34d399] border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-xl sm:text-2xl shrink-0">🧪</div>
               <div class="min-w-0 flex-1">
                 <div class="font-black text-sm sm:text-base text-[#0f172a] leading-tight">Hóa Học 11</div>
-                <div class="subject-card-sub text-xs font-bold text-[#334155] mt-0.5">Cân bằng, pH, N–S, Phổ IR, Hữu cơ GDPT 2018</div>
+                <div class="subject-card-sub text-xs font-bold text-[#334155] mt-0.5">Cân bằng, N–S, Phổ IR, Đồng phân mạch hở &amp; Lý thuyết HK1</div>
                 <div class="inline-block mt-1 text-[11px] font-black px-2 py-0.5 rounded-full bg-white border border-[#1e293b]">
-                  <span id="sub-count-chem">60</span> câu
+                  <span id="sub-count-chem">108</span> câu
                 </div>
               </div>
             </div>
@@ -1326,6 +1596,43 @@
             <span>Cả năm</span>
             <span id="sem-badge-all" class="text-[11px] px-1.5 py-0.2 rounded-full bg-[#1e293b] text-white">1077</span>
           </button>
+        </div>
+
+        <!-- Quick-Launch Strip: Hóa 11 HK1 — Đồng phân mạch hở & Lý thuyết cuối kì 1 -->
+        <div class="pt-2 border-t-2 border-dashed border-[#cbd5e1] space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] sm:text-xs font-black text-[#0f172a] flex items-center gap-1">
+              <span>✨</span> Chuyên Đề Mới — Hóa Học 11 Cuối Kì 1
+            </span>
+            <span class="text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#fb7185] text-white border border-[#1e293b]">MỚI CẬP NHẬT</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="btn-open-isomer-studio" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#fef08a] to-[#fed7aa] flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-white border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-2xl shrink-0">🧩</div>
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-sm text-[#0f172a] leading-tight">Đồng Phân Mạch Hở</div>
+                <div class="text-[11.5px] font-bold text-[#334155] mt-0.5 leading-snug">Sắp xếp hình cấu tạo (14 + 5 vòng) &amp; Tự luận (10 bài)</div>
+                <div class="mt-1 inline-flex items-center gap-1 text-[10.5px] font-black px-2 py-0.5 rounded-full bg-white border border-[#1e293b]">
+                  <span>✅ Tiến độ:</span>
+                  <span id="hub-isomer-progress">0/29</span>
+                </div>
+              </div>
+              <span class="font-black text-lg text-[#1e293b] shrink-0">➔</span>
+            </button>
+
+            <button id="btn-open-chem-theory" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#bbf7d0] to-[#bae6fd] flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-white border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-2xl shrink-0">📖</div>
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-sm text-[#0f172a] leading-tight">Lý Thuyết Hóa Cuối Kì 1</div>
+                <div class="text-[11.5px] font-bold text-[#334155] mt-0.5 leading-snug">Tóm tắt C1–C3, 10 bẫy hay sai, Tự dò bài &amp; 16 Flashcard</div>
+                <div class="mt-1 inline-flex items-center gap-1 text-[10.5px] font-black px-2 py-0.5 rounded-full bg-white border border-[#1e293b]">
+                  <span>🃏 Đã thuộc:</span>
+                  <span id="hub-theory-progress">0/16</span>
+                </div>
+              </div>
+              <span class="font-black text-lg text-[#1e293b] shrink-0">➔</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1794,6 +2101,355 @@
       </div>
 
       <div id="players-list-container" class="space-y-2.5"></div>
+    </section>
+
+    <!-- SCREEN 6: OPEN-CHAIN ISOMER STUDIO (ĐỒNG PHÂN MẠCH HỞ — SẮP XẾP HÌNH & TỰ LUẬN) -->
+    <section id="screen-isomer" class="hidden space-y-3.5 sm:space-y-4">
+      <!-- Header Banner -->
+      <div class="comic-card p-4 sm:p-5 bg-gradient-to-br from-[#fef9c3] via-[#fffdf5] to-[#ffedd5] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="isomer-mascot" class="mascot-wrap w-14 h-14 sm:w-16 sm:h-16 shrink-0"></div>
+            <div class="min-w-0">
+              <div class="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-[#fb923c] text-white border border-[#1e293b] mb-0.5">
+                HÓA HỌC 11 • CHƯƠNG 3 &amp; CUỐI KÌ 1
+              </div>
+              <h2 class="text-lg sm:text-2xl font-black text-[#0f172a] leading-tight">
+                🧩 Xưởng Đồng Phân Mạch Hở
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-[#475569]">
+                Ghép hình cấu tạo trực quan, phân loại hình tránh bẫy bẻ góc &amp; luyện tự luận chuẩn thang điểm!
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-isomer-to-quiz" type="button" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-3 py-1.5 text-xs">
+              🎮 Trắc nghiệm ĐP
+            </button>
+            <button id="btn-isomer-to-theory" type="button" class="comic-btn bg-[#bae6fd] hover:bg-[#7dd3fc] px-3 py-1.5 text-xs">
+              📖 Lý thuyết HK1
+            </button>
+            <button id="btn-isomer-back" type="button" class="comic-btn bg-[#ffffff] hover:bg-[#e2e8f0] px-3 py-1.5 text-xs">
+              ← Trang chủ
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Pills -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-black">
+          <span class="comic-pill bg-[#bae6fd] px-2.5 py-0.5">🧱 Ghép cấu tạo: <strong id="iso-stat-build">0/14</strong></span>
+          <span class="comic-pill bg-[#fde047] px-2.5 py-0.5">🗂️ Sắp xếp hình: <strong id="iso-stat-sort">0/5</strong></span>
+          <span class="comic-pill bg-[#fbcfe8] px-2.5 py-0.5">✍️ Tự luận: <strong id="iso-stat-essay">0/10</strong></span>
+        </div>
+
+        <!-- Mode Tabs -->
+        <div class="flex flex-wrap gap-2 pt-1" id="iso-tabs">
+          <button type="button" class="seg-btn active" data-isotab="build">🧱 Ghép Hình Cấu Tạo (14)</button>
+          <button type="button" class="seg-btn" data-isotab="sort">🗂️ Sắp Xếp &amp; Phân Loại Hình (5)</button>
+          <button type="button" class="seg-btn" data-isotab="essay">✍️ Tự Luận Đồng Phân (10)</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: STRUCTURAL BUILDER (SẮP XẾP MẢNH HÌNH CẤU TẠO) -->
+      <div id="iso-panel-build" class="space-y-3.5">
+        <div class="comic-card p-3.5 sm:p-5 bg-[#fffdf5] space-y-3.5">
+          <!-- Puzzle Number Strip -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-black text-[#475569] uppercase tracking-wide">Chọn thử thách ghép hình (1–14):</div>
+            <div id="iso-build-nav" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Prompt Header -->
+          <div class="bg-[#fef9c3] border-2 border-[#1e293b] rounded-2xl p-3 sm:p-4 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="iso-b-formula" class="comic-pill bg-[#0f172a] text-[#fde047] px-3 py-0.5 text-sm">C₄H₁₀</span>
+              <span id="iso-b-k" class="comic-pill bg-white px-2.5 py-0.5 text-xs">k = 0</span>
+              <span id="iso-b-badge" class="comic-pill bg-[#bae6fd] px-2.5 py-0.5 text-xs">Đồng phân mạch C</span>
+              <span id="iso-b-level" class="comic-pill bg-[#e2e8f0] px-2.5 py-0.5 text-xs">Cơ bản</span>
+            </div>
+            <p id="iso-b-prompt" class="text-sm sm:text-base font-black text-[#0f172a] leading-snug pt-0.5"></p>
+            <p class="text-[11.5px] font-bold text-[#475569]">
+              💡 <strong>Cách làm:</strong> Chạm 1 mảnh nhóm nguyên tử bên dưới rồi chạm ô trống trên sơ đồ (hoặc kéo thả trực tiếp). Chạm vào ô đã điền để gỡ mảnh ra!
+            </p>
+          </div>
+
+          <!-- Interactive SVG Bond Stage -->
+          <div class="iso-canvas-wrap">
+            <div id="iso-board-stage" class="iso-board-stage"></div>
+          </div>
+
+          <!-- Color Legend & Piece Tray -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-extrabold text-[#475569]">
+              <span>🧰 Khay mảnh ghép (có thể có 1 mảnh gây nhiễu!):</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-[#bae6fd] border border-[#1e293b]">Gốc đầu</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#fde68a] border border-[#1e293b]">Khung C</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#ddd6fe] border border-[#1e293b]">Nối bội</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#fbcfe8] border border-[#1e293b]">Nhóm chức</span>
+              </div>
+            </div>
+            <div id="iso-piece-tray" class="flex flex-wrap items-center justify-center gap-2.5 p-3 bg-[#f8fafc] border-2 border-[#1e293b] rounded-2xl min-h-[64px]"></div>
+          </div>
+
+          <!-- Hint Box -->
+          <div id="iso-b-hint-box" class="hidden bg-[#e0f2fe] border-2 border-[#1e293b] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#0c4a6e]">
+            💡 <strong>Gợi ý:</strong> <span id="iso-b-hint-text"></span>
+          </div>
+
+          <!-- Action Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-iso-b-hint" type="button" class="comic-btn bg-[#bae6fd] hover:bg-[#7dd3fc] px-3.5 py-2 text-xs sm:text-sm">💡 Gợi ý</button>
+              <button id="btn-iso-b-reset" type="button" class="comic-btn bg-[#f1f5f9] hover:bg-[#e2e8f0] px-3.5 py-2 text-xs sm:text-sm">🔄 Xếp lại</button>
+              <button id="btn-iso-b-reveal" type="button" class="comic-btn bg-[#fde68a] hover:bg-[#fde047] px-3.5 py-2 text-xs sm:text-sm">👁️ Xem đáp án</button>
+            </div>
+            <div class="flex flex-wrap gap-2 ml-auto">
+              <button id="btn-iso-b-check" type="button" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-5 py-2 text-sm">
+                ✅ Kiểm tra cấu tạo
+              </button>
+              <button id="btn-iso-b-next" type="button" class="comic-btn bg-[#38bdf8] hover:bg-[#0ea5e9] px-4 py-2 text-sm">
+                Bài tiếp ➔
+              </button>
+            </div>
+          </div>
+
+          <!-- Result Feedback Card -->
+          <div id="iso-b-feedback" class="hidden comic-card-sm p-4 space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: VISUAL CARD SORTING & ORDERING -->
+      <div id="iso-panel-sort" class="hidden space-y-3.5">
+        <div class="comic-card p-3.5 sm:p-5 bg-[#fffdf5] space-y-3.5">
+          <div id="iso-sort-nav" class="flex flex-wrap gap-1.5"></div>
+          <div class="bg-[#e0f2fe] border-2 border-[#1e293b] rounded-2xl p-3 sm:p-4">
+            <h3 id="iso-sort-title" class="font-black text-base sm:text-lg text-[#0f172a]"></h3>
+            <p id="iso-sort-subtitle" class="text-xs sm:text-sm font-bold text-[#334155] mt-0.5"></p>
+          </div>
+
+          <!-- Dynamic Sort Stage -->
+          <div id="iso-sort-stage" class="space-y-3.5"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button id="btn-iso-s-reset" type="button" class="comic-btn bg-[#f1f5f9] hover:bg-[#e2e8f0] px-4 py-2 text-xs sm:text-sm">🔄 Làm lại vòng này</button>
+            <div class="flex gap-2 ml-auto">
+              <button id="btn-iso-s-check" type="button" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-5 py-2 text-sm">✅ Kiểm tra sắp xếp</button>
+              <button id="btn-iso-s-next" type="button" class="comic-btn bg-[#38bdf8] hover:bg-[#0ea5e9] px-4 py-2 text-sm">Vòng tiếp ➔</button>
+            </div>
+          </div>
+
+          <div id="iso-sort-feedback" class="hidden comic-card-sm p-4 space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: OPEN-CHAIN ISOMER ESSAYS (TỰ LUẬN ĐỒNG PHÂN) -->
+      <div id="iso-panel-essay" class="hidden space-y-3.5">
+        <div class="comic-card p-3.5 sm:p-5 bg-[#fffdf5] space-y-3.5">
+          <div class="space-y-1.5">
+            <div class="text-xs font-black text-[#475569] uppercase tracking-wide">Chọn bài tự luận đồng phân mạch hở (1–10):</div>
+            <div id="iso-essay-nav" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Essay Prompt Card -->
+          <div class="bg-[#fef9c3] border-2 border-[#1e293b] rounded-2xl p-3.5 sm:p-4 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="es-num-pill" class="comic-pill bg-[#0f172a] text-[#fde047] px-3 py-0.5 text-xs">Bài 1</span>
+              <span id="es-tag-pill" class="comic-pill bg-[#bae6fd] px-2.5 py-0.5 text-xs">Đồng phân mạch C</span>
+              <span id="es-level-pill" class="comic-pill bg-white px-2.5 py-0.5 text-xs">Cơ bản</span>
+            </div>
+            <h3 id="es-title" class="font-black text-base sm:text-lg text-[#0f172a] leading-snug"></h3>
+            <p id="es-question" class="text-xs sm:text-sm font-bold text-[#1e293b] whitespace-pre-line leading-relaxed bg-white/80 border-2 border-[#1e293b] rounded-xl p-3"></p>
+          </div>
+
+          <!-- Quick Chemical Symbol Toolbar -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-black text-[#475569]">⌨️ Chèn nhanh công thức &amp; ký hiệu hóa học vào bài làm:</div>
+            <div id="chem-sym-bar" class="flex flex-wrap gap-1.5">
+              <button type="button" class="chem-sym-btn" data-sym="CH₃">CH₃</button>
+              <button type="button" class="chem-sym-btn" data-sym="CH₂">CH₂</button>
+              <button type="button" class="chem-sym-btn" data-sym="CH">CH</button>
+              <button type="button" class="chem-sym-btn" data-sym="–">–</button>
+              <button type="button" class="chem-sym-btn" data-sym="=">=</button>
+              <button type="button" class="chem-sym-btn" data-sym="≡">≡</button>
+              <button type="button" class="chem-sym-btn" data-sym="(CH₃)">(CH₃)</button>
+              <button type="button" class="chem-sym-btn" data-sym="–OH">–OH</button>
+              <button type="button" class="chem-sym-btn" data-sym="–O–">–O–</button>
+              <button type="button" class="chem-sym-btn" data-sym="–CHO">–CHO</button>
+              <button type="button" class="chem-sym-btn" data-sym="–CO–">–CO–</button>
+              <button type="button" class="chem-sym-btn" data-sym="–COOH">–COOH</button>
+              <button type="button" class="chem-sym-btn" data-sym="–COO–">–COO–</button>
+              <button type="button" class="chem-sym-btn" data-sym="–Cl">–Cl</button>
+              <button type="button" class="chem-sym-btn" data-sym="→">→</button>
+              <button type="button" class="chem-sym-btn" data-sym="⇌">⇌</button>
+            </div>
+          </div>
+
+          <!-- Student Answer Textarea -->
+          <div class="space-y-1">
+            <textarea id="es-textarea" rows="6" placeholder="Nhập bài làm tự luận của bạn vào đây (tự động lưu nháp trên máy)..." class="w-full p-3.5 rounded-2xl bg-white font-bold text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#38bdf8]" style="border: 2.5px solid #1e293b;"></textarea>
+            <div class="flex items-center justify-between text-[11px] font-bold text-[#64748b]">
+              <span>💾 Bài viết tự động lưu nháp</span>
+              <span id="es-char-count">0 ký tự</span>
+            </div>
+          </div>
+
+          <!-- Step-by-step Hint Box -->
+          <div id="es-hint-box" class="hidden bg-[#e0f2fe] border-2 border-[#1e293b] rounded-2xl p-3 space-y-1 text-xs sm:text-sm font-bold text-[#0c4a6e]"></div>
+
+          <!-- Essay Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-es-hint" type="button" class="comic-btn bg-[#bae6fd] hover:bg-[#7dd3fc] px-3.5 py-2 text-xs sm:text-sm">💡 Mở gợi ý</button>
+              <button id="btn-es-clear" type="button" class="comic-btn bg-[#f1f5f9] hover:bg-[#e2e8f0] px-3.5 py-2 text-xs sm:text-sm">🗑️ Xóa nháp</button>
+            </div>
+            <div class="flex flex-wrap gap-2 ml-auto">
+              <button id="btn-es-check" type="button" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-5 py-2 text-sm">
+                🔍 So đáp án &amp; Tự chấm
+              </button>
+              <button id="btn-es-next" type="button" class="comic-btn bg-[#38bdf8] hover:bg-[#0ea5e9] px-4 py-2 text-sm">
+                Bài tiếp ➔
+              </button>
+            </div>
+          </div>
+
+          <!-- Solution & Rubric Panel -->
+          <div id="es-solution-panel" class="hidden comic-card-sm p-4 bg-[#ecfdf5] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-black text-base text-[#14532d]">✅ Đáp Án Chuẩn &amp; Thang Điểm Tự Chấm</div>
+              <span id="es-match-badge" class="comic-pill bg-[#fde047] px-3 py-0.5 text-xs"></span>
+            </div>
+            <div id="es-solution-svg" class="bg-white border-2 border-[#1e293b] rounded-2xl p-2.5"></div>
+            <div id="es-solution-body" class="text-xs sm:text-sm font-bold text-[#1e293b] leading-relaxed"></div>
+            <div class="space-y-1.5 pt-1 border-t-2 border-dashed border-[#86efac]">
+              <div class="text-xs font-black text-[#14532d]">📋 Tự tích vào các ý bạn đã làm đúng:</div>
+              <div id="es-rubric-list" class="space-y-1.5"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button id="btn-es-mark-done" type="button" class="comic-btn bg-[#fde047] hover:bg-[#facc15] px-4 py-2 text-xs sm:text-sm">
+                ⭐ Đánh dấu đã nắm vững bài này
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: GRADE 11 HK1 CHEMISTRY THEORY & FLASHCARDS (ÔN TẬP LÝ THUYẾT HÓA CUỐI KÌ 1) -->
+    <section id="screen-chem-theory" class="hidden space-y-3.5 sm:space-y-4">
+      <!-- Header Banner -->
+      <div class="comic-card p-4 sm:p-5 bg-gradient-to-br from-[#dcfce7] via-[#fffdf5] to-[#e0f2fe] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="theory-mascot" class="mascot-wrap w-14 h-14 sm:w-16 sm:h-16 shrink-0"></div>
+            <div class="min-w-0">
+              <div class="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-[#10b981] text-white border border-[#1e293b] mb-0.5">
+                HÓA HỌC 11 • TỔNG ÔN CUỐI KÌ 1 (GDPT 2018)
+              </div>
+              <h2 class="text-lg sm:text-2xl font-black text-[#0f172a] leading-tight">
+                📖 Ôn Tập Lý Thuyết Hóa Cuối Kì 1
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-[#475569]">
+                Trọn bộ trọng tâm Chương 1–3, 10 bẫy kinh điển, Tự dò bài ẩn từ khóa &amp; Flashcard lật thẻ!
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-theory-start-quiz" type="button" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-3.5 py-1.5 text-xs">
+              🚀 Thi thử HK1 ngay
+            </button>
+            <button id="btn-theory-to-isomer" type="button" class="comic-btn bg-[#fde047] hover:bg-[#facc15] px-3 py-1.5 text-xs">
+              🧩 Đồng phân mạch hở
+            </button>
+            <button id="btn-theory-back" type="button" class="comic-btn bg-[#ffffff] hover:bg-[#e2e8f0] px-3 py-1.5 text-xs">
+              ← Trang chủ
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 pt-1" id="theory-tabs">
+          <button type="button" class="seg-btn active" data-thtab="summary">📚 Tóm Tắt Trọng Tâm (C1–C3 &amp; Bẫy)</button>
+          <button type="button" class="seg-btn" data-thtab="flashcards">🃏 Flashcard Lật Thẻ (16)</button>
+          <button type="button" class="seg-btn" data-thtab="quickquiz">🎯 Luyện Đề Theo Chương</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: STRUCTURED SUMMARY + ACTIVE RECALL -->
+      <div id="th-panel-summary" class="space-y-3.5">
+        <div class="comic-card-sm p-3.5 bg-[#fffdf5] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5" id="th-chapter-filter">
+              <button type="button" class="seg-btn active" data-thch="all">🌈 Tất cả</button>
+              <button type="button" class="seg-btn" data-thch="th-c1">⚖️ C1: Cân bằng &amp; pH</button>
+              <button type="button" class="seg-btn" data-thch="th-c2">⚗️ C2: N – S</button>
+              <button type="button" class="seg-btn" data-thch="th-c3">📈 C3: Hữu cơ &amp; IR</button>
+              <button type="button" class="seg-btn" data-thch="th-traps">🚨 10 Bẫy hay sai</button>
+            </div>
+            <button id="btn-toggle-recall" type="button" class="comic-btn bg-[#fef08a] hover:bg-[#fde047] px-3 py-1.5 text-xs">
+              🙈 Bật chế độ Tự Dò Bài (Ẩn từ khóa)
+            </button>
+          </div>
+          <input id="th-search" type="text" placeholder="🔍 Tìm nhanh lý thuyết: Le Chatelier, Brønsted, thụ động, mưa acid, oleum, phổ IR, đồng phân..." class="w-full px-3.5 py-2 rounded-2xl bg-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#34d399]" style="border: 2.5px solid #1e293b;" />
+        </div>
+
+        <div id="th-chapters-container" class="space-y-3.5"></div>
+      </div>
+
+      <!-- TAB 2: 3D FLIP FLASHCARDS -->
+      <div id="th-panel-flashcards" class="hidden space-y-3.5">
+        <div class="comic-card p-4 sm:p-5 bg-[#fffdf5] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5" id="fc-filter-row">
+              <button type="button" class="seg-btn active" data-fcf="all">Tất cả (16)</button>
+              <button type="button" class="seg-btn" data-fcf="C1">C1</button>
+              <button type="button" class="seg-btn" data-fcf="C2">C2</button>
+              <button type="button" class="seg-btn" data-fcf="C3">C3</button>
+              <button type="button" class="seg-btn" data-fcf="ĐP">Đồng phân</button>
+              <button type="button" class="seg-btn" data-fcf="todo">🔁 Chưa thuộc</button>
+            </div>
+            <span class="comic-pill bg-[#bbf7d0] px-3 py-0.5 text-xs">✅ Đã thuộc: <strong id="fc-mastered-count">0/16</strong></span>
+          </div>
+
+          <div class="flashcard-scene max-w-2xl mx-auto">
+            <div id="fc-card-box" class="flashcard-box" tabindex="0" role="button" aria-label="Lật thẻ flashcard">
+              <div class="flashcard-face flashcard-front">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="fc-front-badge" class="comic-pill bg-[#fde047] px-3 py-0.5 text-xs">Chương 1</span>
+                  <span id="fc-counter" class="text-xs font-black text-[#475569]">Thẻ 1 / 16</span>
+                </div>
+                <div id="fc-front-text" class="text-base sm:text-xl font-black text-[#0f172a] text-center leading-snug py-4"></div>
+                <div class="text-center text-xs font-extrabold text-[#92400e]">👆 Chạm vào thẻ để lật xem đáp án!</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="comic-pill bg-[#4ade80] text-[#052e16] px-3 py-0.5 text-xs">✅ ĐÁP ÁN TRỌNG TÂM</span>
+                  <span id="fc-back-status" class="text-xs font-black text-[#14532d]"></span>
+                </div>
+                <div id="fc-back-text" class="text-sm sm:text-lg font-black text-[#052e16] text-center leading-relaxed py-4"></div>
+                <div class="text-center text-xs font-extrabold text-[#166534]">👆 Chạm lại để úp thẻ</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button id="btn-fc-prev" type="button" class="comic-btn bg-[#ffffff] hover:bg-[#e2e8f0] px-4 py-2 text-sm">← Thẻ trước</button>
+            <button id="btn-fc-toggle-ok" type="button" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-5 py-2 text-sm">✅ Đánh dấu đã thuộc</button>
+            <button id="btn-fc-next" type="button" class="comic-btn bg-[#38bdf8] hover:bg-[#0ea5e9] px-4 py-2 text-sm">Thẻ tiếp ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: QUICK QUIZ LAUNCHER BY HK1 CHAPTER -->
+      <div id="th-panel-quickquiz" class="hidden space-y-3.5">
+        <div class="comic-card p-4 sm:p-5 bg-[#fffdf5] space-y-3">
+          <div class="font-black text-base sm:text-lg text-[#0f172a]">🎯 Chọn Chuyên Đề Để Vào Thi Trắc Nghiệm Hóa 11 — Cuối Kì 1</div>
+          <p class="text-xs sm:text-sm font-bold text-[#475569]">
+            Mỗi ván tự động xáo câu hỏi &amp; đáp án A–B–C–D, có chấm điểm Combo, Bảng Vàng và Thẻ Ghi Nhớ sau từng câu!
+          </p>
+          <div id="th-quickquiz-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
+        </div>
+      </div>
     </section>
 
     <!-- NAME ENTRY PROMPT MODAL (Pops up if user starts playing without entering name) -->
@@ -3678,7 +4334,8 @@
     const QUESTION_BANK = [
       ...GEO_HK1_BANK.map(q => ({ ...q, subject: 'geo', semester: 'hk1' })),
       ...GEO_HK2_BANK,
-      ...CHEM_BANK
+      ...CHEM_BANK,
+      ...(typeof CHEM_HK1_EXTRA_BANK !== 'undefined' ? CHEM_HK1_EXTRA_BANK : [])
     ];
 
     // =========================================================================
@@ -3711,7 +4368,7 @@
         mascotPillBg: '#10b981',
         heroBg: 'linear-gradient(135deg, #ecfdf5 0%, #fffdf5 52%, #fef9c3 100%)',
         sectionHeading: '🧪 Chọn Chương Ôn Tập',
-        searchPlaceholder: '🔍 Tìm nhanh: 24,79, KC, Le Chatelier, pH, phổ IR, Zaitsev, phenol, Tollens, iodoform...',
+        searchPlaceholder: '🔍 Tìm nhanh: 24,79, KC, Le Chatelier, pH, phổ IR, đồng phân mạch hở, Zaitsev, phenol...',
         rankTop: '🏆 GIÁO SƯ HÓA HỌC 11',
         rankHigh: '🧪 BÁC HỌC PHÒNG LAB',
         rankMid: '⚗️ CHUYÊN GIA THÍ NGHIỆM',
@@ -3738,9 +4395,10 @@
       geo_cn:   { name: '🐉 Trung Quốc', color: '#fcd34d', subject: 'geo', semester: 'hk2' },
       geo_auza: { name: '🦘 Ô-xtrây-li-a & Nam Phi', color: '#86efac', subject: 'geo', semester: 'hk2' },
       // Chemistry HK1
-      chem_c1: { name: '⚖️ C1: Cân bằng, pH & Chuẩn độ', color: '#67e8f9', subject: 'chem', semester: 'hk1' },
-      chem_c2: { name: '⚗️ C2: Nitrogen – Sulfur', color: '#a5b4fc', subject: 'chem', semester: 'hk1' },
-      chem_c3: { name: '📈 C3: Đại cương Hữu cơ & IR', color: '#fcd34d', subject: 'chem', semester: 'hk1' },
+      chem_c1:  { name: '⚖️ C1: Cân bằng, pH & Chuẩn độ', color: '#67e8f9', subject: 'chem', semester: 'hk1' },
+      chem_c2:  { name: '⚗️ C2: Nitrogen – Sulfur', color: '#a5b4fc', subject: 'chem', semester: 'hk1' },
+      chem_c3:  { name: '📈 C3: Đại cương Hữu cơ & IR', color: '#fcd34d', subject: 'chem', semester: 'hk1' },
+      chem_iso: { name: '🧩 C3+: Đồng phân mạch hở', color: '#fdba74', subject: 'chem', semester: 'hk1' },
       // Chemistry HK2
       chem_c4: { name: '🔥 C4: Hydrocarbon & Arene', color: '#86efac', subject: 'chem', semester: 'hk2' },
       chem_c5: { name: '🧴 C5: Halogen – Alcohol – Phenol', color: '#fda4af', subject: 'chem', semester: 'hk2' },
@@ -3789,10 +4447,10 @@
             id: 'all',
             title: `Trọn bộ Hóa Học 11 — ${SEMESTER_META[semester].short}`,
             desc: semester === 'hk1'
-              ? 'Chương 1–3: Cân bằng–pH, Nitrogen–Sulfur, Đại cương Hữu cơ & Phổ IR'
+              ? 'Trọn bộ cuối kì 1: C1–C3 (Cân bằng, pH, N–S, Phổ IR) + Đồng phân mạch hở'
               : semester === 'hk2'
                 ? 'Chương 4–6 & Chuyên đề: Hydrocarbon, Alcohol–Phenol, Carbonyl–Acid'
-                : 'Tổng hợp trọn bộ 6 chương + 3 Chuyên đề + 12 lỗi hay sai GDPT 2018',
+                : 'Tổng hợp trọn bộ 6 chương + Đồng phân mạch hở + 3 Chuyên đề GDPT 2018',
             icon: '🌈',
             bg: '#fde047',
             filter: () => true
@@ -3800,9 +4458,10 @@
         ];
         if (semester === 'hk1' || semester === 'all') {
           list.push(
-            { id: 'chem_c1', title: 'C1: Cân bằng, pH & Chuẩn độ', desc: '24,79 L/mol, KC, Le Chatelier, Brønsted–Lowry, thang pH & chuẩn độ', icon: '⚖️', bg: '#67e8f9', filter: q => q.topic === 'chem_c1' },
+            { id: 'chem_c1', title: 'C1: Cân bằng, pH & Chuẩn độ', desc: '24,79 L/mol, KC, Le Chatelier, Brønsted–Lowry, thang pH, thủy phân & chuẩn độ', icon: '⚖️', bg: '#67e8f9', filter: q => q.topic === 'chem_c1' },
             { id: 'chem_c2', title: 'C2: Nitrogen – Sulfur', desc: 'N₂, NH₃, NH₄⁺, thụ động Al/Fe/Cr, phú dưỡng, SO₂, H₂SO₄ đặc & mưa acid', icon: '⚗️', bg: '#a5b4fc', filter: q => q.topic === 'chem_c2' },
-            { id: 'chem_c3', title: 'C3: Đại cương Hữu cơ & Phổ IR', desc: 'Chưng cất–Chiết–Sắc kí, độ bất bão hòa k, phổ MS & đọc peak phổ IR', icon: '📈', bg: '#fbbf24', filter: q => q.topic === 'chem_c3' }
+            { id: 'chem_c3', title: 'C3: Đại cương Hữu cơ & Phổ IR', desc: 'Chưng cất–Chiết–Sắc kí, độ bất bão hòa k, phổ MS & đọc peak phổ IR', icon: '📈', bg: '#fbbf24', filter: q => q.topic === 'chem_c3' },
+            { id: 'chem_iso', title: 'C3+: Đồng phân mạch hở', desc: 'Đếm & nhận diện đồng phân mạch C, vị trí, nhóm chức (C₄H₁₀–C₆H₁₄, C₂H₆O–C₄H₁₀O, C₄H₈, Acid–Ester)', icon: '🧩', bg: '#fb923c', filter: q => q.topic === 'chem_iso' }
           );
         }
         if (semester === 'hk2' || semester === 'all') {
@@ -4174,7 +4833,12 @@ function renderGeoMascotSVG(mood = 'idle') {
             recentSeen: parsed.recentSeen || [],
             currentPlayer: parsed.currentPlayer || null,
             players: parsed.players || {},
-            visitLog: parsed.visitLog || []
+            visitLog: parsed.visitLog || [],
+            isomerSolved: new Set(parsed.isomerSolved || []),
+            sortSolved: new Set(parsed.sortSolved || []),
+            essayDone: new Set(parsed.essayDone || []),
+            essayDrafts: parsed.essayDrafts || {},
+            fcMastered: new Set(parsed.fcMastered || [])
           };
         }
       } catch (_) {}
@@ -4187,7 +4851,12 @@ function renderGeoMascotSVG(mood = 'idle') {
         recentSeen: [],
         currentPlayer: null,
         players: {},
-        visitLog: []
+        visitLog: [],
+        isomerSolved: new Set(),
+        sortSolved: new Set(),
+        essayDone: new Set(),
+        essayDrafts: {},
+        fcMastered: new Set()
       };
     }
 
@@ -4202,7 +4871,12 @@ function renderGeoMascotSVG(mood = 'idle') {
           recentSeen: progress.recentSeen.slice(-45),
           currentPlayer: progress.currentPlayer,
           players: progress.players,
-          visitLog: progress.visitLog.slice(0, 90)
+          visitLog: progress.visitLog.slice(0, 90),
+          isomerSolved: Array.from(progress.isomerSolved || []),
+          sortSolved: Array.from(progress.sortSolved || []),
+          essayDone: Array.from(progress.essayDone || []),
+          essayDrafts: progress.essayDrafts || {},
+          fcMastered: Array.from(progress.fcMastered || [])
         }));
       } catch (_) {}
     }
@@ -4345,6 +5019,10 @@ function renderGeoMascotSVG(mood = 'idle') {
       // Subject cards active styling & counts
       document.getElementById('sub-count-geo').textContent = getScopedBank('geo', 'all').length;
       document.getElementById('sub-count-chem').textContent = getScopedBank('chem', 'all').length;
+      const totalPill = document.getElementById('total-bank-pill');
+      if (totalPill) {
+        totalPill.textContent = `2 môn • 2 học kì • ${QUESTION_BANK.length.toLocaleString('vi-VN')} câu hỏi`;
+      }
       document.querySelectorAll('#subject-picker .subject-card').forEach(card => {
         card.classList.remove('active-geo', 'active-chem');
         if (card.dataset.subject === config.subject) {
@@ -4371,7 +5049,7 @@ function renderGeoMascotSVG(mood = 'idle') {
       const scopedLen = getScopedBank(config.subject, config.semester).length;
       document.getElementById('hero-title').textContent = `Chinh Phục ${sm.name} — ${sem.label}!`;
       document.getElementById('home-hero-desc').innerHTML = config.subject === 'chem'
-        ? `Tổng hợp <span id="hero-total-count" class="inline-block bg-[#fde047] px-1.5 rounded-md border border-[#1e293b]">${scopedLen} câu hỏi</span> từ Sổ tay Kiến thức Hóa 11 GDPT 2018 (đkc 24,79 L/mol, phổ IR, chuẩn độ, hữu cơ). Tự động <strong>đổi câu &amp; xáo đáp án</strong>, kèm <strong>Thẻ Ghi Nhớ</strong>!`
+        ? `Tổng hợp <span id="hero-total-count" class="inline-block bg-[#fde047] px-1.5 rounded-md border border-[#1e293b]">${scopedLen} câu hỏi</span> Hóa 11 GDPT 2018 (đkc 24,79 L/mol, phổ IR, chuẩn độ, đồng phân mạch hở &amp; lý thuyết cuối kì 1). Tự động <strong>đổi câu &amp; xáo đáp án</strong>!`
         : `Tổng hợp <span id="hero-total-count" class="inline-block bg-[#fde047] px-1.5 rounded-md border border-[#1e293b]">${scopedLen} câu hỏi</span> bám sát đề cương &amp; SGK Địa lí 11 (${sem.short}). Tự động <strong>đổi câu hỏi &amp; xáo đáp án</strong>, kèm <strong>Thẻ Ghi Nhớ</strong>!`;
 
       document.getElementById('topic-section-title').innerHTML = `${sm.sectionHeading} (${sem.short})`;
@@ -4387,6 +5065,7 @@ function renderGeoMascotSVG(mood = 'idle') {
       renderTopics();
       refreshLobbyStats();
       renderNotebookFilters();
+      if (typeof syncChemHubProgress === 'function') syncChemHubProgress();
       if (!document.getElementById('screen-notebook').classList.contains('hidden')) {
         renderNotebook();
       }
@@ -4428,13 +5107,13 @@ function renderGeoMascotSVG(mood = 'idle') {
       SoundFX.powerup();
       const nextSub = config.subject === 'geo' ? 'chem' : 'geo';
       setSubject(nextSub);
-      if (document.body.dataset.screen === 'game') {
+      if (['game', 'isomer', 'chem-theory'].includes(document.body.dataset.screen)) {
         showScreen('home');
       }
     });
 
     function showScreen(name) {
-      ['home', 'game', 'result', 'notebook', 'players'].forEach(s => {
+      ['home', 'game', 'result', 'notebook', 'players', 'isomer', 'chem-theory'].forEach(s => {
         const el = document.getElementById(`screen-${s}`);
         if (el) el.classList.toggle('hidden', s !== name);
       });
@@ -4452,6 +5131,7 @@ function renderGeoMascotSVG(mood = 'idle') {
       if (name === 'home') {
         stopTimer();
         refreshLobbyStats();
+        if (typeof syncChemHubProgress === 'function') syncChemHubProgress();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -5734,7 +6414,7 @@ function renderGeoMascotSVG(mood = 'idle') {
     });
 
     function getVisibleScreen() {
-      return ['home', 'game', 'result', 'notebook', 'players'].find(s => !document.getElementById(`screen-${s}`).classList.contains('hidden')) || 'home';
+      return ['home', 'game', 'result', 'notebook', 'players', 'isomer', 'chem-theory'].find(s => !document.getElementById(`screen-${s}`).classList.contains('hidden')) || 'home';
     }
 
     document.getElementById('btn-nav-notebook').addEventListener('click', () => {
@@ -5802,10 +6482,1049 @@ function renderGeoMascotSVG(mood = 'idle') {
     });
 
     // =========================================================================
+    // 12B. OPEN-CHAIN ISOMER STUDIO (ĐỒNG PHÂN MẠCH HỞ: SẮP XẾP HÌNH & TỰ LUẬN)
+    // =========================================================================
+    const ISO_LAYOUTS = {
+      linear3:         { slots: [[20,50],[50,50],[80,50]], bonds: [[0,1,'single'],[1,2,'single']] },
+      linear4:         { slots: [[14,50],[38,50],[62,50],[86,50]], bonds: [[0,1,'single'],[1,2,'single'],[2,3,'single']] },
+      linear4_dbl_end: { slots: [[14,50],[38,50],[62,50],[86,50]], bonds: [[0,1,'double'],[1,2,'single'],[2,3,'single']] },
+      linear4_dbl_mid: { slots: [[14,50],[38,50],[62,50],[86,50]], bonds: [[0,1,'single'],[1,2,'double'],[2,3,'single']] },
+      linear4_trp_end: { slots: [[14,50],[38,50],[62,50],[86,50]], bonds: [[0,1,'triple'],[1,2,'single'],[2,3,'single']] },
+      linear4_trp_mid: { slots: [[14,50],[38,50],[62,50],[86,50]], bonds: [[0,1,'single'],[1,2,'triple'],[2,3,'single']] },
+      branch3_top:     { slots: [[20,68],[50,68],[80,68],[50,24]], bonds: [[0,1,'single'],[1,2,'single'],[1,3,'single']] },
+      branch3_dbl_top: { slots: [[20,68],[50,68],[80,68],[50,24]], bonds: [[0,1,'double'],[1,2,'single'],[1,3,'single']] },
+      branch4_top2:    { slots: [[14,68],[38,68],[62,68],[86,68],[38,24]], bonds: [[0,1,'single'],[1,2,'single'],[2,3,'single'],[1,4,'single']] },
+      cross5:          { slots: [[20,50],[50,50],[80,50],[50,18],[50,82]], bonds: [[0,1,'single'],[1,2,'single'],[1,3,'single'],[1,4,'single']] }
+    };
+
+    const isoState = {
+      tab: 'build',
+      buildIdx: 0,
+      slots: [],          // pieceId or null per slot
+      shuffledPieces: [], // current puzzle pieces shuffled
+      pickedPieceId: null,
+      checkedStatus: null, // null | 'ok' | 'err'
+      sortIdx: 0,
+      sortAssignments: {}, // cardId -> bucketId
+      sortPickedCardId: null,
+      sortOrderSeq: [],    // ordered itemIds for type==='order'
+      sortChecked: false,
+      essayIdx: 0,
+      essayHintStep: 0
+    };
+
+    function syncChemHubProgress() {
+      const bLen = (typeof ISOMER_BUILD_PUZZLES !== 'undefined') ? ISOMER_BUILD_PUZZLES.length : 14;
+      const sLen = (typeof ISOMER_SORT_ROUNDS !== 'undefined') ? ISOMER_SORT_ROUNDS.length : 5;
+      const eLen = (typeof ISOMER_ESSAYS !== 'undefined') ? ISOMER_ESSAYS.length : 10;
+      const fLen = (typeof CHEM_HK1_FLASHCARDS !== 'undefined') ? CHEM_HK1_FLASHCARDS.length : 16;
+
+      const bDone = progress.isomerSolved ? progress.isomerSolved.size : 0;
+      const sDone = progress.sortSolved ? progress.sortSolved.size : 0;
+      const eDone = progress.essayDone ? progress.essayDone.size : 0;
+      const fDone = progress.fcMastered ? progress.fcMastered.size : 0;
+
+      const hubIso = document.getElementById('hub-isomer-progress');
+      if (hubIso) hubIso.textContent = `${bDone + sDone + eDone}/${bLen + sLen + eLen}`;
+      const hubTh = document.getElementById('hub-theory-progress');
+      if (hubTh) hubTh.textContent = `${fDone}/${fLen}`;
+
+      const sb = document.getElementById('iso-stat-build');
+      if (sb) sb.textContent = `${bDone}/${bLen}`;
+      const ss = document.getElementById('iso-stat-sort');
+      if (ss) ss.textContent = `${sDone}/${sLen}`;
+      const se = document.getElementById('iso-stat-essay');
+      if (se) se.textContent = `${eDone}/${eLen}`;
+      const sf = document.getElementById('fc-mastered-count');
+      if (sf) sf.textContent = `${fDone}/${fLen}`;
+    }
+
+    function openIsomerStudio(initialTab = 'build') {
+      if (config.subject !== 'chem') {
+        config.subject = 'chem';
+        config.semester = 'hk1';
+        config.topicId = 'all';
+        applySubjectAndSemesterUI();
+      }
+      document.getElementById('isomer-mascot').innerHTML = renderChemMascotSVG('happy');
+      showScreen('isomer');
+      setIsomerTab(initialTab);
+      syncChemHubProgress();
+    }
+
+    function setIsomerTab(tab) {
+      isoState.tab = tab;
+      document.querySelectorAll('#iso-tabs .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.isotab === tab);
+      });
+      ['build', 'sort', 'essay'].forEach(t => {
+        document.getElementById(`iso-panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      if (tab === 'build') loadBuildPuzzle(isoState.buildIdx);
+      else if (tab === 'sort') loadSortRound(isoState.sortIdx);
+      else if (tab === 'essay') loadEssayProblem(isoState.essayIdx);
+    }
+
+    function renderBondSVG(layoutDef) {
+      const lines = layoutDef.bonds.map(([a, b, type]) => {
+        const [x1p, y1p] = layoutDef.slots[a];
+        const [x2p, y2p] = layoutDef.slots[b];
+        const x1 = x1p * 1.6, y1 = y1p * 0.9;
+        const x2 = x2p * 1.6, y2 = y2p * 0.9;
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        if (type === 'double') {
+          const o = 2.4;
+          return `
+            <line x1="${x1 + nx * o}" y1="${y1 + ny * o}" x2="${x2 + nx * o}" y2="${y2 + ny * o}" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="${x1 - nx * o}" y1="${y1 - ny * o}" x2="${x2 - nx * o}" y2="${y2 - ny * o}" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/>
+          `;
+        }
+        if (type === 'triple') {
+          const o = 3.6;
+          return `
+            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="${x1 + nx * o}" y1="${y1 + ny * o}" x2="${x2 + nx * o}" y2="${y2 + ny * o}" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="${x1 - nx * o}" y1="${y1 - ny * o}" x2="${x2 - nx * o}" y2="${y2 - ny * o}" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/>
+          `;
+        }
+        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>`;
+      }).join('');
+      return `<svg class="iso-bond-svg" viewBox="0 0 160 90" preserveAspectRatio="none">${lines}</svg>`;
+    }
+
+    function loadBuildPuzzle(idx) {
+      if (typeof ISOMER_BUILD_PUZZLES === 'undefined' || !ISOMER_BUILD_PUZZLES.length) return;
+      isoState.buildIdx = ((idx % ISOMER_BUILD_PUZZLES.length) + ISOMER_BUILD_PUZZLES.length) % ISOMER_BUILD_PUZZLES.length;
+      const puz = ISOMER_BUILD_PUZZLES[isoState.buildIdx];
+      const layoutDef = ISO_LAYOUTS[puz.layout];
+      isoState.slots = new Array(layoutDef.slots.length).fill(null);
+      isoState.shuffledPieces = shuffle(puz.pieces);
+      isoState.pickedPieceId = null;
+      isoState.checkedStatus = null;
+
+      document.getElementById('iso-b-formula').textContent = puz.formula;
+      document.getElementById('iso-b-k').textContent = `k = ${puz.k}`;
+      const badgeEl = document.getElementById('iso-b-badge');
+      badgeEl.textContent = puz.badge;
+      badgeEl.style.background = puz.badgeBg;
+      document.getElementById('iso-b-level').textContent = `⭐ ${puz.level}`;
+      document.getElementById('iso-b-prompt').textContent = `Thử thách ${isoState.buildIdx + 1}/${ISOMER_BUILD_PUZZLES.length}: ${puz.prompt}`;
+      document.getElementById('iso-b-hint-text').textContent = puz.hint;
+      document.getElementById('iso-b-hint-box').classList.add('hidden');
+      document.getElementById('iso-b-feedback').classList.add('hidden');
+
+      renderBuildNav();
+      renderBuildBoard();
+    }
+
+    function renderBuildNav() {
+      const nav = document.getElementById('iso-build-nav');
+      nav.innerHTML = ISOMER_BUILD_PUZZLES.map((p, i) => {
+        const solved = progress.isomerSolved && progress.isomerSolved.has(p.id);
+        const active = i === isoState.buildIdx;
+        const bg = active ? '#fde047' : solved ? '#bbf7d0' : '#ffffff';
+        return `<button type="button" class="seg-btn ${active ? 'active' : ''}" data-bidx="${i}" style="background:${bg};">
+          ${solved ? '✅' : `${i + 1}.`} ${p.formula}
+        </button>`;
+      }).join('');
+      nav.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.pop();
+          loadBuildPuzzle(Number(btn.dataset.bidx));
+        });
+      });
+    }
+
+    function renderBuildBoard() {
+      const puz = ISOMER_BUILD_PUZZLES[isoState.buildIdx];
+      const layoutDef = ISO_LAYOUTS[puz.layout];
+      const stage = document.getElementById('iso-board-stage');
+      const usedIds = new Set(isoState.slots.filter(Boolean));
+
+      const slotsHtml = layoutDef.slots.map(([xp, yp], sIdx) => {
+        const pid = isoState.slots[sIdx];
+        const piece = pid ? puz.pieces.find(p => p.id === pid) : null;
+        const targetCls = (!piece && isoState.pickedPieceId) ? 'slot-target' : '';
+        const statusCls = isoState.checkedStatus === 'ok' ? 'slot-ok' : isoState.checkedStatus === 'err' ? 'slot-err' : '';
+        const filledCls = piece ? `filled kind-${piece.kind}` : '';
+        return `
+          <button type="button" class="iso-slot ${filledCls} ${targetCls} ${statusCls}" data-slot="${sIdx}" style="left:${xp}%; top:${yp}%;">
+            ${piece ? escapeHtml(piece.label) : `?${sIdx + 1}`}
+          </button>
+        `;
+      }).join('');
+
+      stage.innerHTML = renderBondSVG(layoutDef) + slotsHtml;
+
+      stage.querySelectorAll('.iso-slot').forEach(slotBtn => {
+        const sIdx = Number(slotBtn.dataset.slot);
+        slotBtn.addEventListener('click', () => {
+          isoState.checkedStatus = null;
+          document.getElementById('iso-b-feedback').classList.add('hidden');
+          if (isoState.pickedPieceId) {
+            SoundFX.pop();
+            isoState.slots[sIdx] = isoState.pickedPieceId;
+            isoState.pickedPieceId = null;
+            renderBuildBoard();
+          } else if (isoState.slots[sIdx]) {
+            SoundFX.pop();
+            isoState.slots[sIdx] = null;
+            renderBuildBoard();
+          }
+        });
+        slotBtn.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          slotBtn.classList.add('slot-target');
+        });
+        slotBtn.addEventListener('dragleave', () => {
+          slotBtn.classList.remove('slot-target');
+        });
+        slotBtn.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const pid = e.dataTransfer.getData('text/plain');
+          if (!pid) return;
+          const prevSlot = isoState.slots.indexOf(pid);
+          if (prevSlot !== -1) isoState.slots[prevSlot] = null;
+          isoState.slots[sIdx] = pid;
+          isoState.pickedPieceId = null;
+          isoState.checkedStatus = null;
+          document.getElementById('iso-b-feedback').classList.add('hidden');
+          SoundFX.pop();
+          renderBuildBoard();
+        });
+      });
+
+      const tray = document.getElementById('iso-piece-tray');
+      tray.innerHTML = isoState.shuffledPieces.map(piece => {
+        const isUsed = usedIds.has(piece.id);
+        const isPicked = isoState.pickedPieceId === piece.id;
+        return `
+          <button type="button" draggable="${!isUsed}" class="iso-piece kind-${piece.kind} ${isUsed ? 'used' : ''} ${isPicked ? 'picked' : ''}" data-pid="${piece.id}">
+            ${escapeHtml(piece.label)}
+          </button>
+        `;
+      }).join('');
+
+      tray.querySelectorAll('.iso-piece').forEach(btn => {
+        const pid = btn.dataset.pid;
+        btn.addEventListener('click', () => {
+          if (usedIds.has(pid)) return;
+          SoundFX.pop();
+          if (isoState.pickedPieceId === pid) {
+            isoState.pickedPieceId = null;
+          } else {
+            // If only 1 empty slot remains or user double-taps, pick first for clear UX
+            isoState.pickedPieceId = pid;
+          }
+          renderBuildBoard();
+        });
+        btn.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', pid);
+          isoState.pickedPieceId = pid;
+        });
+      });
+    }
+
+    function checkBuildPuzzle(ev) {
+      const puz = ISOMER_BUILD_PUZZLES[isoState.buildIdx];
+      const fb = document.getElementById('iso-b-feedback');
+      if (isoState.slots.some(s => !s)) {
+        SoundFX.wrong();
+        fb.classList.remove('hidden');
+        fb.style.background = '#fef9c3';
+        fb.innerHTML = `<div class="font-black text-sm text-[#92400e]">⚠️ Bạn chưa điền đủ các ô trên sơ đồ! Hãy ghép đủ ${isoState.slots.length} ô rồi bấm Kiểm tra nhé.</div>`;
+        return;
+      }
+      const userLabels = isoState.slots.map(pid => (puz.pieces.find(p => p.id === pid) || {}).label || '');
+      const isOk = puz.validSolutions.some(sol =>
+        sol.length === userLabels.length && sol.every((lbl, i) => lbl === userLabels[i])
+      );
+      isoState.checkedStatus = isOk ? 'ok' : 'err';
+      renderBuildBoard();
+
+      fb.classList.remove('hidden');
+      if (isOk) {
+        if (!progress.isomerSolved) progress.isomerSolved = new Set();
+        progress.isomerSolved.add(puz.id);
+        saveProgress();
+        syncChemHubProgress();
+        renderBuildNav();
+        SoundFX.correct(3);
+        const cx = ev ? ev.clientX : window.innerWidth / 2;
+        const cy = ev ? ev.clientY : window.innerHeight / 2;
+        FX.burst(cx, cy, 48, 12);
+        fb.style.background = '#dcfce7';
+        fb.innerHTML = `
+          <div class="font-black text-base text-[#14532d]">🎉 Chính xác tuyệt đối! Bạn đã lắp đúng ${escapeHtml(puz.name)}!</div>
+          <div class="text-xs sm:text-sm font-black text-[#0f172a] bg-white border-2 border-[#1e293b] rounded-xl px-3 py-2">
+            Công thức thu gọn: <code>${escapeHtml(puz.condensed)}</code> — <strong>${escapeHtml(puz.name)}</strong>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-[#1e293b]">📌 <strong>Ghi nhớ:</strong> ${escapeHtml(puz.memory)}</div>
+        `;
+      } else {
+        SoundFX.wrong();
+        fb.style.background = '#ffe4e6';
+        fb.innerHTML = `
+          <div class="font-black text-sm text-[#9f1239]">❌ Chưa đúng cấu tạo (kiểm tra lại hóa trị IV của C và vị trí nhóm chức/nhánh nhé!).</div>
+          <div class="text-xs font-bold text-[#1e293b]">💡 Mẹo: ${escapeHtml(puz.hint)}</div>
+        `;
+      }
+    }
+
+    function revealBuildSolution() {
+      const puz = ISOMER_BUILD_PUZZLES[isoState.buildIdx];
+      const sol = puz.validSolutions[0];
+      const used = new Set();
+      isoState.slots = sol.map(lbl => {
+        const found = puz.pieces.find(p => p.label === lbl && !used.has(p.id));
+        if (found) { used.add(found.id); return found.id; }
+        return null;
+      });
+      isoState.pickedPieceId = null;
+      isoState.checkedStatus = 'ok';
+      SoundFX.powerup();
+      renderBuildBoard();
+      const fb = document.getElementById('iso-b-feedback');
+      fb.classList.remove('hidden');
+      fb.style.background = '#fef9c3';
+      fb.innerHTML = `
+        <div class="font-black text-sm text-[#92400e]">👁️ Đáp án chuẩn: <code>${escapeHtml(puz.condensed)}</code> (${escapeHtml(puz.name)})</div>
+        <div class="text-xs sm:text-sm font-bold text-[#1e293b]">📌 ${escapeHtml(puz.memory)}</div>
+      `;
+    }
+
+    // --- TAB 2: VISUAL CARD SORTING & ORDERING ---
+    function loadSortRound(idx) {
+      if (typeof ISOMER_SORT_ROUNDS === 'undefined' || !ISOMER_SORT_ROUNDS.length) return;
+      isoState.sortIdx = ((idx % ISOMER_SORT_ROUNDS.length) + ISOMER_SORT_ROUNDS.length) % ISOMER_SORT_ROUNDS.length;
+      const rnd = ISOMER_SORT_ROUNDS[isoState.sortIdx];
+      isoState.sortAssignments = {};
+      isoState.sortPickedCardId = null;
+      isoState.sortOrderSeq = [];
+      isoState.sortChecked = false;
+      isoState.sortShuffled = shuffle(rnd.type === 'classify' ? rnd.cards : rnd.items);
+
+      document.getElementById('iso-sort-title').textContent = rnd.title;
+      document.getElementById('iso-sort-subtitle').textContent = rnd.subtitle;
+      document.getElementById('iso-sort-feedback').classList.add('hidden');
+
+      renderSortNav();
+      renderSortStage();
+    }
+
+    function renderSortNav() {
+      const nav = document.getElementById('iso-sort-nav');
+      nav.innerHTML = ISOMER_SORT_ROUNDS.map((r, i) => {
+        const solved = progress.sortSolved && progress.sortSolved.has(r.id);
+        const active = i === isoState.sortIdx;
+        const bg = active ? '#fde047' : solved ? '#bbf7d0' : '#ffffff';
+        return `<button type="button" class="seg-btn ${active ? 'active' : ''}" data-sidx="${i}" style="background:${bg};">
+          ${solved ? '✅' : '🗂️'} Vòng ${i + 1}
+        </button>`;
+      }).join('');
+      nav.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.pop();
+          loadSortRound(Number(btn.dataset.sidx));
+        });
+      });
+    }
+
+    function renderSortStage() {
+      const rnd = ISOMER_SORT_ROUNDS[isoState.sortIdx];
+      const stage = document.getElementById('iso-sort-stage');
+
+      if (rnd.type === 'classify') {
+        const unassigned = isoState.sortShuffled.filter(c => !isoState.sortAssignments[c.id]);
+        const poolHtml = `
+          <div class="space-y-1.5">
+            <div class="text-xs font-black text-[#475569]">🃏 Kho thẻ hình (${unassigned.length} thẻ chưa xếp — chạm 1 thẻ rồi chạm vào nhóm bên dưới):</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 p-2.5 bg-[#f8fafc] border-2 border-[#1e293b] rounded-2xl min-h-[82px]">
+              ${unassigned.length ? unassigned.map(c => `
+                <div class="sort-card ${isoState.sortPickedCardId === c.id ? 'picked' : ''}" draggable="true" data-scard="${c.id}">
+                  ${renderChemStructureSVG(c.svgKey)}
+                  <div class="text-[11.5px] font-black text-center text-[#334155] mt-1">${escapeHtml(c.caption)}</div>
+                </div>
+              `).join('') : '<div class="col-span-full text-center text-xs font-extrabold text-[#15803d] py-3">✅ Đã xếp hết toàn bộ thẻ hình vào các nhóm! Bấm "Kiểm tra sắp xếp" nhé!</div>'}
+            </div>
+          </div>
+        `;
+
+        const bucketsHtml = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${rnd.buckets.map(bk => {
+              const inBucket = isoState.sortShuffled.filter(c => isoState.sortAssignments[c.id] === bk.id);
+              return `
+                <div class="sort-bucket ${isoState.sortPickedCardId ? 'bucket-ready' : ''}" data-bucket="${bk.id}" style="background:${bk.color};">
+                  <div class="font-black text-xs sm:text-sm text-[#0f172a] pb-2 mb-2 border-b-2 border-[#1e293b]/25 flex items-center justify-between">
+                    <span>${bk.label}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white border border-[#1e293b] text-[11px]">${inBucket.length}</span>
+                  </div>
+                  <div class="space-y-2">
+                    ${inBucket.length ? inBucket.map(c => {
+                      const cls = isoState.sortChecked ? (c.target === bk.id ? 'card-ok' : 'card-err') : '';
+                      return `
+                        <div class="sort-card ${cls}" data-placed="${c.id}">
+                          ${renderChemStructureSVG(c.svgKey)}
+                          <div class="text-[11px] font-black text-center text-[#0f172a] mt-0.5">${escapeHtml(c.caption)}</div>
+                          ${isoState.sortChecked ? `<div class="text-[10.5px] font-bold mt-1 pt-1 border-t border-[#cbd5e1] ${c.target === bk.id ? 'text-[#15803d]' : 'text-[#be123c]'}">${c.target === bk.id ? '✅' : '❌'} ${escapeHtml(c.explain)}</div>` : '<div class="text-[10px] text-center text-[#64748b] font-bold">Chạm để gỡ ra</div>'}
+                        </div>
+                      `;
+                    }).join('') : '<div class="text-center text-xs font-bold text-[#334155]/75 py-5">Thả hoặc chạm để xếp thẻ vào đây</div>'}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        stage.innerHTML = poolHtml + bucketsHtml;
+
+        stage.querySelectorAll('[data-scard]').forEach(el => {
+          const cid = el.dataset.scard;
+          el.addEventListener('click', () => {
+            SoundFX.pop();
+            isoState.sortChecked = false;
+            isoState.sortPickedCardId = (isoState.sortPickedCardId === cid) ? null : cid;
+            renderSortStage();
+          });
+          el.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', cid);
+            isoState.sortPickedCardId = cid;
+          });
+        });
+
+        stage.querySelectorAll('[data-bucket]').forEach(bkEl => {
+          const bid = bkEl.dataset.bucket;
+          bkEl.addEventListener('click', (e) => {
+            if (e.target.closest('[data-placed]')) return;
+            if (!isoState.sortPickedCardId) return;
+            SoundFX.pop();
+            isoState.sortAssignments[isoState.sortPickedCardId] = bid;
+            isoState.sortPickedCardId = null;
+            isoState.sortChecked = false;
+            renderSortStage();
+          });
+          bkEl.addEventListener('dragover', e => e.preventDefault());
+          bkEl.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const cid = e.dataTransfer.getData('text/plain');
+            if (!cid) return;
+            SoundFX.pop();
+            isoState.sortAssignments[cid] = bid;
+            isoState.sortPickedCardId = null;
+            isoState.sortChecked = false;
+            renderSortStage();
+          });
+        });
+
+        stage.querySelectorAll('[data-placed]').forEach(el => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            SoundFX.pop();
+            delete isoState.sortAssignments[el.dataset.placed];
+            isoState.sortChecked = false;
+            renderSortStage();
+          });
+        });
+      } else {
+        // Ascending order mode
+        stage.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${isoState.sortShuffled.map(item => {
+              const pos = isoState.sortOrderSeq.indexOf(item.id);
+              const isSelected = pos !== -1;
+              let statusCls = '';
+              if (isoState.sortChecked && isSelected) {
+                statusCls = (pos + 1 === item.rank) ? 'card-ok' : 'card-err';
+              }
+              return `
+                <button type="button" class="sort-card text-left flex flex-col gap-1.5 ${isSelected ? 'picked' : ''} ${statusCls}" data-order-id="${item.id}" style="background:${isSelected ? '#fef9c3' : item.color};">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="comic-pill bg-[#0f172a] text-[#fde047] px-2.5 py-0.5 text-sm">${item.formula}</span>
+                    <span class="w-8 h-8 rounded-full border-2 border-[#1e293b] flex items-center justify-center font-black text-sm ${isSelected ? 'bg-[#fb923c] text-white' : 'bg-white text-[#94a3b8]'}">
+                      ${isSelected ? `#${pos + 1}` : '?'}
+                    </span>
+                  </div>
+                  ${renderChemStructureSVG(item.svgKey)}
+                  <div class="text-xs font-extrabold text-[#334155] flex items-center justify-between">
+                    <span>${escapeHtml(item.sub)}</span>
+                    ${isoState.sortChecked ? `<span class="px-2 py-0.5 rounded-full bg-white border border-[#1e293b] font-black">${escapeHtml(item.countText)}</span>` : ''}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="text-xs font-extrabold text-[#475569] text-center">
+            Thứ tự bạn đang chọn: ${isoState.sortOrderSeq.length
+              ? isoState.sortOrderSeq.map((id, i) => {
+                  const it = rnd.items.find(x => x.id === id);
+                  return `<span class="inline-block bg-[#fde047] border border-[#1e293b] rounded-full px-2 py-0.5 mx-0.5">${i + 1}. ${it.formula}</span>`;
+                }).join(' <span class="font-black">&lt;</span> ')
+              : '<em>Chưa chọn thẻ nào — hãy bấm thẻ có ít đồng phân nhất trước!</em>'}
+          </div>
+        `;
+
+        stage.querySelectorAll('[data-order-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SoundFX.pop();
+            isoState.sortChecked = false;
+            const id = btn.dataset.orderId;
+            const idxInSeq = isoState.sortOrderSeq.indexOf(id);
+            if (idxInSeq !== -1) isoState.sortOrderSeq.splice(idxInSeq, 1);
+            else isoState.sortOrderSeq.push(id);
+            renderSortStage();
+          });
+        });
+      }
+    }
+
+    function checkSortRound(ev) {
+      const rnd = ISOMER_SORT_ROUNDS[isoState.sortIdx];
+      const fb = document.getElementById('iso-sort-feedback');
+
+      if (rnd.type === 'classify') {
+        const assignedCount = Object.keys(isoState.sortAssignments).length;
+        if (assignedCount < rnd.cards.length) {
+          SoundFX.wrong();
+          fb.classList.remove('hidden');
+          fb.style.background = '#fef9c3';
+          fb.innerHTML = `<div class="font-black text-sm text-[#92400e]">⚠️ Bạn mới xếp ${assignedCount}/${rnd.cards.length} thẻ hình! Hãy xếp đủ tất cả các thẻ trước khi kiểm tra nhé.</div>`;
+          return;
+        }
+        isoState.sortChecked = true;
+        renderSortStage();
+        const rightCount = rnd.cards.filter(c => isoState.sortAssignments[c.id] === c.target).length;
+        fb.classList.remove('hidden');
+        if (rightCount === rnd.cards.length) {
+          if (!progress.sortSolved) progress.sortSolved = new Set();
+          progress.sortSolved.add(rnd.id);
+          saveProgress();
+          syncChemHubProgress();
+          renderSortNav();
+          SoundFX.correct(4);
+          FX.burst(ev ? ev.clientX : window.innerWidth / 2, ev ? ev.clientY : window.innerHeight / 2, 55, 13);
+          fb.style.background = '#dcfce7';
+          fb.innerHTML = `<div class="font-black text-base text-[#14532d]">🎉 Xuất sắc! Bạn phân loại đúng 100% (${rightCount}/${rnd.cards.length} thẻ hình) — không dính bất kỳ bẫy nào!</div>`;
+        } else {
+          SoundFX.wrong();
+          fb.style.background = '#ffe4e6';
+          fb.innerHTML = `<div class="font-black text-sm text-[#9f1239]">🎯 Bạn xếp đúng ${rightCount}/${rnd.cards.length} thẻ! Hãy đọc giải thích màu đỏ trên các thẻ sai rồi chạm để gỡ ra xếp lại nhé.</div>`;
+        }
+      } else {
+        if (isoState.sortOrderSeq.length < rnd.items.length) {
+          SoundFX.wrong();
+          fb.classList.remove('hidden');
+          fb.style.background = '#fef9c3';
+          fb.innerHTML = `<div class="font-black text-sm text-[#92400e]">⚠️ Hãy bấm chọn đủ cả ${rnd.items.length} thẻ theo thứ tự tăng dần nhé!</div>`;
+          return;
+        }
+        isoState.sortChecked = true;
+        renderSortStage();
+        const isAllOk = isoState.sortOrderSeq.every((id, i) => {
+          const it = rnd.items.find(x => x.id === id);
+          return it && it.rank === i + 1;
+        });
+        fb.classList.remove('hidden');
+        if (isAllOk) {
+          if (!progress.sortSolved) progress.sortSolved = new Set();
+          progress.sortSolved.add(rnd.id);
+          saveProgress();
+          syncChemHubProgress();
+          renderSortNav();
+          SoundFX.correct(4);
+          FX.burst(ev ? ev.clientX : window.innerWidth / 2, ev ? ev.clientY : window.innerHeight / 2, 55, 13);
+          fb.style.background = '#dcfce7';
+          fb.innerHTML = `<div class="font-black text-base text-[#14532d]">🎉 Chuẩn không cần chỉnh!</div><div class="text-xs sm:text-sm font-bold text-[#1e293b]">📌 ${escapeHtml(rnd.memory)}</div>`;
+        } else {
+          SoundFX.wrong();
+          fb.style.background = '#ffe4e6';
+          fb.innerHTML = `<div class="font-black text-sm text-[#9f1239]">❌ Thứ tự chưa chính xác — xem số đồng phân hiện trên từng thẻ rồi xếp lại nha!</div><div class="text-xs sm:text-sm font-bold text-[#1e293b]">📌 ${escapeHtml(rnd.memory)}</div>`;
+        }
+      }
+    }
+
+    // --- TAB 3: OPEN-CHAIN ISOMER ESSAYS ---
+    function normalizeChemText(str) {
+      const subMap = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','–':'-','—':'-','−':'-' };
+      return String(str || '')
+        .replace(/[₀₁₂₃₄₅₆₇₈₉–—−]/g, ch => subMap[ch] || ch)
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+    }
+
+    function loadEssayProblem(idx) {
+      if (typeof ISOMER_ESSAYS === 'undefined' || !ISOMER_ESSAYS.length) return;
+      isoState.essayIdx = ((idx % ISOMER_ESSAYS.length) + ISOMER_ESSAYS.length) % ISOMER_ESSAYS.length;
+      isoState.essayHintStep = 0;
+      const es = ISOMER_ESSAYS[isoState.essayIdx];
+
+      document.getElementById('es-num-pill').textContent = es.num;
+      const tagEl = document.getElementById('es-tag-pill');
+      tagEl.textContent = es.tag;
+      tagEl.style.background = es.tagBg;
+      document.getElementById('es-level-pill').textContent = es.level;
+      document.getElementById('es-title').textContent = es.title;
+      document.getElementById('es-question').textContent = es.question;
+
+      const ta = document.getElementById('es-textarea');
+      ta.value = (progress.essayDrafts && progress.essayDrafts[es.id]) || '';
+      document.getElementById('es-char-count').textContent = `${ta.value.length} ký tự`;
+
+      document.getElementById('es-hint-box').classList.add('hidden');
+      document.getElementById('es-hint-box').innerHTML = '';
+      document.getElementById('es-solution-panel').classList.add('hidden');
+
+      renderEssayNav();
+      updateEssayDoneButton();
+    }
+
+    function renderEssayNav() {
+      const nav = document.getElementById('iso-essay-nav');
+      nav.innerHTML = ISOMER_ESSAYS.map((e, i) => {
+        const done = progress.essayDone && progress.essayDone.has(e.id);
+        const active = i === isoState.essayIdx;
+        const bg = active ? '#fde047' : done ? '#bbf7d0' : '#ffffff';
+        return `<button type="button" class="seg-btn ${active ? 'active' : ''}" data-eidx="${i}" style="background:${bg};">
+          ${done ? '✅' : '✍️'} ${e.num}
+        </button>`;
+      }).join('');
+      nav.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.pop();
+          loadEssayProblem(Number(btn.dataset.eidx));
+        });
+      });
+    }
+
+    function updateEssayDoneButton() {
+      const es = ISOMER_ESSAYS[isoState.essayIdx];
+      const isDone = progress.essayDone && progress.essayDone.has(es.id);
+      const btn = document.getElementById('btn-es-mark-done');
+      btn.textContent = isDone ? '✅ Đã nắm vững bài này (Bấm để bỏ đánh dấu)' : '⭐ Đánh dấu đã nắm vững bài này';
+      btn.style.background = isDone ? '#86efac' : '#fde047';
+    }
+
+    // Wire Isomer Studio Events
+    document.getElementById('btn-open-isomer-studio').addEventListener('click', () => {
+      SoundFX.powerup();
+      openIsomerStudio('build');
+    });
+    document.getElementById('btn-isomer-back').addEventListener('click', () => {
+      SoundFX.pop();
+      showScreen('home');
+    });
+    document.getElementById('btn-isomer-to-theory').addEventListener('click', () => {
+      SoundFX.pop();
+      openChemTheoryScreen('summary');
+    });
+    document.getElementById('btn-isomer-to-quiz').addEventListener('click', () => {
+      SoundFX.powerup();
+      launchChemHK1Quiz('chem_iso', 15);
+    });
+    document.querySelectorAll('#iso-tabs .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        setIsomerTab(btn.dataset.isotab);
+      });
+    });
+    document.getElementById('btn-iso-b-hint').addEventListener('click', () => {
+      SoundFX.pop();
+      document.getElementById('iso-b-hint-box').classList.toggle('hidden');
+    });
+    document.getElementById('btn-iso-b-reset').addEventListener('click', () => {
+      SoundFX.pop();
+      loadBuildPuzzle(isoState.buildIdx);
+    });
+    document.getElementById('btn-iso-b-reveal').addEventListener('click', revealBuildSolution);
+    document.getElementById('btn-iso-b-check').addEventListener('click', checkBuildPuzzle);
+    document.getElementById('btn-iso-b-next').addEventListener('click', () => {
+      SoundFX.pop();
+      loadBuildPuzzle(isoState.buildIdx + 1);
+    });
+    document.getElementById('btn-iso-s-reset').addEventListener('click', () => {
+      SoundFX.pop();
+      loadSortRound(isoState.sortIdx);
+    });
+    document.getElementById('btn-iso-s-check').addEventListener('click', checkSortRound);
+    document.getElementById('btn-iso-s-next').addEventListener('click', () => {
+      SoundFX.pop();
+      loadSortRound(isoState.sortIdx + 1);
+    });
+
+    document.querySelectorAll('#chem-sym-bar .chem-sym-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ta = document.getElementById('es-textarea');
+        const sym = btn.dataset.sym;
+        const start = ta.selectionStart || 0;
+        const end = ta.selectionEnd || 0;
+        ta.value = ta.value.slice(0, start) + sym + ta.value.slice(end);
+        const pos = start + sym.length;
+        ta.focus();
+        ta.setSelectionRange(pos, pos);
+        ta.dispatchEvent(new Event('input'));
+        SoundFX.pop();
+      });
+    });
+
+    document.getElementById('es-textarea').addEventListener('input', (e) => {
+      const es = ISOMER_ESSAYS[isoState.essayIdx];
+      if (!progress.essayDrafts) progress.essayDrafts = {};
+      progress.essayDrafts[es.id] = e.target.value;
+      document.getElementById('es-char-count').textContent = `${e.target.value.length} ký tự`;
+      saveProgress();
+    });
+
+    document.getElementById('btn-es-hint').addEventListener('click', () => {
+      SoundFX.pop();
+      const es = ISOMER_ESSAYS[isoState.essayIdx];
+      isoState.essayHintStep = Math.min(isoState.essayHintStep + 1, es.hints.length);
+      const box = document.getElementById('es-hint-box');
+      box.classList.remove('hidden');
+      box.innerHTML = es.hints.slice(0, isoState.essayHintStep).map(h => `<div>💡 ${escapeHtml(h)}</div>`).join('');
+    });
+
+    document.getElementById('btn-es-clear').addEventListener('click', () => {
+      SoundFX.pop();
+      const es = ISOMER_ESSAYS[isoState.essayIdx];
+      const ta = document.getElementById('es-textarea');
+      ta.value = '';
+      if (progress.essayDrafts) delete progress.essayDrafts[es.id];
+      document.getElementById('es-char-count').textContent = '0 ký tự';
+      saveProgress();
+    });
+
+    document.getElementById('btn-es-check').addEventListener('click', () => {
+      SoundFX.powerup();
+      const es = ISOMER_ESSAYS[isoState.essayIdx];
+      const textNorm = normalizeChemText(document.getElementById('es-textarea').value);
+      const matched = es.checkKeywords.filter(k => textNorm.includes(normalizeChemText(k)));
+      const panel = document.getElementById('es-solution-panel');
+      panel.classList.remove('hidden');
+
+      document.getElementById('es-match-badge').textContent = textNorm.trim().length < 5
+        ? '📝 Xem đáp án mẫu'
+        : `🎯 Khớp ${matched.length}/${es.checkKeywords.length} ý khóa`;
+      document.getElementById('es-solution-svg').innerHTML = renderChemStructureSVG(es.svgDiagram);
+      document.getElementById('es-solution-body').innerHTML = es.solutionHtml;
+      document.getElementById('es-rubric-list').innerHTML = es.rubric.map((r, i) => `
+        <label class="flex items-start gap-2 bg-white border-2 border-[#1e293b] rounded-xl p-2.5 cursor-pointer text-xs sm:text-sm font-bold text-[#0f172a]">
+          <input type="checkbox" class="mt-0.5 w-4 h-4 accent-[#16a34a]" />
+          <span><strong class="text-[#15803d]">[${r.pts}]</strong> ${escapeHtml(r.text)}</span>
+        </label>
+      `).join('');
+      updateEssayDoneButton();
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('btn-es-mark-done').addEventListener('click', (e) => {
+      const es = ISOMER_ESSAYS[isoState.essayIdx];
+      if (!progress.essayDone) progress.essayDone = new Set();
+      if (progress.essayDone.has(es.id)) {
+        progress.essayDone.delete(es.id);
+        SoundFX.pop();
+      } else {
+        progress.essayDone.add(es.id);
+        SoundFX.correct(2);
+        FX.burst(e.clientX, e.clientY, 32, 10);
+      }
+      saveProgress();
+      syncChemHubProgress();
+      renderEssayNav();
+      updateEssayDoneButton();
+    });
+
+    document.getElementById('btn-es-next').addEventListener('click', () => {
+      SoundFX.pop();
+      loadEssayProblem(isoState.essayIdx + 1);
+    });
+
+    // =========================================================================
+    // 12C. GRADE 11 HK1 CHEMISTRY THEORY, ACTIVE RECALL & 3D FLASHCARDS
+    // =========================================================================
+    const theoryState = {
+      tab: 'summary',
+      chapterFilter: 'all',
+      recallMode: false,
+      fcFilter: 'all',
+      fcIdx: 0,
+      fcFlipped: false
+    };
+
+    function openChemTheoryScreen(initialTab = 'summary') {
+      if (config.subject !== 'chem') {
+        config.subject = 'chem';
+        config.semester = 'hk1';
+        config.topicId = 'all';
+        applySubjectAndSemesterUI();
+      }
+      document.getElementById('theory-mascot').innerHTML = renderChemMascotSVG('happy');
+      showScreen('chem-theory');
+      setTheoryTab(initialTab);
+      syncChemHubProgress();
+    }
+
+    function setTheoryTab(tab) {
+      theoryState.tab = tab;
+      document.querySelectorAll('#theory-tabs .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.thtab === tab);
+      });
+      ['summary', 'flashcards', 'quickquiz'].forEach(t => {
+        document.getElementById(`th-panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      if (tab === 'summary') renderTheoryChapters();
+      else if (tab === 'flashcards') renderFlashcard();
+      else if (tab === 'quickquiz') renderTheoryQuickQuizGrid();
+    }
+
+    function renderTheoryChapters() {
+      if (typeof CHEM_HK1_THEORY_CHAPTERS === 'undefined') return;
+      const qStr = (document.getElementById('th-search').value || '').trim().toLowerCase();
+      const container = document.getElementById('th-chapters-container');
+      container.classList.toggle('recall-mode', theoryState.recallMode);
+
+      const chapters = CHEM_HK1_THEORY_CHAPTERS.filter(ch => {
+        if (theoryState.chapterFilter !== 'all' && ch.id !== theoryState.chapterFilter) return false;
+        if (qStr) {
+          const blob = `${ch.title} ${ch.subtitle} ${JSON.stringify(ch.sections)}`.toLowerCase();
+          if (!blob.includes(qStr)) return false;
+        }
+        return true;
+      });
+
+      if (!chapters.length) {
+        container.innerHTML = `<div class="comic-card-sm p-6 text-center bg-[#fffdf5] font-bold text-sm text-[#475569]">Không tìm thấy nội dung lý thuyết khớp từ khóa "${escapeHtml(qStr)}".</div>`;
+        return;
+      }
+
+      container.innerHTML = chapters.map(ch => `
+        <article class="comic-card p-4 sm:p-5 bg-[#fffdf5] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-dashed border-[#cbd5e1]">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-2xl shrink-0" style="background:${ch.color};">${ch.icon}</div>
+              <div>
+                <span class="inline-block text-[10.5px] font-black px-2 py-0.5 rounded-full border border-[#1e293b]" style="background:${ch.color};">${ch.badge}</span>
+                <h3 class="font-black text-base sm:text-lg text-[#0f172a] leading-tight mt-0.5">${ch.title}</h3>
+                <div class="text-xs font-bold text-[#475569]">${ch.subtitle}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${ch.sections.map(sec => `
+              <div class="comic-card-sm p-3.5 bg-white space-y-2">
+                <div class="font-black text-sm sm:text-[15px] text-[#0f172a]">${sec.heading}</div>
+                ${sec.points ? `
+                  <ul class="space-y-1.5 text-xs sm:text-[13.5px] font-bold text-[#1e293b] leading-relaxed">
+                    ${sec.points.map(pt => `<li class="theory-point pl-3.5 relative before:content-['▸'] before:absolute before:left-0 before:text-[#ea580c] before:font-black">${pt}</li>`).join('')}
+                  </ul>
+                ` : ''}
+                ${sec.table ? `
+                  <div class="overflow-x-auto pt-1">
+                    <table class="mini-table">
+                      <thead><tr>${sec.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+                      <tbody>${sec.table.rows.map(r => `<tr>${r.map(c => `<td class="theory-point">${c}</td>`).join('')}</tr>`).join('')}</tbody>
+                    </table>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      if (theoryState.recallMode) {
+        container.querySelectorAll('.theory-point strong, .theory-point code, .theory-point u').forEach(el => {
+          el.title = 'Chạm để hé lộ từ khóa';
+          el.addEventListener('click', () => {
+            SoundFX.pop();
+            el.classList.toggle('revealed');
+          });
+        });
+      }
+    }
+
+    function getFilteredFlashcards() {
+      if (typeof CHEM_HK1_FLASHCARDS === 'undefined') return [];
+      return CHEM_HK1_FLASHCARDS.filter(fc => {
+        if (theoryState.fcFilter === 'all') return true;
+        if (theoryState.fcFilter === 'todo') return !(progress.fcMastered && progress.fcMastered.has(fc.id));
+        return fc.ch === theoryState.fcFilter;
+      });
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      const box = document.getElementById('fc-card-box');
+      theoryState.fcFlipped = false;
+      box.classList.remove('flipped');
+      syncChemHubProgress();
+
+      if (!list.length) {
+        document.getElementById('fc-front-badge').textContent = '🎉 Hoàn thành!';
+        document.getElementById('fc-counter').textContent = '0 / 0';
+        document.getElementById('fc-front-text').textContent = 'Tuyệt vời! Bạn đã thuộc hết tất cả thẻ trong mục này!';
+        document.getElementById('fc-back-text').textContent = 'Chọn bộ lọc "Tất cả" để ôn lại bất cứ lúc nào nhé!';
+        document.getElementById('btn-fc-toggle-ok').disabled = true;
+        return;
+      }
+
+      document.getElementById('btn-fc-toggle-ok').disabled = false;
+      theoryState.fcIdx = ((theoryState.fcIdx % list.length) + list.length) % list.length;
+      const fc = list[theoryState.fcIdx];
+      const isOk = progress.fcMastered && progress.fcMastered.has(fc.id);
+      const chNames = { C1: '⚖️ Chương 1', C2: '⚗️ Chương 2', C3: '📈 Chương 3', 'ĐP': '🧩 Đồng phân mạch hở' };
+
+      document.getElementById('fc-front-badge').textContent = chNames[fc.ch] || fc.ch;
+      document.getElementById('fc-counter').textContent = `Thẻ ${theoryState.fcIdx + 1} / ${list.length}`;
+      document.getElementById('fc-front-text').textContent = fc.front;
+      document.getElementById('fc-back-text').textContent = fc.back;
+      document.getElementById('fc-back-status').textContent = isOk ? '⭐ Đã thuộc' : '📝 Đang ôn';
+
+      const okBtn = document.getElementById('btn-fc-toggle-ok');
+      okBtn.textContent = isOk ? '🔁 Đánh dấu ôn lại' : '✅ Đánh dấu đã thuộc';
+      okBtn.style.background = isOk ? '#fde047' : '#4ade80';
+    }
+
+    function launchChemHK1Quiz(topicId, count = 20) {
+      config.subject = 'chem';
+      config.semester = 'hk1';
+      config.topicId = topicId;
+      config.level = 'all';
+      config.count = count;
+      applySubjectAndSemesterUI();
+      document.querySelectorAll('#group-count .seg-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.count) === count);
+      });
+      document.querySelectorAll('#group-level .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.level === 'all');
+      });
+      requestStartGame(null);
+    }
+
+    function renderTheoryQuickQuizGrid() {
+      const grid = document.getElementById('th-quickquiz-grid');
+      const scoped = getScopedBank('chem', 'hk1');
+      const cards = [
+        { topic: 'all', count: 20, icon: '🏆', bg: '#fde047', title: 'Đề Tổng Hợp Hóa 11 — Cuối Kì 1 (20 câu)', desc: `Bốc ngẫu nhiên từ trọn bộ ${scoped.length} câu HK1 (C1 + C2 + C3 + Đồng phân)` },
+        { topic: 'all', count: 999, icon: '🔥', bg: '#fda4af', title: `Cày Hết Kho Hóa 11 HK1 (${scoped.length} câu)`, desc: 'Ôn sạch không sót bất kỳ câu hỏi lý thuyết hay tính toán nào!' },
+        { topic: 'chem_c1', count: 999, icon: '⚖️', bg: '#67e8f9', title: `Chương 1: Cân bằng, pH & Chuẩn độ (${scoped.filter(q => q.topic === 'chem_c1').length} câu)`, desc: 'KC, Le Chatelier, Brønsted–Lowry, pH, thủy phân muối, chuẩn độ' },
+        { topic: 'chem_c2', count: 999, icon: '⚗️', bg: '#a5b4fc', title: `Chương 2: Nitrogen – Sulfur (${scoped.filter(q => q.topic === 'chem_c2').length} câu)`, desc: 'N₂, NH₃, NH₄⁺, HNO₃, thụ động, phú dưỡng, SO₂, H₂SO₄, mưa acid' },
+        { topic: 'chem_c3', count: 999, icon: '📈', bg: '#fde68a', title: `Chương 3: Đại cương Hữu cơ & IR (${scoped.filter(q => q.topic === 'chem_c3').length} câu)`, desc: 'Chưng cất–Chiết–Kết tinh–Sắc kí, phổ MS, đọc peak phổ IR, độ bất bão hòa k' },
+        { topic: 'chem_iso', count: 999, icon: '🧩', bg: '#fdba74', title: `Chuyên đề Đồng phân mạch hở (${scoped.filter(q => q.topic === 'chem_iso').length} câu)`, desc: 'Đếm & phân loại đồng phân mạch C, vị trí, nhóm chức & bẫy viết trùng' }
+      ];
+      grid.innerHTML = cards.map(c => `
+        <button type="button" class="chem-hub-btn p-3.5 bg-white flex items-start gap-3" data-qq-topic="${c.topic}" data-qq-count="${c.count}">
+          <div class="w-11 h-11 rounded-2xl border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-2xl shrink-0" style="background:${c.bg};">${c.icon}</div>
+          <div class="min-w-0 flex-1">
+            <div class="font-black text-sm text-[#0f172a] leading-snug">${c.title}</div>
+            <div class="text-xs font-bold text-[#475569] mt-0.5">${c.desc}</div>
+          </div>
+          <span class="font-black text-base text-[#1e293b] shrink-0">🚀</span>
+        </button>
+      `).join('');
+      grid.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.powerup();
+          launchChemHK1Quiz(btn.dataset.qqTopic, Number(btn.dataset.qqCount));
+        });
+      });
+    }
+
+    // Wire Chem Theory Events
+    document.getElementById('btn-open-chem-theory').addEventListener('click', () => {
+      SoundFX.powerup();
+      openChemTheoryScreen('summary');
+    });
+    document.getElementById('btn-theory-back').addEventListener('click', () => {
+      SoundFX.pop();
+      showScreen('home');
+    });
+    document.getElementById('btn-theory-to-isomer').addEventListener('click', () => {
+      SoundFX.pop();
+      openIsomerStudio('build');
+    });
+    document.getElementById('btn-theory-start-quiz').addEventListener('click', () => {
+      SoundFX.powerup();
+      launchChemHK1Quiz('all', 20);
+    });
+    document.querySelectorAll('#theory-tabs .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        setTheoryTab(btn.dataset.thtab);
+      });
+    });
+    document.querySelectorAll('#th-chapter-filter .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        theoryState.chapterFilter = btn.dataset.thch;
+        document.querySelectorAll('#th-chapter-filter .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTheoryChapters();
+      });
+    });
+    document.getElementById('th-search').addEventListener('input', renderTheoryChapters);
+    document.getElementById('btn-toggle-recall').addEventListener('click', () => {
+      SoundFX.pop();
+      theoryState.recallMode = !theoryState.recallMode;
+      const btn = document.getElementById('btn-toggle-recall');
+      btn.textContent = theoryState.recallMode
+        ? '👁️ Tắt Tự Dò Bài (Hiện toàn bộ từ khóa)'
+        : '🙈 Bật chế độ Tự Dò Bài (Ẩn từ khóa)';
+      btn.style.background = theoryState.recallMode ? '#fda4af' : '#fef08a';
+      renderTheoryChapters();
+    });
+
+    document.querySelectorAll('#fc-filter-row .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        theoryState.fcFilter = btn.dataset.fcf;
+        theoryState.fcIdx = 0;
+        document.querySelectorAll('#fc-filter-row .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFlashcard();
+      });
+    });
+    document.getElementById('fc-card-box').addEventListener('click', () => {
+      SoundFX.pop();
+      theoryState.fcFlipped = !theoryState.fcFlipped;
+      document.getElementById('fc-card-box').classList.toggle('flipped', theoryState.fcFlipped);
+    });
+    document.getElementById('btn-fc-prev').addEventListener('click', () => {
+      SoundFX.pop();
+      theoryState.fcIdx--;
+      renderFlashcard();
+    });
+    document.getElementById('btn-fc-next').addEventListener('click', () => {
+      SoundFX.pop();
+      theoryState.fcIdx++;
+      renderFlashcard();
+    });
+    document.getElementById('btn-fc-toggle-ok').addEventListener('click', (e) => {
+      const list = getFilteredFlashcards();
+      if (!list.length) return;
+      const fc = list[theoryState.fcIdx];
+      if (!progress.fcMastered) progress.fcMastered = new Set();
+      if (progress.fcMastered.has(fc.id)) {
+        progress.fcMastered.delete(fc.id);
+        SoundFX.pop();
+      } else {
+        progress.fcMastered.add(fc.id);
+        SoundFX.correct(2);
+        FX.burst(e.clientX, e.clientY, 28, 9);
+      }
+      saveProgress();
+      renderFlashcard();
+    });
+
+    // =========================================================================
     // 13. INITIALIZE APP
     // =========================================================================
     applyDeviceMode();
     applySubjectAndSemesterUI();
+    syncChemHubProgress();
 
     // =========================================================================
     // 14. MOBILE HAPTICS & PWA INSTALL / OFFLINE SERVICE WORKER
