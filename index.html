@@ -750,12 +750,6 @@
       border-radius: 12px;
     }
 
-    body[data-device="mobile"] #header-subject-badge {
-      width: 17px;
-      height: 17px;
-      font-size: 10px;
-    }
-
     body[data-device="mobile"] #top-header .logo-sub {
       display: none;
     }
@@ -2164,9 +2158,8 @@
     <!-- Top Tết Lacquer Navigation Bar -->
     <header id="top-header" class="comic-card-sm px-3 sm:px-5 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-2">
       <button id="btn-logo-home" type="button" class="flex items-center gap-2.5 text-left cursor-pointer bg-transparent border-0 p-0 min-w-[175px]">
-        <div id="header-logo-icon" class="logo-icon relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#7f1d1d] border-2 border-[#facc15] shadow-[0_0_0_2px_#450a0a,0_3px_0_#450a0a] flex items-center justify-center shrink-0">
-          <img src="./icon-192.png" alt="Logo Ôn Tập Lớp 11 Tết Nguyên Đán" class="w-full h-full object-cover rounded-[13px]" />
-          <span id="header-subject-badge" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#fef08a] border-[1.8px] border-[#450a0a] shadow-[0_1.5px_0_#450a0a] flex items-center justify-center text-[11px] leading-none">🌍</span>
+        <div id="header-logo-icon" class="logo-icon relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#7f1d1d] border-2 border-[#facc15] shadow-[0_0_0_2px_#450a0a,0_3px_0_#450a0a] overflow-hidden flex items-center justify-center shrink-0">
+          <img src="./icon-192.png" alt="Logo Ôn Tập Lớp 11 Tết Nguyên Đán" class="w-full h-full object-cover" />
         </div>
         <div class="min-w-0">
           <div id="header-logo-title" class="logo-title font-black text-base sm:text-lg leading-tight tracking-tight text-[#fef08a] truncate">
