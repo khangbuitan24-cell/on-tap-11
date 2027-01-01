@@ -17,6 +17,7 @@
   <script src="./tailwindcss.min.js"></script>
   <script src="./geo_hk2_data.js"></script>
   <script src="./chem_hk1_extra.js"></script>
+  <script src="./chem_handbook_data.js"></script>
   <style>
     :root {
       --ink: #450a0a;
@@ -1913,6 +1914,160 @@
         animation: none !important;
       }
     }
+
+    /* =====================================================================
+       PERIODIC TABLE (BẢNG TUẦN HOÀN 118 NGUYÊN TỐ — GDPT 2018)
+       ===================================================================== */
+    .pt-scroll-wrap {
+      overflow-x: auto;
+      padding: 6px 2px 10px 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pt-grid {
+      display: grid;
+      grid-template-columns: 22px repeat(18, minmax(38px, 1fr));
+      gap: 3px;
+      min-width: 760px;
+      align-items: stretch;
+    }
+
+    .pt-col-head {
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #7f1d1d;
+      padding-bottom: 2px;
+      line-height: 1.15;
+    }
+
+    .pt-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #991b1b;
+      background: #fef08a;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+    }
+
+    .pt-series-label {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #7f1d1d;
+      white-space: nowrap;
+    }
+
+    .pt-cell {
+      position: relative;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 0 2.5px 0 var(--ink);
+      padding: 3px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, opacity 0.15s ease, filter 0.15s ease;
+      text-align: center;
+    }
+
+    .pt-cell:hover {
+      transform: translateY(-3px) scale(1.08);
+      box-shadow: 0 5px 0 var(--ink);
+      z-index: 6;
+    }
+
+    .pt-cell.pt-active {
+      outline: 3px solid #dc2626;
+      outline-offset: 1px;
+      transform: translateY(-3px) scale(1.09);
+      box-shadow: 0 5px 0 #7f1d1d;
+      z-index: 8;
+    }
+
+    .pt-cell.pt-dim {
+      opacity: 0.22;
+      filter: grayscale(0.55);
+      transform: scale(0.95);
+      box-shadow: none;
+    }
+
+    .pt-cell .pt-z {
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1;
+      align-self: flex-start;
+      padding-left: 2px;
+      opacity: 0.85;
+    }
+
+    .pt-cell .pt-sym {
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .pt-cell .pt-sub {
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 1.05;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      opacity: 0.88;
+    }
+
+    .pt-cell .pt-star {
+      position: absolute;
+      top: 1px;
+      right: 2px;
+      font-size: 7.5px;
+      line-height: 1;
+    }
+
+    .pt-cat-chip {
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--ink);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .pt-cat-chip:hover { transform: translateY(-1px); }
+    .pt-cat-chip.active {
+      outline: 2.5px solid #dc2626;
+      outline-offset: 1px;
+      transform: translateY(-1px);
+    }
+
+    .pt-placeholder {
+      border: 2px dashed #991b1b;
+      border-radius: 10px;
+      background: rgba(254, 240, 138, 0.45);
+      color: #7f1d1d;
+      font-size: 9px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.1;
+      padding: 2px;
+    }
   </style>
 </head>
 <body data-device="desktop" data-screen="home" data-subject="geo">
@@ -2186,6 +2341,10 @@
           <span id="device-mode-icon">💻</span>
           <span id="device-mode-label">PC</span>
         </button>
+        <button id="btn-nav-periodic" type="button" class="comic-btn bg-[#fef08a] hover:bg-[#fde047] text-[#7f1d1d] px-2.5 py-1.5 text-xs flex items-center gap-1" title="Mở Bảng Tuần Hoàn 118 Nguyên Tố & Máy tính phân tử khối M">
+          <span>⚛️</span>
+          <span class="hidden sm:inline">Bảng TH</span>
+        </button>
         <button id="btn-nav-players" type="button" class="desktop-only comic-btn bg-[#fef08a] hover:bg-[#facc15] text-[#7f1d1d] px-3 py-1.5 text-xs sm:text-sm items-center gap-1.5">
           <span>🏆</span>
           <span>Bảng Vàng</span>
@@ -2311,39 +2470,51 @@
           </button>
         </div>
 
-        <!-- Quick-Launch Strip: Hóa 11 HK1 — Đồng phân mạch hở & Lý thuyết cuối kì 1 -->
-        <div class="pt-2 border-t-2 border-dashed border-[#cbd5e1] space-y-2">
+        <!-- Quick-Launch Strip: Bảng Tuần Hoàn • Sổ Tay Lý Thuyết Hóa 11 • Xưởng Đồng Phân -->
+        <div class="pt-2 border-t-2 border-dashed border-[#f59e0b] space-y-2">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="text-[11px] sm:text-xs font-black text-[#7f1d1d] flex items-center gap-1">
-              <span>🌼</span> Chuyên Đề Mới — Hóa Học 11 Cuối Kì 1
+              <span>🌼</span> Kho Tra Cứu &amp; Chuyên Đề Hóa Học 11 (GDPT 2018)
             </span>
             <span class="text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#dc2626] text-[#fef08a] border border-[#450a0a]">MỚI CẬP NHẬT</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button id="btn-open-isomer-studio" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#fef08a] to-[#fed7aa] flex items-center gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button id="btn-open-periodic" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#fef08a] via-[#fde68a] to-[#fecaca] flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl bg-[#dc2626] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0">⚛️</div>
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-sm text-[#7f1d1d] leading-tight">Bảng Tuần Hoàn</div>
+                <div class="text-[11px] font-bold text-[#78350f] mt-0.5 leading-snug">118 nguyên tố, mô hình Bohr &amp; tính nhanh M</div>
+                <div class="mt-1 inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-[#fffbeb] border border-[#450a0a] text-[#7f1d1d]">
+                  <span>✨ 118 NT • Offline</span>
+                </div>
+              </div>
+              <span class="font-black text-base text-[#991b1b] shrink-0">➔</span>
+            </button>
+
+            <button id="btn-open-chem-theory" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#fee2e2] to-[#fef08a] flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl bg-[#fffbeb] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0">📖</div>
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-sm text-[#7f1d1d] leading-tight">Sổ Tay Lý Thuyết Hóa</div>
+                <div class="text-[11px] font-bold text-[#78350f] mt-0.5 leading-snug">C1–C6, Công thức, Tính tan &amp; 28 Lì Xì Flashcard</div>
+                <div class="mt-1 inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-[#fffbeb] border border-[#450a0a] text-[#7f1d1d]">
+                  <span>🧧 Đã thuộc:</span>
+                  <span id="hub-theory-progress">0/28</span>
+                </div>
+              </div>
+              <span class="font-black text-base text-[#991b1b] shrink-0">➔</span>
+            </button>
+
+            <button id="btn-open-isomer-studio" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#fef08a] to-[#fed7aa] flex items-center gap-2.5">
               <div class="w-11 h-11 rounded-2xl bg-[#fffbeb] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0">🧩</div>
               <div class="min-w-0 flex-1">
                 <div class="font-black text-sm text-[#7f1d1d] leading-tight">Đồng Phân Mạch Hở</div>
-                <div class="text-[11.5px] font-bold text-[#78350f] mt-0.5 leading-snug">Sắp xếp hình cấu tạo (14 + 5 vòng) &amp; Tự luận (10 bài)</div>
-                <div class="mt-1 inline-flex items-center gap-1 text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#fffbeb] border border-[#450a0a] text-[#7f1d1d]">
+                <div class="text-[11px] font-bold text-[#78350f] mt-0.5 leading-snug">Ghép cấu tạo (14 + 5 vòng) &amp; Tự luận (10 bài)</div>
+                <div class="mt-1 inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-[#fffbeb] border border-[#450a0a] text-[#7f1d1d]">
                   <span>✅ Tiến độ:</span>
                   <span id="hub-isomer-progress">0/29</span>
                 </div>
               </div>
-              <span class="font-black text-lg text-[#991b1b] shrink-0">➔</span>
-            </button>
-
-            <button id="btn-open-chem-theory" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#fee2e2] to-[#fef08a] flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-[#fffbeb] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0">🧧</div>
-              <div class="min-w-0 flex-1">
-                <div class="font-black text-sm text-[#7f1d1d] leading-tight">Lý Thuyết Hóa Cuối Kì 1</div>
-                <div class="text-[11.5px] font-bold text-[#78350f] mt-0.5 leading-snug">Tóm tắt C1–C3, 10 bẫy hay sai, Tự dò bài &amp; 16 Lì Xì Flashcard</div>
-                <div class="mt-1 inline-flex items-center gap-1 text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#fffbeb] border border-[#450a0a] text-[#7f1d1d]">
-                  <span>🧧 Đã thuộc:</span>
-                  <span id="hub-theory-progress">0/16</span>
-                </div>
-              </div>
-              <span class="font-black text-lg text-[#991b1b] shrink-0">➔</span>
+              <span class="font-black text-base text-[#991b1b] shrink-0">➔</span>
             </button>
           </div>
         </div>
@@ -2521,6 +2692,9 @@
           </div>
 
           <div class="flex items-center gap-1.5">
+            <button id="btn-game-periodic" type="button" class="comic-btn bg-[#fef3c7] hover:bg-[#fde047] text-[#7f1d1d] px-2.5 py-1 text-xs flex items-center gap-1" title="Tra nhanh Bảng Tuần Hoàn & Phân tử khối (không mất tiến độ ván chơi)">
+              <span>⚛️</span><span class="hidden sm:inline">BTH</span>
+            </button>
             <span id="hud-timer-pill" class="comic-pill bg-[#fecdd3] text-[#7f1d1d] px-2.5 sm:px-3 py-1 text-xs sm:text-sm hidden">
               ⏱️ <strong id="hud-timer">25</strong>s
             </span>
@@ -3068,33 +3242,36 @@
       </div>
     </section>
 
-    <!-- SCREEN 7: GRADE 11 HK1 CHEMISTRY THEORY & FLASHCARDS (ÔN TẬP LÝ THUYẾT HÓA CUỐI KÌ 1) -->
+    <!-- SCREEN 7: FULL-YEAR GRADE 11 CHEMISTRY THEORY HANDBOOK & FLASHCARDS (SỔ TAY LÝ THUYẾT HÓA 11) -->
     <section id="screen-chem-theory" class="hidden space-y-3.5 sm:space-y-4">
       <!-- Header Banner -->
-      <div class="comic-card p-4 sm:p-5 bg-gradient-to-br from-[#dcfce7] via-[#fffdf5] to-[#e0f2fe] space-y-3">
+      <div class="comic-card p-4 sm:p-5 bg-gradient-to-br from-[#fef08a] via-[#fffbeb] to-[#fee2e2] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-3 min-w-0">
             <div id="theory-mascot" class="mascot-wrap w-14 h-14 sm:w-16 sm:h-16 shrink-0"></div>
             <div class="min-w-0">
-              <div class="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-[#10b981] text-white border border-[#1e293b] mb-0.5">
-                HÓA HỌC 11 • TỔNG ÔN CUỐI KÌ 1 (GDPT 2018)
+              <div class="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-[#dc2626] text-[#fef08a] border border-[#450a0a] mb-0.5">
+                HÓA HỌC 11 • SỔ TAY LÝ THUYẾT CẢ NĂM (GDPT 2018)
               </div>
-              <h2 class="text-lg sm:text-2xl font-black text-[#0f172a] leading-tight">
-                📖 Ôn Tập Lý Thuyết Hóa Cuối Kì 1
+              <h2 class="text-lg sm:text-2xl font-black text-[#7f1d1d] leading-tight">
+                📖 Sổ Tay Lý Thuyết Hóa Học 11
               </h2>
-              <p class="text-xs sm:text-sm font-bold text-[#475569]">
-                Trọn bộ trọng tâm Chương 1–3, 10 bẫy kinh điển, Tự dò bài ẩn từ khóa &amp; Flashcard lật thẻ!
+              <p class="text-xs sm:text-sm font-bold text-[#78350f]">
+                Trọn bộ Chương 1–6 (HK1 + HK2), Công thức tính nhanh, Bảng tính tan, 10 bẫy &amp; 28 Bao Lì Xì Flashcard!
               </p>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btn-theory-start-quiz" type="button" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-3.5 py-1.5 text-xs">
-              🚀 Thi thử HK1 ngay
+            <button id="btn-theory-to-periodic" type="button" class="comic-btn bg-[#dc2626] hover:bg-[#b91c1c] text-[#fef08a] px-3 py-1.5 text-xs">
+              ⚛️ Bảng Tuần Hoàn
             </button>
-            <button id="btn-theory-to-isomer" type="button" class="comic-btn bg-[#fde047] hover:bg-[#facc15] px-3 py-1.5 text-xs">
-              🧩 Đồng phân mạch hở
+            <button id="btn-theory-start-quiz" type="button" class="comic-btn bg-[#fde047] hover:bg-[#facc15] text-[#7f1d1d] px-3 py-1.5 text-xs">
+              🌼 Thi thử Hóa 11
             </button>
-            <button id="btn-theory-back" type="button" class="comic-btn bg-[#ffffff] hover:bg-[#e2e8f0] px-3 py-1.5 text-xs">
+            <button id="btn-theory-to-isomer" type="button" class="comic-btn bg-[#fed7aa] hover:bg-[#fdba74] text-[#7f1d1d] px-3 py-1.5 text-xs">
+              🧩 Đồng phân
+            </button>
+            <button id="btn-theory-back" type="button" class="comic-btn bg-[#fffbeb] hover:bg-[#fef3c7] text-[#7f1d1d] px-3 py-1.5 text-xs">
               ← Trang chủ
             </button>
           </div>
@@ -3102,46 +3279,55 @@
 
         <!-- Tabs -->
         <div class="flex flex-wrap gap-2 pt-1" id="theory-tabs">
-          <button type="button" class="seg-btn active" data-thtab="summary">📚 Tóm Tắt Trọng Tâm (C1–C3 &amp; Bẫy)</button>
-          <button type="button" class="seg-btn" data-thtab="flashcards">🃏 Flashcard Lật Thẻ (16)</button>
+          <button type="button" class="seg-btn active" data-thtab="summary">📚 Sổ Tay Trọng Tâm (C1–C6 &amp; Tra Cứu)</button>
+          <button type="button" class="seg-btn" data-thtab="flashcards">🧧 Bao Lì Xì Flashcard (28)</button>
           <button type="button" class="seg-btn" data-thtab="quickquiz">🎯 Luyện Đề Theo Chương</button>
         </div>
       </div>
 
       <!-- TAB 1: STRUCTURED SUMMARY + ACTIVE RECALL -->
       <div id="th-panel-summary" class="space-y-3.5">
-        <div class="comic-card-sm p-3.5 bg-[#fffdf5] space-y-2.5">
+        <div class="comic-card-sm p-3.5 bg-[#fffbeb] space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap gap-1.5" id="th-chapter-filter">
               <button type="button" class="seg-btn active" data-thch="all">🌈 Tất cả</button>
-              <button type="button" class="seg-btn" data-thch="th-c1">⚖️ C1: Cân bằng &amp; pH</button>
+              <button type="button" class="seg-btn" data-thch="th-c1">⚖️ C1: Cân bằng</button>
               <button type="button" class="seg-btn" data-thch="th-c2">⚗️ C2: N – S</button>
               <button type="button" class="seg-btn" data-thch="th-c3">📈 C3: Hữu cơ &amp; IR</button>
-              <button type="button" class="seg-btn" data-thch="th-traps">🚨 10 Bẫy hay sai</button>
+              <button type="button" class="seg-btn" data-thch="th-c4">🔥 C4: Hydrocarbon</button>
+              <button type="button" class="seg-btn" data-thch="th-c5">🧴 C5: Alcohol–Phenol</button>
+              <button type="button" class="seg-btn" data-thch="th-c6">🍋 C6: Carbonyl–Acid</button>
+              <button type="button" class="seg-btn" data-thch="th-formulas">🧮 Công thức</button>
+              <button type="button" class="seg-btn" data-thch="th-lookup">🧪 Tính tan &amp; Màu</button>
+              <button type="button" class="seg-btn" data-thch="th-traps">🚨 10 Bẫy</button>
             </div>
-            <button id="btn-toggle-recall" type="button" class="comic-btn bg-[#fef08a] hover:bg-[#fde047] px-3 py-1.5 text-xs">
+            <button id="btn-toggle-recall" type="button" class="comic-btn bg-[#fef08a] hover:bg-[#fde047] text-[#7f1d1d] px-3 py-1.5 text-xs">
               🙈 Bật chế độ Tự Dò Bài (Ẩn từ khóa)
             </button>
           </div>
-          <input id="th-search" type="text" placeholder="🔍 Tìm nhanh lý thuyết: Le Chatelier, Brønsted, thụ động, mưa acid, oleum, phổ IR, đồng phân..." class="w-full px-3.5 py-2 rounded-2xl bg-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#34d399]" style="border: 2.5px solid #1e293b;" />
+          <input id="th-search" type="text" placeholder="🔍 Tìm nhanh lý thuyết: Le Chatelier, pH, thụ động, phổ IR, Markovnikov, Zaitsev, Tollens, Iodoform, tính tan, 24,79..." class="w-full px-3.5 py-2 rounded-2xl bg-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#dc2626]" style="border: 2.5px solid #450a0a;" />
         </div>
 
         <div id="th-chapters-container" class="space-y-3.5"></div>
       </div>
 
-      <!-- TAB 2: 3D FLIP FLASHCARDS -->
+      <!-- TAB 2: 3D FLIP BAO LÌ XÌ FLASHCARDS -->
       <div id="th-panel-flashcards" class="hidden space-y-3.5">
-        <div class="comic-card p-4 sm:p-5 bg-[#fffdf5] space-y-4">
+        <div class="comic-card p-4 sm:p-5 bg-[#fffbeb] space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap gap-1.5" id="fc-filter-row">
-              <button type="button" class="seg-btn active" data-fcf="all">Tất cả (16)</button>
+              <button type="button" class="seg-btn active" data-fcf="all">Tất cả (28)</button>
               <button type="button" class="seg-btn" data-fcf="C1">C1</button>
               <button type="button" class="seg-btn" data-fcf="C2">C2</button>
               <button type="button" class="seg-btn" data-fcf="C3">C3</button>
               <button type="button" class="seg-btn" data-fcf="ĐP">Đồng phân</button>
+              <button type="button" class="seg-btn" data-fcf="C4">C4</button>
+              <button type="button" class="seg-btn" data-fcf="C5">C5</button>
+              <button type="button" class="seg-btn" data-fcf="C6">C6</button>
+              <button type="button" class="seg-btn" data-fcf="CT">Công thức</button>
               <button type="button" class="seg-btn" data-fcf="todo">🔁 Chưa thuộc</button>
             </div>
-            <span class="comic-pill bg-[#bbf7d0] px-3 py-0.5 text-xs">✅ Đã thuộc: <strong id="fc-mastered-count">0/16</strong></span>
+            <span class="comic-pill bg-[#fef08a] text-[#7f1d1d] px-3 py-0.5 text-xs">🧧 Đã thuộc: <strong id="fc-mastered-count">0/28</strong></span>
           </div>
 
           <div class="flashcard-scene max-w-2xl mx-auto">
@@ -3149,7 +3335,7 @@
               <div class="flashcard-face flashcard-front">
                 <div class="flex items-center justify-between gap-2">
                   <span id="fc-front-badge" class="comic-pill bg-[#fde047] text-[#7f1d1d] px-3 py-0.5 text-xs">🧧 Chương 1</span>
-                  <span id="fc-counter" class="text-xs font-black text-[#fde68a]">Thẻ 1 / 16</span>
+                  <span id="fc-counter" class="text-xs font-black text-[#fde68a]">Thẻ 1 / 28</span>
                 </div>
                 <div id="fc-front-text" class="text-base sm:text-xl font-black text-[#fffbeb] text-center leading-snug py-4"></div>
                 <div class="text-center text-xs font-extrabold text-[#fef08a]">🧧 Chạm mở Bao Lì Xì để xem đáp án!</div>
@@ -3173,15 +3359,104 @@
         </div>
       </div>
 
-      <!-- TAB 3: QUICK QUIZ LAUNCHER BY HK1 CHAPTER -->
+      <!-- TAB 3: QUICK QUIZ LAUNCHER BY CHAPTER (HK1 + HK2) -->
       <div id="th-panel-quickquiz" class="hidden space-y-3.5">
         <div class="comic-card p-4 sm:p-5 bg-[#fffbeb] space-y-3">
-          <div class="font-black text-base sm:text-lg text-[#7f1d1d]">🎯 Chọn Chuyên Đề Để Vào Thi Trắc Nghiệm Hóa 11 — Cuối Kì 1</div>
+          <div class="font-black text-base sm:text-lg text-[#7f1d1d]">🎯 Chọn Chương Để Vào Thi Trắc Nghiệm Hóa Học 11 (HK1 &amp; HK2)</div>
           <p class="text-xs sm:text-sm font-bold text-[#7f1d1d]/80">
             Mỗi ván tự động xáo câu hỏi &amp; đáp án A–B–C–D, trả lời đúng nổ Pháo Tết và mở Bao Lì Xì Ghi Nhớ sau từng câu!
           </p>
           <div id="th-quickquiz-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: INTERACTIVE 118-ELEMENT PERIODIC TABLE & MOLAR MASS CALCULATOR -->
+    <section id="screen-periodic" class="hidden space-y-3.5 sm:space-y-4">
+      <!-- Header Banner -->
+      <div class="comic-card p-4 sm:p-5 bg-gradient-to-br from-[#fef08a] via-[#fffbeb] to-[#fee2e2] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#dc2626] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl sm:text-3xl shrink-0">⚛️</div>
+            <div class="min-w-0">
+              <div class="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-[#dc2626] text-[#fef08a] border border-[#450a0a] mb-0.5">
+                TRA CỨU HÓA HỌC • CHUẨN DANH PHÁP GDPT 2018
+              </div>
+              <h2 class="text-lg sm:text-2xl font-black text-[#7f1d1d] leading-tight">
+                ⚛️ Bảng Tuần Hoàn 118 Nguyên Tố Hóa Học
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-[#78350f]">
+                Chạm vào từng ô nguyên tố để xem cấu hình electron, mô hình lớp vỏ Bohr, độ âm điện &amp; tính nhanh phân tử khối M!
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-periodic-to-theory" type="button" class="comic-btn bg-[#fde047] hover:bg-[#facc15] text-[#7f1d1d] px-3 py-1.5 text-xs">
+              📖 Sổ Tay Lý Thuyết Hóa
+            </button>
+            <button id="btn-periodic-back" type="button" class="comic-btn bg-[#fffbeb] hover:bg-[#fef3c7] text-[#7f1d1d] px-3 py-1.5 text-xs">
+              ← Quay lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Search, Display Mode & Quick Highlight Controls -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="pt-search" type="text" placeholder="🔍 Tìm Z, ký hiệu, tên IUPAC hoặc tên Việt (VD: 26, Fe, Iron, Sắt, Lưu huỳnh, Vàng)..." class="flex-1 px-3.5 py-2 rounded-2xl bg-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#dc2626]" style="border: 2.5px solid #450a0a;" />
+          <div class="flex flex-wrap items-center gap-1.5" id="pt-display-mode">
+            <button type="button" class="seg-btn active text-xs" data-ptmode="mass">M (NTK)</button>
+            <button type="button" class="seg-btn text-xs" data-ptmode="en">χ (ĐÂĐ)</button>
+            <button type="button" class="seg-btn text-xs" data-ptmode="state">Trạng thái</button>
+            <button id="btn-pt-common" type="button" class="seg-btn text-xs" title="Chỉ làm nổi bật các nguyên tố hay thi nhất Hóa 11">⭐ Hay thi</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div id="pt-cat-filters" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+      </div>
+
+      <!-- Selected Element Inspector + Bohr Shell Visualizer -->
+      <div id="pt-inspector" class="comic-card p-4 sm:p-5 bg-[#fffbeb]">
+        <!-- Populated dynamically by renderElementInspector() -->
+      </div>
+
+      <!-- Full 18-Column Periodic Table Grid -->
+      <div class="comic-card p-3 sm:p-4 bg-[#fffbeb] space-y-2">
+        <div class="flex items-center justify-between flex-wrap gap-1.5">
+          <div class="text-xs sm:text-sm font-black text-[#7f1d1d]">📊 Bảng Tuần Hoàn Dạng Dài (18 Nhóm • 7 Chu Kì + Họ La &amp; Ac)</div>
+          <span class="text-[11px] font-extrabold text-[#991b1b] bg-[#fef08a] border border-[#450a0a] rounded-full px-2.5 py-0.5">👈 Vuốt ngang trên ĐT để xem đủ 18 nhóm</span>
+        </div>
+        <div class="pt-scroll-wrap">
+          <div id="pt-grid" class="pt-grid"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Molar Mass Calculator (Máy Tính Phân Tử Khối M) -->
+      <div class="comic-card p-4 sm:p-5 bg-gradient-to-br from-[#fffbeb] via-[#fef9c3] to-[#fee2e2] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-[#7f1d1d] flex items-center gap-1.5">
+              <span>🧮</span> Máy Tính Nhanh Phân Tử Khối (M) &amp; Thành Phần % Khối Lượng
+            </h3>
+            <p class="text-xs font-bold text-[#78350f]">Hỗ trợ dấu ngoặc &amp; tinh thể ngậm nước (VD: <code>H2SO4</code>, <code>Fe2(SO4)3</code>, <code>Ca(OH)2</code>, <code>CuSO4.5H2O</code>)</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="pt-mm-input" type="text" value="H2SO4" placeholder="Nhập công thức hóa học (VD: Fe2(SO4)3, C6H12O6)..." class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white font-black text-sm text-[#450a0a] focus:outline-none focus:ring-2 focus:ring-[#dc2626]" style="border: 2.5px solid #450a0a;" />
+          <button id="btn-pt-mm-clear" type="button" class="comic-btn bg-[#fef3c7] hover:bg-[#fde68a] text-[#7f1d1d] px-4 py-2 text-xs sm:text-sm shrink-0">🗑️ Xóa</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="pt-mm-presets">
+          <button type="button" class="chem-sym-btn" data-formula="H2SO4">H₂SO₄</button>
+          <button type="button" class="chem-sym-btn" data-formula="HNO3">HNO₃</button>
+          <button type="button" class="chem-sym-btn" data-formula="NaOH">NaOH</button>
+          <button type="button" class="chem-sym-btn" data-formula="Ca(OH)2">Ca(OH)₂</button>
+          <button type="button" class="chem-sym-btn" data-formula="Fe2(SO4)3">Fe₂(SO₄)₃</button>
+          <button type="button" class="chem-sym-btn" data-formula="KMnO4">KMnO₄</button>
+          <button type="button" class="chem-sym-btn" data-formula="C2H5OH">C₂H₅OH</button>
+          <button type="button" class="chem-sym-btn" data-formula="C6H12O6">C₆H₁₂O₆</button>
+          <button type="button" class="chem-sym-btn" data-formula="CuSO4.5H2O">CuSO₄·5H₂O</button>
+        </div>
+        <div id="pt-mm-result" class="comic-card-sm p-3.5 bg-white text-sm font-bold text-[#450a0a]"></div>
       </div>
     </section>
 
@@ -5941,7 +6216,7 @@ function renderGeoMascotSVG(mood = 'idle') {
     });
 
     function showScreen(name) {
-      ['home', 'game', 'result', 'notebook', 'players', 'isomer', 'chem-theory'].forEach(s => {
+      ['home', 'game', 'result', 'notebook', 'players', 'isomer', 'chem-theory', 'periodic'].forEach(s => {
         const el = document.getElementById(`screen-${s}`);
         if (el) el.classList.toggle('hidden', s !== name);
       });
@@ -7349,7 +7624,10 @@ function renderGeoMascotSVG(mood = 'idle') {
       const bLen = (typeof ISOMER_BUILD_PUZZLES !== 'undefined') ? ISOMER_BUILD_PUZZLES.length : 14;
       const sLen = (typeof ISOMER_SORT_ROUNDS !== 'undefined') ? ISOMER_SORT_ROUNDS.length : 5;
       const eLen = (typeof ISOMER_ESSAYS !== 'undefined') ? ISOMER_ESSAYS.length : 10;
-      const fLen = (typeof CHEM_HK1_FLASHCARDS !== 'undefined') ? CHEM_HK1_FLASHCARDS.length : 16;
+      const fLen = (typeof getAllChemFlashcards === 'function')
+        ? getAllChemFlashcards().length
+        : ((typeof CHEM_HK1_FLASHCARDS !== 'undefined' ? CHEM_HK1_FLASHCARDS.length : 16) +
+           (typeof CHEM_HANDBOOK_EXTRA_FLASHCARDS !== 'undefined' ? CHEM_HANDBOOK_EXTRA_FLASHCARDS.length : 12));
 
       const bDone = progress.isomerSolved ? progress.isomerSolved.size : 0;
       const sDone = progress.sortSolved ? progress.sortSolved.size : 0;
@@ -8084,7 +8362,7 @@ function renderGeoMascotSVG(mood = 'idle') {
     });
 
     // =========================================================================
-    // 12C. GRADE 11 HK1 CHEMISTRY THEORY, ACTIVE RECALL & 3D FLASHCARDS
+    // 12C. FULL-YEAR GRADE 11 CHEMISTRY THEORY HANDBOOK & 28 BAO LÌ XÌ FLASHCARDS
     // =========================================================================
     const theoryState = {
       tab: 'summary',
@@ -8095,10 +8373,33 @@ function renderGeoMascotSVG(mood = 'idle') {
       fcFlipped: false
     };
 
+    function getAllChemTheoryChapters() {
+      const base = (typeof CHEM_HK1_THEORY_CHAPTERS !== 'undefined') ? CHEM_HK1_THEORY_CHAPTERS : [];
+      const extra = (typeof CHEM_HANDBOOK_EXTRA_CHAPTERS !== 'undefined') ? CHEM_HANDBOOK_EXTRA_CHAPTERS : [];
+      const byId = new Map();
+      [...base, ...extra].forEach(ch => { if (ch && ch.id) byId.set(ch.id, ch); });
+      const preferredOrder = ['th-c1', 'th-c2', 'th-c3', 'th-c4', 'th-c5', 'th-c6', 'th-formulas', 'th-lookup', 'th-traps'];
+      const ordered = [];
+      preferredOrder.forEach(id => {
+        if (byId.has(id)) {
+          ordered.push(byId.get(id));
+          byId.delete(id);
+        }
+      });
+      byId.forEach(ch => ordered.push(ch));
+      return ordered;
+    }
+
+    function getAllChemFlashcards() {
+      const base = (typeof CHEM_HK1_FLASHCARDS !== 'undefined') ? CHEM_HK1_FLASHCARDS : [];
+      const extra = (typeof CHEM_HANDBOOK_EXTRA_FLASHCARDS !== 'undefined') ? CHEM_HANDBOOK_EXTRA_FLASHCARDS : [];
+      return [...base, ...extra];
+    }
+
     function openChemTheoryScreen(initialTab = 'summary') {
       if (config.subject !== 'chem') {
         config.subject = 'chem';
-        config.semester = 'hk1';
+        config.semester = 'all';
         config.topicId = 'all';
         applySubjectAndSemesterUI();
       }
@@ -8122,34 +8423,35 @@ function renderGeoMascotSVG(mood = 'idle') {
     }
 
     function renderTheoryChapters() {
-      if (typeof CHEM_HK1_THEORY_CHAPTERS === 'undefined') return;
+      const allChapters = getAllChemTheoryChapters();
+      if (!allChapters.length) return;
       const qStr = (document.getElementById('th-search').value || '').trim().toLowerCase();
       const container = document.getElementById('th-chapters-container');
       container.classList.toggle('recall-mode', theoryState.recallMode);
 
-      const chapters = CHEM_HK1_THEORY_CHAPTERS.filter(ch => {
+      const chapters = allChapters.filter(ch => {
         if (theoryState.chapterFilter !== 'all' && ch.id !== theoryState.chapterFilter) return false;
         if (qStr) {
-          const blob = `${ch.title} ${ch.subtitle} ${JSON.stringify(ch.sections)}`.toLowerCase();
+          const blob = `${ch.title} ${ch.subtitle} ${ch.badge || ''} ${JSON.stringify(ch.sections)}`.toLowerCase();
           if (!blob.includes(qStr)) return false;
         }
         return true;
       });
 
       if (!chapters.length) {
-        container.innerHTML = `<div class="comic-card-sm p-6 text-center bg-[#fffdf5] font-bold text-sm text-[#475569]">Không tìm thấy nội dung lý thuyết khớp từ khóa "${escapeHtml(qStr)}".</div>`;
+        container.innerHTML = `<div class="comic-card-sm p-6 text-center bg-[#fffbeb] font-bold text-sm text-[#7f1d1d]">Không tìm thấy nội dung lý thuyết khớp từ khóa "${escapeHtml(qStr)}".</div>`;
         return;
       }
 
       container.innerHTML = chapters.map(ch => `
-        <article class="comic-card p-4 sm:p-5 bg-[#fffdf5] space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-dashed border-[#cbd5e1]">
+        <article class="comic-card p-4 sm:p-5 bg-[#fffbeb] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-dashed border-[#f59e0b]">
             <div class="flex items-center gap-2.5">
-              <div class="w-11 h-11 rounded-2xl border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-2xl shrink-0" style="background:${ch.color};">${ch.icon}</div>
+              <div class="w-11 h-11 rounded-2xl border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0" style="background:${ch.color};">${ch.icon}</div>
               <div>
-                <span class="inline-block text-[10.5px] font-black px-2 py-0.5 rounded-full border border-[#1e293b]" style="background:${ch.color};">${ch.badge}</span>
-                <h3 class="font-black text-base sm:text-lg text-[#0f172a] leading-tight mt-0.5">${ch.title}</h3>
-                <div class="text-xs font-bold text-[#475569]">${ch.subtitle}</div>
+                <span class="inline-block text-[10.5px] font-black px-2 py-0.5 rounded-full border border-[#450a0a] text-[#450a0a]" style="background:${ch.color};">${ch.badge}</span>
+                <h3 class="font-black text-base sm:text-lg text-[#7f1d1d] leading-tight mt-0.5">${ch.title}</h3>
+                <div class="text-xs font-bold text-[#78350f]">${ch.subtitle}</div>
               </div>
             </div>
           </div>
@@ -8157,10 +8459,10 @@ function renderGeoMascotSVG(mood = 'idle') {
           <div class="space-y-3">
             ${ch.sections.map(sec => `
               <div class="comic-card-sm p-3.5 bg-white space-y-2">
-                <div class="font-black text-sm sm:text-[15px] text-[#0f172a]">${sec.heading}</div>
+                <div class="font-black text-sm sm:text-[15px] text-[#7f1d1d]">${sec.heading}</div>
                 ${sec.points ? `
-                  <ul class="space-y-1.5 text-xs sm:text-[13.5px] font-bold text-[#1e293b] leading-relaxed">
-                    ${sec.points.map(pt => `<li class="theory-point pl-3.5 relative before:content-['▸'] before:absolute before:left-0 before:text-[#ea580c] before:font-black">${pt}</li>`).join('')}
+                  <ul class="space-y-1.5 text-xs sm:text-[13.5px] font-bold text-[#450a0a] leading-relaxed">
+                    ${sec.points.map(pt => `<li class="theory-point pl-3.5 relative before:content-['▸'] before:absolute before:left-0 before:text-[#dc2626] before:font-black">${pt}</li>`).join('')}
                   </ul>
                 ` : ''}
                 ${sec.table ? `
@@ -8189,8 +8491,9 @@ function renderGeoMascotSVG(mood = 'idle') {
     }
 
     function getFilteredFlashcards() {
-      if (typeof CHEM_HK1_FLASHCARDS === 'undefined') return [];
-      return CHEM_HK1_FLASHCARDS.filter(fc => {
+      const all = getAllChemFlashcards();
+      if (!all.length) return [];
+      return all.filter(fc => {
         if (theoryState.fcFilter === 'all') return true;
         if (theoryState.fcFilter === 'todo') return !(progress.fcMastered && progress.fcMastered.has(fc.id));
         return fc.ch === theoryState.fcFilter;
@@ -8207,8 +8510,8 @@ function renderGeoMascotSVG(mood = 'idle') {
       if (!list.length) {
         document.getElementById('fc-front-badge').textContent = '🎉 Hoàn thành!';
         document.getElementById('fc-counter').textContent = '0 / 0';
-        document.getElementById('fc-front-text').textContent = 'Tuyệt vời! Bạn đã thuộc hết tất cả thẻ trong mục này!';
-        document.getElementById('fc-back-text').textContent = 'Chọn bộ lọc "Tất cả" để ôn lại bất cứ lúc nào nhé!';
+        document.getElementById('fc-front-text').textContent = 'Tuyệt vời! Bạn đã thuộc hết tất cả Bao Lì Xì trong mục này!';
+        document.getElementById('fc-back-text').textContent = 'Chọn bộ lọc "Tất cả (28)" để ôn lại bất cứ lúc nào nhé!';
         document.getElementById('btn-fc-toggle-ok').disabled = true;
         return;
       }
@@ -8217,22 +8520,31 @@ function renderGeoMascotSVG(mood = 'idle') {
       theoryState.fcIdx = ((theoryState.fcIdx % list.length) + list.length) % list.length;
       const fc = list[theoryState.fcIdx];
       const isOk = progress.fcMastered && progress.fcMastered.has(fc.id);
-      const chNames = { C1: '⚖️ Chương 1', C2: '⚗️ Chương 2', C3: '📈 Chương 3', 'ĐP': '🧩 Đồng phân mạch hở' };
+      const chNames = {
+        C1: '⚖️ Chương 1: Cân bằng',
+        C2: '⚗️ Chương 2: N – S',
+        C3: '📈 Chương 3: ĐC Hữu cơ',
+        'ĐP': '🧩 Đồng phân mạch hở',
+        C4: '🔥 Chương 4: Hydrocarbon',
+        C5: '🧴 Chương 5: Alcohol–Phenol',
+        C6: '🍋 Chương 6: Carbonyl–Acid',
+        CT: '🧮 Công thức & Tính tan'
+      };
 
       document.getElementById('fc-front-badge').textContent = chNames[fc.ch] || fc.ch;
       document.getElementById('fc-counter').textContent = `Thẻ ${theoryState.fcIdx + 1} / ${list.length}`;
       document.getElementById('fc-front-text').textContent = fc.front;
       document.getElementById('fc-back-text').textContent = fc.back;
-      document.getElementById('fc-back-status').textContent = isOk ? '⭐ Đã thuộc' : '📝 Đang ôn';
+      document.getElementById('fc-back-status').textContent = isOk ? '🌼 Đã thuộc' : '🧧 Đang ôn';
 
       const okBtn = document.getElementById('btn-fc-toggle-ok');
-      okBtn.textContent = isOk ? '🔁 Đánh dấu ôn lại' : '✅ Đánh dấu đã thuộc';
-      okBtn.style.background = isOk ? '#fde047' : '#4ade80';
+      okBtn.textContent = isOk ? '🔁 Đánh dấu ôn lại' : '🌼 Đánh dấu đã thuộc';
+      okBtn.style.background = isOk ? '#fef08a' : '#fde047';
     }
 
-    function launchChemHK1Quiz(topicId, count = 20) {
+    function launchChemQuiz(topicId, count = 20, semester = 'all') {
       config.subject = 'chem';
-      config.semester = 'hk1';
+      config.semester = semester;
       config.topicId = topicId;
       config.level = 'all';
       config.count = count;
@@ -8246,31 +8558,41 @@ function renderGeoMascotSVG(mood = 'idle') {
       requestStartGame(null);
     }
 
+    function launchChemHK1Quiz(topicId, count = 20) {
+      launchChemQuiz(topicId, count, 'hk1');
+    }
+
     function renderTheoryQuickQuizGrid() {
       const grid = document.getElementById('th-quickquiz-grid');
-      const scoped = getScopedBank('chem', 'hk1');
+      const scopedAll = getScopedBank('chem', 'all');
+      const scopedHk1 = getScopedBank('chem', 'hk1');
+      const scopedHk2 = getScopedBank('chem', 'hk2');
       const cards = [
-        { topic: 'all', count: 20, icon: '🏆', bg: '#fde047', title: 'Đề Tổng Hợp Hóa 11 — Cuối Kì 1 (20 câu)', desc: `Bốc ngẫu nhiên từ trọn bộ ${scoped.length} câu HK1 (C1 + C2 + C3 + Đồng phân)` },
-        { topic: 'all', count: 999, icon: '🔥', bg: '#fda4af', title: `Cày Hết Kho Hóa 11 HK1 (${scoped.length} câu)`, desc: 'Ôn sạch không sót bất kỳ câu hỏi lý thuyết hay tính toán nào!' },
-        { topic: 'chem_c1', count: 999, icon: '⚖️', bg: '#67e8f9', title: `Chương 1: Cân bằng, pH & Chuẩn độ (${scoped.filter(q => q.topic === 'chem_c1').length} câu)`, desc: 'KC, Le Chatelier, Brønsted–Lowry, pH, thủy phân muối, chuẩn độ' },
-        { topic: 'chem_c2', count: 999, icon: '⚗️', bg: '#a5b4fc', title: `Chương 2: Nitrogen – Sulfur (${scoped.filter(q => q.topic === 'chem_c2').length} câu)`, desc: 'N₂, NH₃, NH₄⁺, HNO₃, thụ động, phú dưỡng, SO₂, H₂SO₄, mưa acid' },
-        { topic: 'chem_c3', count: 999, icon: '📈', bg: '#fde68a', title: `Chương 3: Đại cương Hữu cơ & IR (${scoped.filter(q => q.topic === 'chem_c3').length} câu)`, desc: 'Chưng cất–Chiết–Kết tinh–Sắc kí, phổ MS, đọc peak phổ IR, độ bất bão hòa k' },
-        { topic: 'chem_iso', count: 999, icon: '🧩', bg: '#fdba74', title: `Chuyên đề Đồng phân mạch hở (${scoped.filter(q => q.topic === 'chem_iso').length} câu)`, desc: 'Đếm & phân loại đồng phân mạch C, vị trí, nhóm chức & bẫy viết trùng' }
+        { topic: 'all', sem: 'all', count: 20, icon: '🏆', bg: '#fde047', title: `Đề Tổng Hợp Hóa 11 — Cả Năm (20 câu)`, desc: `Bốc ngẫu nhiên từ trọn bộ ${scopedAll.length} câu Hóa Học 11 (HK1 + HK2)` },
+        { topic: 'all', sem: 'hk1', count: 20, icon: '🧧', bg: '#fca5a5', title: `Đề Tổng Hợp Hóa 11 — Học Kì 1 (${scopedHk1.length} câu)`, desc: 'Trọng tâm C1 + C2 + C3 + Chuyên đề Đồng phân mạch hở' },
+        { topic: 'all', sem: 'hk2', count: 20, icon: '🌼', bg: '#bbf7d0', title: `Đề Tổng Hợp Hóa 11 — Học Kì 2 (${scopedHk2.length} câu)`, desc: 'Trọng tâm C4 Hydrocarbon + C5 Alcohol–Phenol + C6 Carbonyl–Acid' },
+        { topic: 'chem_c1', sem: 'hk1', count: 999, icon: '⚖️', bg: '#67e8f9', title: `Chương 1: Cân bằng, pH & Chuẩn độ (${scopedHk1.filter(q => q.topic === 'chem_c1').length} câu)`, desc: 'KC, Le Chatelier, Brønsted–Lowry, pH, thủy phân muối, chuẩn độ' },
+        { topic: 'chem_c2', sem: 'hk1', count: 999, icon: '⚗️', bg: '#a5b4fc', title: `Chương 2: Nitrogen – Sulfur (${scopedHk1.filter(q => q.topic === 'chem_c2').length} câu)`, desc: 'N₂, NH₃, NH₄⁺, HNO₃, thụ động, phú dưỡng, SO₂, H₂SO₄, mưa acid' },
+        { topic: 'chem_c3', sem: 'hk1', count: 999, icon: '📈', bg: '#fde68a', title: `Chương 3: Đại cương Hữu cơ & IR (${scopedHk1.filter(q => q.topic === 'chem_c3').length} câu)`, desc: 'Chưng cất–Chiết–Kết tinh–Sắc kí, phổ MS, đọc peak phổ IR, độ bất bão hòa k' },
+        { topic: 'chem_iso', sem: 'hk1', count: 999, icon: '🧩', bg: '#fdba74', title: `Chuyên đề Đồng phân mạch hở (${scopedHk1.filter(q => q.topic === 'chem_iso').length} câu)`, desc: 'Đếm & phân loại đồng phân mạch C, vị trí, nhóm chức & bẫy viết trùng' },
+        { topic: 'chem_c4', sem: 'hk2', count: 999, icon: '🔥', bg: '#86efac', title: `Chương 4: Hydrocarbon (${scopedHk2.filter(q => q.topic === 'chem_c4').length} câu)`, desc: 'Alkane, Alkene (Markovnikov, cis-trans), Alkyne (AgNO₃/NH₃), Arene (KMnO₄)' },
+        { topic: 'chem_c5', sem: 'hk2', count: 999, icon: '🧴', bg: '#fbcfe8', title: `Chương 5: Halogen – Alcohol – Phenol (${scopedHk2.filter(q => q.topic === 'chem_c5').length} câu)`, desc: 'Quy tắc Zaitsev, tách nước 140°/170°C, Cu(OH)₂ polyalcohol, Phenol + Br₂' },
+        { topic: 'chem_c6', sem: 'hk2', count: 999, icon: '🍋', bg: '#fed7aa', title: `Chương 6: Carbonyl – Carboxylic Acid (${scopedHk2.filter(q => q.topic === 'chem_c6').length} câu)`, desc: 'Tráng bạc Tollens (HCHO→4Ag), Iodoform CHI₃↓ vàng, phản ứng ester hóa' }
       ];
       grid.innerHTML = cards.map(c => `
-        <button type="button" class="chem-hub-btn p-3.5 bg-white flex items-start gap-3" data-qq-topic="${c.topic}" data-qq-count="${c.count}">
-          <div class="w-11 h-11 rounded-2xl border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-2xl shrink-0" style="background:${c.bg};">${c.icon}</div>
+        <button type="button" class="chem-hub-btn p-3.5 bg-white flex items-start gap-3" data-qq-topic="${c.topic}" data-qq-sem="${c.sem}" data-qq-count="${c.count}">
+          <div class="w-11 h-11 rounded-2xl border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0" style="background:${c.bg};">${c.icon}</div>
           <div class="min-w-0 flex-1">
-            <div class="font-black text-sm text-[#0f172a] leading-snug">${c.title}</div>
-            <div class="text-xs font-bold text-[#475569] mt-0.5">${c.desc}</div>
+            <div class="font-black text-sm text-[#7f1d1d] leading-snug">${c.title}</div>
+            <div class="text-xs font-bold text-[#78350f] mt-0.5">${c.desc}</div>
           </div>
-          <span class="font-black text-base text-[#1e293b] shrink-0">🚀</span>
+          <span class="font-black text-base text-[#dc2626] shrink-0">🚀</span>
         </button>
       `).join('');
       grid.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
           SoundFX.powerup();
-          launchChemHK1Quiz(btn.dataset.qqTopic, Number(btn.dataset.qqCount));
+          launchChemQuiz(btn.dataset.qqTopic, Number(btn.dataset.qqCount), btn.dataset.qqSem || 'all');
         });
       });
     }
@@ -8288,9 +8610,13 @@ function renderGeoMascotSVG(mood = 'idle') {
       SoundFX.pop();
       openIsomerStudio('build');
     });
+    document.getElementById('btn-theory-to-periodic').addEventListener('click', () => {
+      SoundFX.pop();
+      openPeriodicTableScreen('chem-theory');
+    });
     document.getElementById('btn-theory-start-quiz').addEventListener('click', () => {
       SoundFX.powerup();
-      launchChemHK1Quiz('all', 20);
+      launchChemQuiz('all', 20, 'all');
     });
     document.querySelectorAll('#theory-tabs .seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -8329,10 +8655,17 @@ function renderGeoMascotSVG(mood = 'idle') {
         renderFlashcard();
       });
     });
-    document.getElementById('fc-card-box').addEventListener('click', () => {
+    function flipActiveFlashcard() {
       SoundFX.pop();
       theoryState.fcFlipped = !theoryState.fcFlipped;
       document.getElementById('fc-card-box').classList.toggle('flipped', theoryState.fcFlipped);
+    }
+    document.getElementById('fc-card-box').addEventListener('click', flipActiveFlashcard);
+    document.getElementById('fc-card-box').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flipActiveFlashcard();
+      }
     });
     document.getElementById('btn-fc-prev').addEventListener('click', () => {
       SoundFX.pop();
@@ -8361,6 +8694,566 @@ function renderGeoMascotSVG(mood = 'idle') {
       }
       saveProgress();
       renderFlashcard();
+    });
+
+    // =========================================================================
+    // 12D. INTERACTIVE 118-ELEMENT PERIODIC TABLE, BOHR SVG & MOLAR MASS CALC
+    // =========================================================================
+    const ptState = {
+      selectedZ: 26, // Fe (Sắt) mặc định nổi bật
+      search: '',
+      cat: 'all',
+      mode: 'mass', // 'mass' | 'en' | 'state'
+      commonOnly: false,
+      returnScreen: 'home'
+    };
+
+    const PT_GROUP_HEADERS = [
+      { col: 1, num: '1', roman: 'IA' },
+      { col: 2, num: '2', roman: 'IIA' },
+      { col: 3, num: '3', roman: 'IIIB' },
+      { col: 4, num: '4', roman: 'IVB' },
+      { col: 5, num: '5', roman: 'VB' },
+      { col: 6, num: '6', roman: 'VIB' },
+      { col: 7, num: '7', roman: 'VIIB' },
+      { col: 8, num: '8', roman: 'VIIIB' },
+      { col: 9, num: '9', roman: 'VIIIB' },
+      { col: 10, num: '10', roman: 'VIIIB' },
+      { col: 11, num: '11', roman: 'IB' },
+      { col: 12, num: '12', roman: 'IIB' },
+      { col: 13, num: '13', roman: 'IIIA' },
+      { col: 14, num: '14', roman: 'IVA' },
+      { col: 15, num: '15', roman: 'VA' },
+      { col: 16, num: '16', roman: 'VIA' },
+      { col: 17, num: '17', roman: 'VIIA' },
+      { col: 18, num: '18', roman: 'VIIIA' }
+    ];
+
+    function normalizeViSearch(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase()
+        .trim();
+    }
+
+    function computeElectronShells(el) {
+      const CORE_SHELLS = {
+        He: [2],
+        Ne: [2, 8],
+        Ar: [2, 8, 8],
+        Kr: [2, 8, 18, 8],
+        Xe: [2, 8, 18, 18, 8],
+        Rn: [2, 8, 18, 32, 18, 8]
+      };
+      const SUP_MAP = { '⁰':'0', '¹':'1', '²':'2', '³':'3', '⁴':'4', '⁵':'5', '⁶':'6', '⁷':'7', '⁸':'8', '⁹':'9' };
+      const cfg = String(el.config || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, ch => SUP_MAP[ch] || ch);
+      const shells = [];
+      const coreMatch = cfg.match(/^\[([A-Za-z]+)\]/);
+      if (coreMatch && CORE_SHELLS[coreMatch[1]]) {
+        CORE_SHELLS[coreMatch[1]].forEach((cnt, idx) => { shells[idx] = cnt; });
+      }
+      const re = /([1-7])[spdf](\d+)/g;
+      let m;
+      while ((m = re.exec(cfg)) !== null) {
+        const n = Number(m[1]) - 1;
+        shells[n] = (shells[n] || 0) + Number(m[2]);
+      }
+      return shells.map(v => v || 0);
+    }
+
+    function renderBohrSVG(el) {
+      const shells = computeElectronShells(el);
+      const cx = 92, cy = 92;
+      const minR = 26, maxR = 82;
+      const nShells = shells.length || 1;
+      const step = nShells > 1 ? (maxR - minR) / (nShells - 1) : 0;
+
+      const orbitsSvg = shells.map((count, i) => {
+        const r = nShells === 1 ? 46 : (minR + i * step);
+        const isOuter = i === nShells - 1;
+        const stroke = isOuter ? '#dc2626' : '#d97706';
+        const dash = isOuter ? '' : 'stroke-dasharray="3 2.5"';
+        const sw = isOuter ? '2' : '1.2';
+
+        let dots = '';
+        for (let k = 0; k < count; k++) {
+          const angle = (-Math.PI / 2) + (2 * Math.PI * k / count);
+          const x = (cx + r * Math.cos(angle)).toFixed(1);
+          const y = (cy + r * Math.sin(angle)).toFixed(1);
+          const dotR = isOuter ? 4.1 : (count > 20 ? 2.4 : 3.0);
+          const fill = isOuter ? '#fde047' : '#dc2626';
+          const dStroke = isOuter ? '#7f1d1d' : '#fffbeb';
+          dots += `<circle cx="${x}" cy="${y}" r="${dotR}" fill="${fill}" stroke="${dStroke}" stroke-width="1.2"/>`;
+        }
+        return `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${sw}" ${dash} opacity="${isOuter ? '0.95' : '0.6'}"/>${dots}`;
+      }).join('');
+
+      const valence = shells[shells.length - 1] || 0;
+      const shellLetters = ['K', 'L', 'M', 'N', 'O', 'P', 'Q'];
+      const shellSummary = shells.map((c, idx) => `${shellLetters[idx]}:${c}`).join(' · ');
+
+      return `
+        <div class="flex flex-col items-center justify-center bg-white rounded-2xl border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] p-2.5">
+          <svg viewBox="0 0 184 184" class="w-36 h-36 sm:w-40 sm:h-40 select-none" aria-label="Mô hình lớp vỏ electron Bohr của ${escapeHtml(el.name)}">
+            <defs>
+              <radialGradient id="bohr-core-${el.z}" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ef4444"/>
+                <stop offset="100%" stop-color="#991b1b"/>
+              </radialGradient>
+            </defs>
+            ${orbitsSvg}
+            <circle cx="${cx}" cy="${cy}" r="18" fill="url(#bohr-core-${el.z})" stroke="#450a0a" stroke-width="2.2"/>
+            <text x="${cx}" y="${cy + 1}" text-anchor="middle" dominant-baseline="middle" fill="#fef08a" font-size="13" font-weight="900" font-family="Nunito,sans-serif">${escapeHtml(el.sym)}</text>
+            <text x="${cx}" y="${cy + 12}" text-anchor="middle" fill="#fde68a" font-size="7.2" font-weight="800" font-family="Nunito,sans-serif">+${el.z}</text>
+          </svg>
+          <div class="text-[11px] font-black text-[#7f1d1d] text-center leading-tight">${shells.join(' – ')}</div>
+          <div class="text-[10px] font-bold text-[#78350f] text-center mt-0.5">${shellSummary}</div>
+          <div class="text-[10.5px] font-black text-[#dc2626] mt-0.5">${shells.length} lớp e • ${valence} e lớp ngoài cùng</div>
+        </div>
+      `;
+    }
+
+    function openPeriodicTableScreen(returnScreen) {
+      if (typeof PERIODIC_ELEMENTS === 'undefined') return;
+      const current = document.body.dataset.screen || 'home';
+      ptState.returnScreen = returnScreen || (current === 'periodic' ? ptState.returnScreen : current);
+
+      const backBtn = document.getElementById('btn-periodic-back');
+      if (backBtn) {
+        if (ptState.returnScreen === 'game') backBtn.textContent = '← Tiếp tục làm bài';
+        else if (ptState.returnScreen === 'chem-theory') backBtn.textContent = '← Sổ Tay Hóa';
+        else backBtn.textContent = '← Trang chủ';
+      }
+
+      showScreen('periodic');
+      renderPeriodicCatFilters();
+      renderElementInspector();
+      renderPeriodicGrid();
+      renderMolarMassResult();
+    }
+
+    function renderPeriodicCatFilters() {
+      const wrap = document.getElementById('pt-cat-filters');
+      if (!wrap || typeof PT_CATEGORIES === 'undefined') return;
+      const chips = [
+        `<button type="button" class="pt-cat-chip ${ptState.cat === 'all' ? 'active' : ''}" data-ptcat="all" style="background:#fef08a;color:#7f1d1d;">🌈 Tất cả (118)</button>`
+      ];
+      Object.entries(PT_CATEGORIES).forEach(([key, meta]) => {
+        const count = PERIODIC_ELEMENTS.filter(e => e.cat === key).length;
+        chips.push(
+          `<button type="button" class="pt-cat-chip ${ptState.cat === key ? 'active' : ''}" data-ptcat="${key}" style="background:${meta.bg};color:${meta.text};">${meta.label} (${count})</button>`
+        );
+      });
+      wrap.innerHTML = chips.join('');
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.pop();
+          ptState.cat = btn.dataset.ptcat;
+          renderPeriodicCatFilters();
+          renderPeriodicGrid();
+        });
+      });
+    }
+
+    function ptMatchesFilter(el) {
+      if (ptState.cat !== 'all' && el.cat !== ptState.cat) return false;
+      if (ptState.commonOnly && (typeof PT_COMMON_Z === 'undefined' || !PT_COMMON_Z.has(el.z))) return false;
+      if (ptState.search) {
+        const q = normalizeViSearch(ptState.search);
+        const hay = normalizeViSearch(`${el.z} ${el.sym} ${el.name} ${el.viName} ${el.group} ${el.state}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderPeriodicGrid() {
+      const grid = document.getElementById('pt-grid');
+      if (!grid || typeof PERIODIC_ELEMENTS === 'undefined') return;
+
+      const html = [];
+      // Corner label
+      html.push(`<div class="pt-col-head" style="grid-row:1;grid-column:1;font-size:9px;">CK\\N</div>`);
+      // Column headers (1..18)
+      PT_GROUP_HEADERS.forEach(g => {
+        html.push(`<div class="pt-col-head" style="grid-row:1;grid-column:${g.col + 1};"><div>${g.num}</div><div style="font-size:8.5px;color:#b91c1c;">${g.roman}</div></div>`);
+      });
+      // Period row headers (1..7)
+      for (let p = 1; p <= 7; p++) {
+        html.push(`<div class="pt-row-head" style="grid-row:${p + 1};grid-column:1;">${p}</div>`);
+      }
+      // Spacer row 9
+      html.push(`<div style="grid-row:9;grid-column:1 / -1;height:6px;"></div>`);
+      // Placeholders for 57–71 & 89–103 in Period 6 & 7 Group 3
+      html.push(`
+        <button type="button" class="pt-placeholder" data-ptjump="lanthanide" style="grid-row:7;grid-column:4;background:#fbcfe8;color:#831843;cursor:pointer;" title="Nhấn để lọc Họ Lanthanide (57–71)">
+          <span>57–71</span><span style="font-size:8.5px;">La–Lu</span>
+        </button>
+      `);
+      html.push(`
+        <button type="button" class="pt-placeholder" data-ptjump="actinide" style="grid-row:8;grid-column:4;background:#f5d0fe;color:#701a75;cursor:pointer;" title="Nhấn để lọc Họ Actinide (89–103)">
+          <span>89–103</span><span style="font-size:8.5px;">Ac–Lr</span>
+        </button>
+      `);
+      // Series labels on rows 10 & 11 (Lanthanides & Actinides)
+      html.push(`<div class="pt-series-label" style="grid-row:10;grid-column:1 / 4;background:#fbcfe8;color:#831843;">Họ La (CK 6) ▸</div>`);
+      html.push(`<div class="pt-series-label" style="grid-row:11;grid-column:1 / 4;background:#f5d0fe;color:#701a75;">Họ Ac (CK 7) ▸</div>`);
+
+      // All 118 element tiles
+      PERIODIC_ELEMENTS.forEach(el => {
+        const meta = PT_CATEGORIES[el.cat] || { bg: '#fffbeb', border: '#450a0a', text: '#450a0a' };
+        const gridRow = el.row <= 7 ? (el.row + 1) : (el.row + 1); // row 1..7 -> 2..8; row 9 -> 10; row 10 -> 11
+        const gridCol = el.col + 1;
+        const isActive = el.z === ptState.selectedZ;
+        const matched = ptMatchesFilter(el);
+        const isCommon = typeof PT_COMMON_Z !== 'undefined' && PT_COMMON_Z.has(el.z);
+
+        let subVal = '';
+        if (ptState.mode === 'mass') {
+          subVal = Number.isInteger(el.mass) ? String(el.mass) : el.mass.toFixed(el.mass < 10 ? 2 : 1);
+        } else if (ptState.mode === 'en') {
+          subVal = el.en != null ? `χ=${el.en.toFixed(2)}` : '—';
+        } else {
+          subVal = el.state;
+        }
+
+        html.push(`
+          <button type="button"
+            class="pt-cell ${isActive ? 'pt-active' : ''} ${matched ? '' : 'pt-dim'}"
+            data-ptz="${el.z}"
+            style="grid-row:${gridRow};grid-column:${gridCol};background:${meta.bg};color:${meta.text};border-color:${meta.border};"
+            title="${el.z} - ${el.sym} (${el.name} / ${el.viName}) • M=${el.mass}">
+            <span class="pt-z">${el.z}</span>
+            ${isCommon ? '<span class="pt-star" title="Hay gặp trong đề Hóa 11">⭐</span>' : ''}
+            <span class="pt-sym">${el.sym}</span>
+            <span class="pt-sub">${subVal}</span>
+          </button>
+        `);
+      });
+
+      grid.innerHTML = html.join('');
+
+      grid.querySelectorAll('.pt-cell').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.pop();
+          ptState.selectedZ = Number(btn.dataset.ptz);
+          renderElementInspector();
+          renderPeriodicGrid();
+        });
+      });
+
+      grid.querySelectorAll('[data-ptjump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.pop();
+          const targetCat = btn.dataset.ptjump;
+          ptState.cat = (ptState.cat === targetCat) ? 'all' : targetCat;
+          renderPeriodicCatFilters();
+          renderPeriodicGrid();
+        });
+      });
+    }
+
+    function renderElementInspector() {
+      const box = document.getElementById('pt-inspector');
+      if (!box || typeof PERIODIC_ELEMENTS === 'undefined') return;
+      const el = PERIODIC_ELEMENTS.find(e => e.z === ptState.selectedZ) || PERIODIC_ELEMENTS[0];
+      const meta = PT_CATEGORIES[el.cat] || { label: el.cat, bg: '#fef08a', border: '#450a0a', text: '#450a0a' };
+      const isCommon = typeof PT_COMMON_Z !== 'undefined' && PT_COMMON_Z.has(el.z);
+      const roundedM = Math.round(el.mass);
+      const commonMassHint = Math.abs(el.mass - 35.45) < 0.1 ? ' (hay lấy 35,5)' : (Math.abs(el.mass - roundedM) < 0.15 ? ` (hay lấy ${roundedM})` : '');
+      const stateIcon = el.state === 'Khí' ? '💨' : (el.state === 'Lỏng' ? '💧' : '🧱');
+
+      box.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4 items-center">
+          <div class="space-y-3 min-w-0">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-[3px] border-[#450a0a] shadow-[0_4px_0_#450a0a] flex flex-col items-center justify-center relative shrink-0" style="background:${meta.bg};color:${meta.text};">
+                <span class="absolute top-1 left-2 text-xs font-black opacity-85">${el.z}</span>
+                ${isCommon ? '<span class="absolute top-1 right-1.5 text-xs" title="Hay thi Hóa 11">⭐</span>' : ''}
+                <span class="text-3xl sm:text-4xl font-black leading-none mt-1">${escapeHtml(el.sym)}</span>
+                <span class="text-[11px] font-extrabold mt-0.5">${el.mass}</span>
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="comic-pill px-2.5 py-0.5 text-[11px]" style="background:${meta.bg};color:${meta.text};">${escapeHtml(meta.label)}</span>
+                  ${isCommon ? '<span class="comic-pill bg-[#dc2626] text-[#fef08a] px-2.5 py-0.5 text-[11px]">⭐ Trọng tâm Hóa 11</span>' : ''}
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black text-[#7f1d1d] leading-tight">
+                  ${escapeHtml(el.name)} <span class="text-sm sm:text-base font-extrabold text-[#991b1b]">(${escapeHtml(el.viName)})</span>
+                </h3>
+                <div class="text-xs sm:text-sm font-extrabold text-[#78350f]">
+                  Chu kì <strong>${el.period}</strong> • Nhóm <strong>${escapeHtml(el.group)}</strong> • Ô số <strong>${el.z}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="comic-card-sm p-2.5 bg-white">
+                <div class="text-[10px] font-extrabold text-[#991b1b] uppercase">Nguyên tử khối (M)</div>
+                <div class="text-sm font-black text-[#450a0a]">${el.mass}<span class="text-[10.5px] font-bold text-[#78350f]">${commonMassHint}</span></div>
+              </div>
+              <div class="comic-card-sm p-2.5 bg-white">
+                <div class="text-[10px] font-extrabold text-[#991b1b] uppercase">Độ âm điện (χ)</div>
+                <div class="text-sm font-black text-[#450a0a]">${el.en != null ? el.en.toFixed(2) : 'Không xác định'}</div>
+              </div>
+              <div class="comic-card-sm p-2.5 bg-white">
+                <div class="text-[10px] font-extrabold text-[#991b1b] uppercase">Số oxi hóa</div>
+                <div class="text-sm font-black text-[#450a0a]">${escapeHtml(el.ox)}</div>
+              </div>
+              <div class="comic-card-sm p-2.5 bg-white">
+                <div class="text-[10px] font-extrabold text-[#991b1b] uppercase">Trạng thái (đkc)</div>
+                <div class="text-sm font-black text-[#450a0a]">${stateIcon} ${escapeHtml(el.state)}</div>
+              </div>
+            </div>
+
+            <div class="comic-card-sm p-2.5 bg-white flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-bold text-[#450a0a]">
+                <span class="font-black text-[#991b1b]">🧬 Cấu hình electron:</span>
+                <code class="px-2 py-0.5 rounded-lg bg-[#fef3c7] border border-[#f59e0b] font-black text-[#7f1d1d]">${escapeHtml(el.config)}</code>
+              </div>
+              <button id="btn-pt-add-mm" type="button" class="comic-btn bg-[#fde047] hover:bg-[#facc15] text-[#7f1d1d] px-3 py-1 text-xs">
+                ➕ Thêm ${escapeHtml(el.sym)} vào máy tính M
+              </button>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-gradient-to-r from-[#dc2626] to-[#b91c1c] text-[#fffbeb] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] text-xs sm:text-sm font-bold leading-relaxed">
+              <span class="font-black text-[#fef08a]">🧧 Mẹo nhớ &amp; Ứng dụng thi Hóa 11:</span> ${escapeHtml(el.note)}
+            </div>
+          </div>
+
+          <div class="flex justify-center md:justify-end">
+            ${renderBohrSVG(el)}
+          </div>
+        </div>
+      `;
+
+      const addBtn = document.getElementById('btn-pt-add-mm');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          SoundFX.pop();
+          const inp = document.getElementById('pt-mm-input');
+          if (!inp) return;
+          inp.value = (inp.value || '').trim() + el.sym;
+          renderMolarMassResult();
+          inp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    }
+
+    function parseChemicalFormula(raw) {
+      if (typeof PT_BY_SYM === 'undefined') return { error: 'Dữ liệu bảng tuần hoàn chưa sẵn sàng.' };
+      const SUB_MAP = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' };
+      const cleaned = String(raw || '')
+        .replace(/[₀-₉]/g, c => SUB_MAP[c] || c)
+        .replace(/[·•*×]/g, '.')
+        .replace(/\s+/g, '');
+
+      if (!cleaned) return { empty: true };
+
+      const totalCounts = {};
+      const parts = cleaned.split('.');
+
+      for (const part of parts) {
+        if (!part) return { error: 'Công thức có dấu chấm "." thừa. VD hợp lệ: CuSO4.5H2O' };
+        let i = 0;
+        // Optional leading stoichiometric multiplier for hydrates (e.g. 5H2O)
+        let partMult = 1;
+        let numStart = i;
+        while (i < part.length && part[i] >= '0' && part[i] <= '9') i++;
+        if (i > numStart) partMult = Number(part.slice(numStart, i));
+        if (i >= part.length) return { error: `Thiếu ký hiệu nguyên tố sau hệ số "${partMult}".` };
+
+        function parseGroup(endChar) {
+          const map = {};
+          while (i < part.length) {
+            const ch = part[i];
+            if (endChar && ch === endChar) {
+              i++;
+              return map;
+            }
+            if (ch === '(' || ch === '[') {
+              const close = ch === '(' ? ')' : ']';
+              i++;
+              const inner = parseGroup(close);
+              if (inner.error) return inner;
+              let mult = 1;
+              const ns = i;
+              while (i < part.length && part[i] >= '0' && part[i] <= '9') i++;
+              if (i > ns) mult = Number(part.slice(ns, i));
+              for (const [sym, cnt] of Object.entries(inner)) {
+                map[sym] = (map[sym] || 0) + cnt * mult;
+              }
+            } else if (ch >= 'A' && ch <= 'Z') {
+              let sym = ch;
+              i++;
+              if (i < part.length && part[i] >= 'a' && part[i] <= 'z') {
+                sym += part[i];
+                i++;
+              }
+              if (!PT_BY_SYM[sym]) {
+                return { error: `Không tìm thấy nguyên tố "${sym}" trong Bảng Tuần Hoàn! (Lưu ý viết hoa chữ đầu: VD Fe, Na, Cl)` };
+              }
+              let cnt = 1;
+              const ns = i;
+              while (i < part.length && part[i] >= '0' && part[i] <= '9') i++;
+              if (i > ns) cnt = Number(part.slice(ns, i));
+              map[sym] = (map[sym] || 0) + cnt;
+            } else {
+              return { error: `Ký tự không hợp lệ "${ch}" trong công thức "${raw}".` };
+            }
+          }
+          if (endChar) return { error: `Thiếu dấu đóng ngoặc "${endChar}" trong công thức "${raw}".` };
+          return map;
+        }
+
+        const parsed = parseGroup(null);
+        if (parsed.error) return parsed;
+        for (const [sym, cnt] of Object.entries(parsed)) {
+          totalCounts[sym] = (totalCounts[sym] || 0) + cnt * partMult;
+        }
+      }
+
+      let totalMass = 0;
+      const items = Object.entries(totalCounts).map(([sym, count]) => {
+        const el = PT_BY_SYM[sym];
+        const mass = el.mass * count;
+        totalMass += mass;
+        return { el, sym, count, mass };
+      });
+      items.forEach(it => { it.pct = totalMass > 0 ? (it.mass / totalMass) * 100 : 0; });
+      return { totalMass, items, cleaned };
+    }
+
+    function renderMolarMassResult() {
+      const inp = document.getElementById('pt-mm-input');
+      const out = document.getElementById('pt-mm-result');
+      if (!inp || !out) return;
+      const res = parseChemicalFormula(inp.value);
+      if (res.empty) {
+        out.innerHTML = `<div class="text-xs sm:text-sm text-[#78350f]">Nhập một công thức hóa học bất kỳ (VD: <code>H2SO4</code>, <code>Fe2(SO4)3</code>, <code>CuSO4.5H2O</code>) hoặc chọn công thức mẫu ở trên!</div>`;
+        return;
+      }
+      if (res.error) {
+        out.innerHTML = `<div class="text-xs sm:text-sm font-black text-[#dc2626]">⚠️ ${escapeHtml(res.error)}</div>`;
+        return;
+      }
+
+      const exactStr = res.totalMass.toFixed(2).replace('.', ',');
+      const approxInt = Math.round(res.totalMass);
+      out.innerHTML = `
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b-2 border-dashed border-[#fde68a]">
+            <div>
+              <span class="text-xs font-extrabold text-[#991b1b] uppercase">Phân tử khối (M) của </span>
+              <span class="text-base sm:text-lg font-black text-[#7f1d1d]">${escapeHtml(res.cleaned)}</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-2xl sm:text-3xl font-black text-[#dc2626]">${exactStr}</span>
+              <span class="text-xs font-black text-[#78350f]">g/mol (≈ ${approxInt})</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${res.items.map(it => {
+              const meta = PT_CATEGORIES[it.el.cat] || { bg: '#fef08a', text: '#450a0a' };
+              return `
+                <button type="button" class="text-left p-2 rounded-xl border-2 border-[#450a0a] bg-[#fffbeb] hover:bg-[#fef3c7] transition cursor-pointer" data-mm-jump="${it.el.z}" title="Nhấn để xem nguyên tố ${it.el.name}">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="font-black text-[#450a0a]">
+                      <span class="inline-block px-1.5 py-0.5 rounded-md border border-[#450a0a] mr-1" style="background:${meta.bg};color:${meta.text};">${escapeHtml(it.sym)}</span>
+                      × ${it.count} <span class="font-bold text-[#78350f]">(${it.el.mass} × ${it.count} = ${it.mass.toFixed(2)})</span>
+                    </span>
+                    <span class="font-black text-[#dc2626]">${it.pct.toFixed(1)}%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-[#fee2e2] border border-[#450a0a]/40 overflow-hidden mt-1.5">
+                    <div class="h-full bg-gradient-to-r from-[#dc2626] to-[#facc15]" style="width:${Math.min(100, it.pct).toFixed(1)}%;"></div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      out.querySelectorAll('[data-mm-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.pop();
+          ptState.selectedZ = Number(btn.dataset.mmJump);
+          renderElementInspector();
+          renderPeriodicGrid();
+          document.getElementById('pt-inspector').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
+
+    // Wire Periodic Table Events
+    ['btn-nav-periodic', 'btn-open-periodic', 'btn-game-periodic'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', () => {
+          SoundFX.powerup();
+          openPeriodicTableScreen();
+        });
+      }
+    });
+    document.getElementById('btn-periodic-back').addEventListener('click', () => {
+      SoundFX.pop();
+      showScreen(ptState.returnScreen || 'home');
+    });
+    document.getElementById('btn-periodic-to-theory').addEventListener('click', () => {
+      SoundFX.pop();
+      openChemTheoryScreen('summary');
+    });
+    document.getElementById('pt-search').addEventListener('input', (e) => {
+      ptState.search = e.target.value || '';
+      const q = normalizeViSearch(ptState.search);
+      if (q && typeof PERIODIC_ELEMENTS !== 'undefined') {
+        const exact = PERIODIC_ELEMENTS.find(el =>
+          String(el.z) === q ||
+          normalizeViSearch(el.sym) === q ||
+          normalizeViSearch(el.name) === q ||
+          normalizeViSearch(el.viName) === q
+        );
+        if (exact) {
+          ptState.selectedZ = exact.z;
+          renderElementInspector();
+        }
+      }
+      renderPeriodicGrid();
+    });
+    document.querySelectorAll('#pt-display-mode [data-ptmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        ptState.mode = btn.dataset.ptmode;
+        document.querySelectorAll('#pt-display-mode [data-ptmode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPeriodicGrid();
+      });
+    });
+    document.getElementById('btn-pt-common').addEventListener('click', (e) => {
+      SoundFX.pop();
+      ptState.commonOnly = !ptState.commonOnly;
+      e.currentTarget.classList.toggle('active', ptState.commonOnly);
+      renderPeriodicGrid();
+    });
+    document.getElementById('pt-mm-input').addEventListener('input', renderMolarMassResult);
+    document.getElementById('btn-pt-mm-clear').addEventListener('click', () => {
+      SoundFX.pop();
+      const inp = document.getElementById('pt-mm-input');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      renderMolarMassResult();
+    });
+    document.querySelectorAll('#pt-mm-presets [data-formula]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        const inp = document.getElementById('pt-mm-input');
+        if (inp) inp.value = btn.dataset.formula;
+        renderMolarMassResult();
+      });
     });
 
     // =========================================================================
