@@ -1,0 +1,152 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// 1. Collection `players` (ID: {userId} == Firebase Auth UID)
+//    - uid: string (required, immutable, == userId, size 1..128)
+//    - displayName: string (required, size 1..60)
+//    - className: string (required, size 0..20)
+//    - avatar: string (required, size 1..16)
+//    - bestScore: number (required, 0..1000000)
+//    - totalRuns: number (required, 0..100000)
+//    - totalCorrect: number (required, 0..1000000)
+//    - totalAnswered: number (required, 0..1000000)
+//    - engDoneCount: number (required, 0..500)
+//    - lastSubject: string (required, enum: 'geo', 'chem', 'eng')
+//    - device: string (required, enum: 'mobile', 'desktop')
+//    - firstSeenAt: timestamp (required, immutable)
+//    - lastSeenAt: timestamp (required)
+//
+// 2. Collection `visits` (ID: auto-generated {visitId})
+//    - uid: string (required, immutable, == request.auth.uid, size 1..128)
+//    - displayName: string (required, size 1..60)
+//    - className: string (required, size 0..20)
+//    - avatar: string (required, size 1..16)
+//    - action: string (required, enum: 'visit', 'join', 'play', 'english')
+//    - subject: string (required, enum: 'geo', 'chem', 'eng')
+//    - score: number (required, 0..1000000)
+//    - device: string (required, enum: 'mobile', 'desktop')
+//    - createdAt: timestamp (required, immutable)
+//
+// Access Matrix:
+// - `players/{userId}`:
+//     get: owner (request.auth.uid == userId) or admin
+//     list: admin only
+//     create: owner (uid == userId == request.auth.uid) with valid schema
+//     update: owner or admin with valid schema and immutable uid/firstSeenAt
+//     delete: admin only
+// - `visits/{visitId}`:
+//     get, list: admin only
+//     create: authenticated user (uid == request.auth.uid) with valid schema
+//     update: denied (immutable audit log)
+//     delete: admin only
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'khangbuitan24@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidSubject(val) {
+      return val is string && (val == 'geo' || val == 'chem' || val == 'eng');
+    }
+
+    function isValidDevice(val) {
+      return val is string && (val == 'mobile' || val == 'desktop');
+    }
+
+    function isValidAction(val) {
+      return val is string
+        && (val == 'visit' || val == 'join' || val == 'play' || val == 'english');
+    }
+
+    function isValidPlayer(data) {
+      return hasRequiredFields([
+          'uid', 'displayName', 'className', 'avatar',
+          'bestScore', 'totalRuns', 'totalCorrect', 'totalAnswered',
+          'engDoneCount', 'lastSubject', 'device', 'firstSeenAt', 'lastSeenAt'
+        ])
+        && hasOnlyAllowedFields([
+          'uid', 'displayName', 'className', 'avatar',
+          'bestScore', 'totalRuns', 'totalCorrect', 'totalAnswered',
+          'engDoneCount', 'lastSubject', 'device', 'firstSeenAt', 'lastSeenAt'
+        ])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.className is string && data.className.size() <= 20
+        && data.avatar is string && data.avatar.size() >= 1 && data.avatar.size() <= 16
+        && data.bestScore is number && data.bestScore >= 0 && data.bestScore <= 1000000
+        && data.totalRuns is number && data.totalRuns >= 0 && data.totalRuns <= 100000
+        && data.totalCorrect is number && data.totalCorrect >= 0 && data.totalCorrect <= 1000000
+        && data.totalAnswered is number && data.totalAnswered >= 0 && data.totalAnswered <= 1000000
+        && data.totalCorrect <= data.totalAnswered
+        && data.engDoneCount is number && data.engDoneCount >= 0 && data.engDoneCount <= 500
+        && isValidSubject(data.lastSubject)
+        && isValidDevice(data.device)
+        && data.firstSeenAt is timestamp
+        && data.lastSeenAt is timestamp;
+    }
+
+    function isValidVisit(data) {
+      return hasRequiredFields([
+          'uid', 'displayName', 'className', 'avatar',
+          'action', 'subject', 'score', 'device', 'createdAt'
+        ])
+        && hasOnlyAllowedFields([
+          'uid', 'displayName', 'className', 'avatar',
+          'action', 'subject', 'score', 'device', 'createdAt'
+        ])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.className is string && data.className.size() <= 20
+        && data.avatar is string && data.avatar.size() >= 1 && data.avatar.size() <= 16
+        && isValidAction(data.action)
+        && isValidSubject(data.subject)
+        && data.score is number && data.score >= 0 && data.score <= 1000000
+        && isValidDevice(data.device)
+        && data.createdAt is timestamp;
+    }
+
+    match /players/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && isValidPlayer(request.resource.data);
+      allow update: if (isOwner(userId) || isAdmin())
+        && isValidPlayer(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'firstSeenAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /visits/{visitId} {
+      allow get, list: if isAdmin();
+      allow create: if isAuthenticated()
+        && request.resource.data.uid == request.auth.uid
+        && isValidVisit(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}

@@ -2357,6 +2357,10 @@
           <span>⚛️</span>
           <span class="hidden sm:inline">Bảng TH</span>
         </button>
+        <button id="btn-nav-admin" type="button" class="comic-btn bg-[#1e293b] hover:bg-[#0f172a] text-[#fde047] px-2.5 py-1.5 text-xs flex items-center gap-1" title="Trang Quản Trị Admin — Xem ai đã vào chơi & lượt truy cập">
+          <span>🛡️</span>
+          <span class="hidden sm:inline">Admin</span>
+        </button>
         <button id="btn-nav-players" type="button" class="desktop-only comic-btn bg-[#fef08a] hover:bg-[#facc15] text-[#7f1d1d] px-3 py-1.5 text-xs sm:text-sm items-center gap-1.5">
           <span>🏆</span>
           <span>Bảng Vàng</span>
@@ -2612,6 +2616,21 @@
             <input id="input-player-class" type="text" maxlength="12" placeholder="Lớp (VD: 11A1)" class="sm:w-40 px-3.5 py-2 rounded-2xl bg-white font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#dc2626]" style="border: 2.5px solid #450a0a;" />
             <button id="btn-save-player" type="button" class="comic-btn bg-[#dc2626] hover:bg-[#b91c1c] text-[#fef08a] px-4 py-2 text-sm shrink-0">
               🧧 Ghi danh
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Cloud Sync via Google Sign-In (No login wall) -->
+        <div id="cloud-player-auth-row" class="mt-2.5 pt-2.5 border-t-2 border-dashed border-[#f59e0b] flex flex-wrap items-center justify-between gap-2">
+          <div id="cloud-auth-status-text" class="text-xs font-bold text-[#78350f]">
+            ☁️ Đăng nhập Google để lưu thành tích lên Cloud &amp; ghi nhận lượt truy cập trên toàn hệ thống.
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-google-player-signin" type="button" class="comic-btn bg-white hover:bg-[#f8fafc] text-[#0f172a] px-3 py-1.5 text-xs flex items-center gap-1.5">
+              <span>🔐</span><span>Đăng nhập Google</span>
+            </button>
+            <button id="btn-google-player-signout" type="button" class="hidden comic-btn bg-[#fee2e2] hover:bg-[#fecaca] text-[#991b1b] px-3 py-1.5 text-xs">
+              🚪 Đăng xuất
             </button>
           </div>
         </div>
@@ -3684,6 +3703,182 @@
 
         <!-- Bottom Pagination -->
         <div id="eng-pagination-bottom" class="flex flex-wrap items-center justify-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 10: ADMIN DASHBOARD (QUẢN TRỊ NGƯỜI CHƠI & LƯỢT TRUY CẬP CLOUD) -->
+    <section id="screen-admin" class="hidden space-y-3.5 sm:space-y-4">
+      <!-- Top Admin Banner -->
+      <div class="comic-card p-4 sm:p-5 bg-gradient-to-br from-[#1e293b] via-[#334155] to-[#7f1d1d] text-white space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-14 h-14 rounded-2xl bg-[#fde047] border-[3px] border-[#450a0a] shadow-[0_4px_0_#450a0a] flex items-center justify-center text-3xl shrink-0">
+              🛡️
+            </div>
+            <div class="min-w-0">
+              <div class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#dc2626] text-[#fef08a] border border-[#facc15] mb-0.5">
+                QUẢN TRỊ HỆ THỐNG • FIREBASE AUTH &amp; FIRESTORE REAL-TIME
+              </div>
+              <h2 class="text-lg sm:text-2xl font-black text-[#fef08a] leading-tight">
+                Trang Quản Trị Admin — Ôn Tập Lớp 11
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-[#fde68a]/90">
+                Theo dõi toàn bộ người đã vào chơi &amp; tổng lượt truy cập từ trước đến giờ theo thời gian thực.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-admin-back" type="button" class="comic-btn bg-[#fef08a] hover:bg-[#fde047] text-[#7f1d1d] px-3.5 py-1.5 text-xs">
+              ← Trang chủ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE 1: NOT SIGNED IN (ADMIN LOGIN GATE) -->
+      <div id="admin-gate-box" class="comic-card p-5 sm:p-7 bg-[#fffdf5] text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-[#1e293b] border-[3px] border-[#450a0a] shadow-[0_4px_0_#450a0a] flex items-center justify-center text-3xl">
+          🔐
+        </div>
+        <div class="space-y-1.5 max-w-lg mx-auto">
+          <h3 class="text-lg sm:text-xl font-black text-[#0f172a]">Đăng Nhập Tài Khoản Admin</h3>
+          <p class="text-xs sm:text-sm font-bold text-[#475569] leading-relaxed">
+            Trang quản trị được bảo vệ trực tiếp bởi <strong>Firebase Auth (Google Sign-In)</strong> và <strong>Firestore Security Rules</strong> — chỉ tài khoản Admin duy nhất
+            <code class="px-1.5 py-0.5 rounded bg-[#fef08a] text-[#7f1d1d] border border-[#450a0a]">khangbuitan24@gmail.com</code>
+            mới có quyền đọc danh sách người chơi và lịch sử truy cập trên Cloud.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+          <button id="btn-admin-google-signin" type="button" class="comic-btn bg-gradient-to-r from-[#dc2626] to-[#b91c1c] hover:from-[#b91c1c] hover:to-[#991b1b] text-[#fef08a] px-6 py-3 text-sm sm:text-base flex items-center gap-2" style="box-shadow: inset 0 0 0 2px #facc15, 0 5px 0 #450a0a;">
+            <span>🔐</span>
+            <span>Đăng Nhập Google Admin</span>
+          </button>
+        </div>
+        <div id="admin-auth-error" class="hidden max-w-lg mx-auto bg-[#fef2f2] border-2 border-[#dc2626] rounded-xl p-3 text-xs font-bold text-[#991b1b] space-y-2">
+          <div id="admin-auth-error-msg"></div>
+          <a id="admin-open-browser-link" href="./index.html" target="_blank" rel="noopener noreferrer" class="hidden inline-block comic-btn bg-[#fef08a] text-[#7f1d1d] px-3 py-1.5 text-xs">
+            🌐 Mở bằng trình duyệt ngoài để đăng nhập
+          </a>
+        </div>
+      </div>
+
+      <!-- STATE 2: SIGNED IN AS NON-ADMIN ACCOUNT -->
+      <div id="admin-denied-box" class="hidden comic-card p-5 sm:p-7 bg-[#fef2f2] text-center space-y-4">
+        <div class="text-4xl">⛔</div>
+        <div class="space-y-1 max-w-lg mx-auto">
+          <h3 class="text-lg sm:text-xl font-black text-[#991b1b]">Tài Khoản Không Có Quyền Quản Trị</h3>
+          <p class="text-xs sm:text-sm font-bold text-[#7f1d1d]">
+            Bạn đang đăng nhập bằng <strong id="admin-denied-email"></strong>. Chỉ tài khoản Admin <code class="px-1.5 py-0.5 rounded bg-white border border-[#991b1b]">khangbuitan24@gmail.com</code> mới được mở trang Admin!
+          </p>
+        </div>
+        <button id="btn-admin-switch-account" type="button" class="comic-btn bg-[#1e293b] hover:bg-[#0f172a] text-[#fde047] px-5 py-2.5 text-sm">
+          🔄 Đăng xuất &amp; chọn tài khoản Admin
+        </button>
+      </div>
+
+      <!-- STATE 3: VERIFIED ADMIN DASHBOARD -->
+      <div id="admin-dashboard-box" class="hidden space-y-3.5 sm:space-y-4">
+        <!-- Admin Identity & Actions Bar -->
+        <div class="comic-card p-3.5 sm:p-4 bg-[#fffdf5] flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-[#16a34a] border-2 border-[#450a0a] flex items-center justify-center text-xl text-white shrink-0">✅</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-black text-sm text-[#0f172a] truncate" id="admin-active-email">khangbuitan24@gmail.com</span>
+                <span class="text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#dcfce7] text-[#14532d] border border-[#16a34a]">🛡️ ADMIN VERIFIED</span>
+                <span class="text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#e0f2fe] text-[#0c4a6e] border border-[#0284c7]">🟢 Firestore Live</span>
+              </div>
+              <div class="text-[11px] font-bold text-[#64748b]">Cơ sở dữ liệu: <code>tera-day-nf6vf / ontap11-db (asia-southeast1)</code></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-admin-export-csv" type="button" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-3 py-1.5 text-xs">
+              📥 Xuất Báo Cáo CSV
+            </button>
+            <button id="btn-admin-signout" type="button" class="comic-btn bg-[#fee2e2] hover:bg-[#fecaca] text-[#991b1b] px-3 py-1.5 text-xs">
+              🚪 Đăng xuất Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Real-Time KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="comic-card-sm p-3 bg-[#bae6fd] text-center space-y-0.5">
+            <div class="text-[11px] font-extrabold text-[#0c4a6e]">👁️ TỔNG LƯỢT TRUY CẬP</div>
+            <div id="adm-kpi-visits" class="text-2xl sm:text-3xl font-black text-[#0c4a6e]">0</div>
+            <div id="adm-kpi-visits-sub" class="text-[10.5px] font-bold text-[#1e3a8a]">Từ trước đến giờ (Cloud)</div>
+          </div>
+          <div class="comic-card-sm p-3 bg-[#fde047] text-center space-y-0.5">
+            <div class="text-[11px] font-extrabold text-[#78350f]">📅 TRUY CẬP HÔM NAY</div>
+            <div id="adm-kpi-today" class="text-2xl sm:text-3xl font-black text-[#7f1d1d]">0</div>
+            <div class="text-[10.5px] font-bold text-[#78350f]">Tính theo giờ VN</div>
+          </div>
+          <div class="comic-card-sm p-3 bg-[#bbf7d0] text-center space-y-0.5">
+            <div class="text-[11px] font-extrabold text-[#14532d]">👥 NGƯỜI ĐÃ VÀO CHƠI</div>
+            <div id="adm-kpi-players" class="text-2xl sm:text-3xl font-black text-[#14532d]">0</div>
+            <div class="text-[10.5px] font-bold text-[#166534]">Tài khoản trên Cloud</div>
+          </div>
+          <div class="comic-card-sm p-3 bg-[#fbcfe8] text-center space-y-0.5">
+            <div class="text-[11px] font-extrabold text-[#831843]">🎮 TỔNG LƯỢT LÀM BÀI</div>
+            <div id="adm-kpi-runs" class="text-2xl sm:text-3xl font-black text-[#831843]">0</div>
+            <div class="text-[10.5px] font-bold text-[#9d174d]">Ván chơi + Tự luận Anh</div>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="comic-card p-3.5 sm:p-4 bg-[#fffdf5] space-y-3">
+          <div class="flex flex-wrap gap-2" id="admin-tabs">
+            <button type="button" class="seg-btn active" data-admtab="players">👥 Ai Đã Vào Chơi (<span id="adm-tab-pcount">0</span>)</button>
+            <button type="button" class="seg-btn" data-admtab="visits">🕒 Lượt Truy Cập Từ Trước Đến Giờ (<span id="adm-tab-vcount">0</span>)</button>
+            <button type="button" class="seg-btn" data-admtab="local">💻 Khách Cục Bộ &amp; Tài Khoản Admin</button>
+          </div>
+
+          <!-- TAB 1: CLOUD PLAYERS -->
+          <div id="adm-panel-players" class="space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="adm-player-search" type="text" placeholder="🔍 Tìm người chơi theo tên hoặc lớp..." class="flex-1 px-3.5 py-2 rounded-xl bg-white font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#38bdf8]" style="border: 2px solid #450a0a;" />
+              <select id="adm-player-sort" class="px-3 py-2 rounded-xl bg-white font-black text-xs sm:text-sm cursor-pointer" style="border: 2px solid #450a0a;">
+                <option value="recent">🕒 Hoạt động gần nhất</option>
+                <option value="score">🏆 Điểm cao nhất</option>
+                <option value="runs">🎮 Nhiều lượt chơi nhất</option>
+                <option value="eng">🇬🇧 Tự luận Anh nhiều nhất</option>
+              </select>
+            </div>
+            <div id="adm-players-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- TAB 2: CLOUD VISIT HISTORY -->
+          <div id="adm-panel-visits" class="hidden space-y-3">
+            <div class="flex flex-wrap gap-1.5" id="adm-visit-filters">
+              <button type="button" class="seg-btn active" data-admvf="all">🌈 Tất cả</button>
+              <button type="button" class="seg-btn" data-admvf="today">📅 Hôm nay</button>
+              <button type="button" class="seg-btn" data-admvf="visit">👁️ Mở app</button>
+              <button type="button" class="seg-btn" data-admvf="play">🎮 Hoàn thành ván chơi</button>
+              <button type="button" class="seg-btn" data-admvf="english">🇬🇧 Làm tự luận Anh</button>
+            </div>
+            <div id="adm-visits-list" class="space-y-2"></div>
+          </div>
+
+          <!-- TAB 3: LOCAL GUESTS & ADMIN INFO -->
+          <div id="adm-panel-local" class="hidden space-y-3">
+            <div class="comic-card-sm p-3.5 bg-[#fef9c3] space-y-2 text-xs sm:text-sm font-bold text-[#450a0a]">
+              <div class="font-black text-sm sm:text-base text-[#7f1d1d]">🛡️ Thông Tin Tài Khoản Admin &amp; Hệ Thống Cloud</div>
+              <div>• <strong>Tài khoản Admin duy nhất:</strong> <code>khangbuitan24@gmail.com</code> (xác thực qua Google Sign-In, không lưu mật khẩu trong mã nguồn)</div>
+              <div>• <strong>Google Cloud Project:</strong> <code>tera-day-nf6vf</code> (Starter Tier miễn phí)</div>
+              <div>• <strong>Firestore Database:</strong> <code>ontap11-db</code> (vùng <code>asia-southeast1</code> — Singapore)</div>
+              <div>• <strong>Lượt mở trang trên thiết bị này (Local):</strong> <strong id="adm-local-visits-count">0</strong> lượt</div>
+              <div class="pt-1">
+                <a href="https://console.firebase.google.com/project/tera-day-nf6vf/firestore/databases/ontap11-db/data?utm_source=antigravity" target="_blank" rel="noopener noreferrer" class="inline-block comic-btn bg-[#0284c7] hover:bg-[#0369a1] text-[#fef08a] px-3.5 py-1.5 text-xs">
+                  🔗 Mở Dữ Liệu Trên Firebase Console
+                </a>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="font-black text-sm text-[#7f1d1d]">💻 Lịch sử người chơi cục bộ trên trình duyệt này (Khách chưa đăng nhập Google):</div>
+              <div id="adm-local-players-list" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -6530,13 +6725,13 @@ function renderGeoMascotSVG(mood = 'idle') {
       SoundFX.powerup();
       const nextSub = config.subject === 'geo' ? 'chem' : (config.subject === 'chem' ? 'eng' : 'geo');
       setSubject(nextSub);
-      if (['game', 'isomer', 'chem-theory', 'periodic', 'english'].includes(document.body.dataset.screen)) {
+      if (['game', 'isomer', 'chem-theory', 'periodic', 'english', 'admin'].includes(document.body.dataset.screen)) {
         showScreen('home');
       }
     });
 
     function showScreen(name) {
-      ['home', 'game', 'result', 'notebook', 'players', 'isomer', 'chem-theory', 'periodic', 'english'].forEach(s => {
+      ['home', 'game', 'result', 'notebook', 'players', 'isomer', 'chem-theory', 'periodic', 'english', 'admin'].forEach(s => {
         const el = document.getElementById(`screen-${s}`);
         if (el) el.classList.toggle('hidden', s !== name);
       });
@@ -6556,6 +6751,9 @@ function renderGeoMascotSVG(mood = 'idle') {
         refreshLobbyStats();
         if (typeof syncChemHubProgress === 'function') syncChemHubProgress();
         if (typeof syncEngProgress === 'function') syncEngProgress();
+      }
+      if (name === 'admin' && typeof renderAdminScreen === 'function') {
+        renderAdminScreen();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -6628,6 +6826,10 @@ function renderGeoMascotSVG(mood = 'idle') {
       saveProgress();
       renderPlayerCard();
       syncAllBadges();
+      if (logJoin && window.CloudTracker && window.CloudTracker.getState().user && typeof window.getLocalPlayerCloudSnapshot === 'function') {
+        const snap = window.getLocalPlayerCloudSnapshot(window.CloudTracker.getState().user);
+        window.CloudTracker.syncActivity({ ...snap, action: 'join', score: 0 });
+      }
       return true;
     }
 
@@ -6647,6 +6849,8 @@ function renderGeoMascotSVG(mood = 'idle') {
       p.rounds = (p.rounds || 0) + 1;
       p.bestScore = Math.max(p.bestScore || 0, score);
       p.bestAccuracy = Math.max(p.bestAccuracy || 0, acc);
+      p.totalCorrect = (p.totalCorrect || 0) + correct;
+      p.totalAnswered = (p.totalAnswered || 0) + total;
       p.lastPlayedAt = now;
 
       const sm = SUBJECT_META[config.subject];
@@ -6664,6 +6868,10 @@ function renderGeoMascotSVG(mood = 'idle') {
 
       saveProgress();
       syncAllBadges();
+      if (window.CloudTracker && window.CloudTracker.getState().user && typeof window.getLocalPlayerCloudSnapshot === 'function') {
+        const snap = window.getLocalPlayerCloudSnapshot(window.CloudTracker.getState().user);
+        window.CloudTracker.syncActivity({ ...snap, action: 'play', score });
+      }
     }
 
     function renderPlayerCard() {
@@ -10099,6 +10307,10 @@ function renderGeoMascotSVG(mood = 'idle') {
               NY_FX.celebratePhaoTet(ev.clientX, ev.clientY, 1);
             }
             updateEngCardFeedback(cardEl, ex, 'correct');
+            if (wasNew && window.CloudTracker && window.CloudTracker.getState().user && typeof window.getLocalPlayerCloudSnapshot === 'function') {
+              const snap = window.getLocalPlayerCloudSnapshot(window.CloudTracker.getState().user);
+              window.CloudTracker.syncActivity({ ...snap, action: 'english', subject: 'eng', score: 0 });
+            }
           } else {
             engState.lastCheckStatus[ex.id] = 'wrong';
             SoundFX.wrong();
@@ -10327,6 +10539,391 @@ function renderGeoMascotSVG(mood = 'idle') {
       } catch (_) {
         alert('Không thể tự động chép vào clipboard trên trình duyệt này.');
       }
+    });
+
+    // =========================================================================
+    // 12F. ADMIN DASHBOARD & FIREBASE CLOUD TRACKER UI ENGINE
+    // =========================================================================
+    const LOCAL_VISITS_KEY = 'ontap11_local_visits_total_v1';
+    const LOCAL_VISIT_SESSION_KEY = 'ontap11_local_visit_seen_v1';
+    let localVisitsTotal = 0;
+    try {
+      localVisitsTotal = parseInt(localStorage.getItem(LOCAL_VISITS_KEY) || '0', 10) || 0;
+      if (!sessionStorage.getItem(LOCAL_VISIT_SESSION_KEY)) {
+        localVisitsTotal += 1;
+        localStorage.setItem(LOCAL_VISITS_KEY, String(localVisitsTotal));
+        sessionStorage.setItem(LOCAL_VISIT_SESSION_KEY, '1');
+      }
+    } catch (_) {}
+
+    const adminUIState = {
+      tab: 'players',       // 'players' | 'visits' | 'local'
+      search: '',
+      sort: 'recent',       // 'recent' | 'score' | 'runs' | 'eng'
+      visitFilter: 'all',   // 'all' | 'today' | 'visit' | 'play' | 'english'
+      returnScreen: 'home'
+    };
+
+    window.getLocalPlayerCloudSnapshot = function(user) {
+      const cp = progress.currentPlayer;
+      const key = cp ? playerKey(cp.name, cp.className) : null;
+      const rec = key && progress.players ? progress.players[key] : null;
+      return {
+        displayName: (cp && cp.name) || (user && user.displayName) || 'Người chơi',
+        className: (cp && cp.className) || '',
+        avatar: (cp && cp.avatar) || selectedHomeAvatar || '🦊',
+        bestScore: Math.max(progress.bestScore || 0, (rec && rec.bestScore) || 0),
+        totalRuns: (rec && rec.rounds) || 0,
+        totalCorrect: (rec && rec.totalCorrect) || 0,
+        totalAnswered: (rec && rec.totalAnswered) || 0,
+        engDoneCount: progress.engDone ? progress.engDone.size : 0,
+        lastSubject: config.subject || 'geo',
+        device: document.body.dataset.device === 'mobile' ? 'mobile' : 'desktop'
+      };
+    };
+
+    function isSameDayVN(ms) {
+      if (!ms) return false;
+      const fmt = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' });
+      return fmt.format(new Date(ms)) === fmt.format(new Date());
+    }
+
+    function subjectLabelVN(sub) {
+      if (sub === 'chem') return '🧪 Hóa 11';
+      if (sub === 'eng') return '🇬🇧 Anh 11';
+      return '🌍 Địa 11';
+    }
+
+    function actionBadgeVN(act, score) {
+      if (act === 'play') return { text: `🎮 Hoàn thành ván (+${Number(score || 0).toLocaleString('vi-VN')}đ)`, bg: '#bbf7d0', fg: '#14532d' };
+      if (act === 'english') return { text: '🇬🇧 Làm tự luận Anh', bg: '#bae6fd', fg: '#0c4a6e' };
+      if (act === 'join') return { text: '🧧 Ghi danh người chơi', bg: '#fef08a', fg: '#7f1d1d' };
+      return { text: '👁️ Mở ứng dụng', bg: '#e2e8f0', fg: '#334155' };
+    }
+
+    function syncPlayerCloudAuthBar(state) {
+      const txt = document.getElementById('cloud-auth-status-text');
+      const btnIn = document.getElementById('btn-google-player-signin');
+      const btnOut = document.getElementById('btn-google-player-signout');
+      if (!txt || !btnIn || !btnOut) return;
+
+      if (state && state.user) {
+        const name = state.user.displayName || state.user.email || 'Google User';
+        const roleTag = state.isAdmin ? ' <span class="inline-block px-1.5 py-0.2 rounded-full bg-[#1e293b] text-[#fde047] text-[10px] font-black">🛡️ ADMIN</span>' : '';
+        txt.innerHTML = `🟢 Đã đồng bộ Cloud: <strong>${escapeHtml(name)}</strong>${roleTag}`;
+        btnIn.classList.add('hidden');
+        btnOut.classList.remove('hidden');
+      } else {
+        txt.innerHTML = '☁️ Đăng nhập Google để lưu thành tích lên Cloud &amp; ghi nhận lượt truy cập trên toàn hệ thống.';
+        btnIn.classList.remove('hidden');
+        btnOut.classList.add('hidden');
+      }
+    }
+
+    function renderAdminPlayersList(players) {
+      const wrap = document.getElementById('adm-players-list');
+      if (!wrap) return;
+      const q = (adminUIState.search || '').trim().toLowerCase();
+      let list = (players || []).filter(p => {
+        if (!q) return true;
+        return `${p.displayName || ''} ${p.className || ''}`.toLowerCase().includes(q);
+      });
+
+      list = [...list].sort((a, b) => {
+        if (adminUIState.sort === 'score') return (b.bestScore || 0) - (a.bestScore || 0);
+        if (adminUIState.sort === 'runs') return (b.totalRuns || 0) - (a.totalRuns || 0);
+        if (adminUIState.sort === 'eng') return (b.engDoneCount || 0) - (a.engDoneCount || 0);
+        return (b.lastSeenMs || 0) - (a.lastSeenMs || 0);
+      });
+
+      if (!list.length) {
+        wrap.innerHTML = `
+          <div class="comic-card-sm p-5 bg-white text-center text-xs sm:text-sm font-bold text-[#64748b]">
+            Chưa có người chơi nào trên Cloud khớp bộ lọc. Khi người chơi đăng nhập Google, dữ liệu sẽ hiện ngay tại đây theo thời gian thực!
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = list.map((p, idx) => {
+        const acc = p.totalAnswered > 0 ? Math.round((p.totalCorrect / p.totalAnswered) * 100) : 0;
+        const devIcon = p.device === 'mobile' ? '📱 ĐT' : '💻 PC';
+        return `
+          <div class="comic-card-sm p-3 bg-white flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <div class="w-10 h-10 rounded-xl bg-[#fef08a] border-2 border-[#450a0a] flex items-center justify-center text-xl shrink-0">${escapeHtml(p.avatar || '🦊')}</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-black text-sm text-[#0f172a]">#${idx + 1} ${escapeHtml(p.displayName || 'Người chơi')}</span>
+                  ${p.className ? `<span class="text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#dc2626] text-[#fef08a] border border-[#450a0a]">${escapeHtml(p.className)}</span>` : ''}
+                  <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1]">${subjectLabelVN(p.lastSubject)}</span>
+                  <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1]">${devIcon}</span>
+                </div>
+                <div class="text-[11px] font-bold text-[#64748b] mt-0.5">
+                  Lần đầu: ${p.firstSeenMs ? formatTimeVN(p.firstSeenMs) : '—'} • Gần nhất: <strong>${p.lastSeenMs ? formatTimeVN(p.lastSeenMs) : 'Vừa xong'}</strong>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-black">
+              <span class="comic-pill bg-[#fde047] text-[#7f1d1d] px-2.5 py-0.5">🏆 ${Number(p.bestScore || 0).toLocaleString('vi-VN')}đ</span>
+              <span class="comic-pill bg-[#bbf7d0] text-[#14532d] px-2.5 py-0.5">🎮 ${p.totalRuns || 0} ván (${acc}%)</span>
+              <span class="comic-pill bg-[#bae6fd] text-[#0c4a6e] px-2.5 py-0.5">🇬🇧 ${p.engDoneCount || 0} câu Anh</span>
+              <button type="button" class="btn-adm-del-player comic-btn bg-[#fee2e2] hover:bg-[#fecaca] text-[#991b1b] px-2.5 py-1 text-[11px]" data-deluid="${escapeHtml(p.id)}">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('.btn-adm-del-player').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const uid = btn.dataset.deluid;
+          if (!confirm('Xóa hồ sơ người chơi này khỏi Cloud Firestore?')) return;
+          SoundFX.pop();
+          await window.CloudTracker.deleteCloudPlayer(uid);
+        });
+      });
+    }
+
+    function renderAdminVisitsList(visits) {
+      const wrap = document.getElementById('adm-visits-list');
+      if (!wrap) return;
+      const list = (visits || []).filter(v => {
+        if (adminUIState.visitFilter === 'all') return true;
+        if (adminUIState.visitFilter === 'today') return isSameDayVN(v.createdMs);
+        return v.action === adminUIState.visitFilter;
+      });
+
+      if (!list.length) {
+        wrap.innerHTML = `
+          <div class="comic-card-sm p-5 bg-white text-center text-xs sm:text-sm font-bold text-[#64748b]">
+            Chưa có lượt truy cập nào khớp bộ lọc này.
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = list.slice(0, 200).map(v => {
+        const badge = actionBadgeVN(v.action, v.score);
+        const devIcon = v.device === 'mobile' ? '📱' : '💻';
+        return `
+          <div class="comic-card-sm p-2.5 sm:p-3 bg-white flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <span class="text-xl shrink-0">${escapeHtml(v.avatar || '🦊')}</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-black text-xs sm:text-sm text-[#0f172a]">${escapeHtml(v.displayName || 'Người chơi')}</span>
+                  ${v.className ? `<span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-[#fef08a] text-[#7f1d1d] border border-[#450a0a]">${escapeHtml(v.className)}</span>` : ''}
+                  <span class="text-[10.5px] font-black px-2 py-0.5 rounded-full" style="background:${badge.bg};color:${badge.fg};">${badge.text}</span>
+                  <span class="text-[10.5px] font-bold text-[#475569]">${subjectLabelVN(v.subject)} ${devIcon}</span>
+                </div>
+                <div class="text-[11px] font-bold text-[#64748b]">🕒 ${v.createdMs ? formatTimeVN(v.createdMs) : 'Vừa xong'}</div>
+              </div>
+            </div>
+            <button type="button" class="btn-adm-del-visit comic-btn bg-[#f1f5f9] hover:bg-[#fecaca] text-[#991b1b] px-2 py-1 text-[11px]" data-delvid="${escapeHtml(v.id)}">🗑️</button>
+          </div>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('.btn-adm-del-visit').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Xóa dòng nhật ký truy cập này?')) return;
+          SoundFX.pop();
+          await window.CloudTracker.deleteCloudVisit(btn.dataset.delvid);
+        });
+      });
+    }
+
+    function renderAdminLocalTab() {
+      const localCntEl = document.getElementById('adm-local-visits-count');
+      if (localCntEl) localCntEl.textContent = localVisitsTotal.toLocaleString('vi-VN');
+      const wrap = document.getElementById('adm-local-players-list');
+      if (!wrap) return;
+      const localPlayers = Object.values(progress.players || {}).sort((a, b) => (b.lastPlayedAt || 0) - (a.lastPlayedAt || 0));
+      if (!localPlayers.length) {
+        wrap.innerHTML = `<div class="comic-card-sm p-3.5 bg-white text-xs font-bold text-[#64748b]">Chưa có người chơi cục bộ nào trên trình duyệt này.</div>`;
+        return;
+      }
+      wrap.innerHTML = localPlayers.map(p => `
+        <div class="comic-card-sm p-2.5 bg-white flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <span>${escapeHtml(p.avatar || '🦊')} <strong>${escapeHtml(p.name)}</strong> ${p.className ? `(${escapeHtml(p.className)})` : ''}</span>
+          <span class="text-[#64748b]">🏆 ${Number(p.bestScore || 0).toLocaleString('vi-VN')}đ • ${p.rounds || 0} ván • ${p.lastPlayedAt ? formatTimeVN(p.lastPlayedAt) : '—'}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminScreen() {
+      const state = window.CloudTracker ? window.CloudTracker.getState() : { ready: false, user: null, isAdmin: false, players: [], visits: [] };
+      const gateBox = document.getElementById('admin-gate-box');
+      const deniedBox = document.getElementById('admin-denied-box');
+      const dashBox = document.getElementById('admin-dashboard-box');
+      if (!gateBox || !deniedBox || !dashBox) return;
+
+      if (!state.user) {
+        gateBox.classList.remove('hidden');
+        deniedBox.classList.add('hidden');
+        dashBox.classList.add('hidden');
+        if (window.self !== window.top) {
+          const link = document.getElementById('admin-open-browser-link');
+          if (link) {
+            link.href = window.location.href;
+            link.classList.remove('hidden');
+          }
+        }
+        return;
+      }
+
+      if (!state.isAdmin) {
+        gateBox.classList.add('hidden');
+        deniedBox.classList.remove('hidden');
+        dashBox.classList.add('hidden');
+        const deniedEmail = document.getElementById('admin-denied-email');
+        if (deniedEmail) deniedEmail.textContent = state.user.email || '(không rõ email)';
+        return;
+      }
+
+      gateBox.classList.add('hidden');
+      deniedBox.classList.add('hidden');
+      dashBox.classList.remove('hidden');
+
+      const emailEl = document.getElementById('admin-active-email');
+      if (emailEl) emailEl.textContent = state.user.email;
+
+      const players = state.players || [];
+      const visits = state.visits || [];
+      const todayVisits = visits.filter(v => isSameDayVN(v.createdMs)).length;
+      const totalRuns = players.reduce((acc, p) => acc + (p.totalRuns || 0) + (p.engDoneCount || 0), 0);
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('adm-kpi-visits', visits.length.toLocaleString('vi-VN'));
+      setTxt('adm-kpi-visits-sub', `Cloud: ${visits.length} • Máy này: ${localVisitsTotal}`);
+      setTxt('adm-kpi-today', todayVisits.toLocaleString('vi-VN'));
+      setTxt('adm-kpi-players', players.length.toLocaleString('vi-VN'));
+      setTxt('adm-kpi-runs', totalRuns.toLocaleString('vi-VN'));
+      setTxt('adm-tab-pcount', String(players.length));
+      setTxt('adm-tab-vcount', String(visits.length));
+
+      document.querySelectorAll('#admin-tabs [data-admtab]').forEach(b => {
+        b.classList.toggle('active', b.dataset.admtab === adminUIState.tab);
+      });
+      document.getElementById('adm-panel-players').classList.toggle('hidden', adminUIState.tab !== 'players');
+      document.getElementById('adm-panel-visits').classList.toggle('hidden', adminUIState.tab !== 'visits');
+      document.getElementById('adm-panel-local').classList.toggle('hidden', adminUIState.tab !== 'local');
+
+      if (adminUIState.tab === 'players') renderAdminPlayersList(players);
+      if (adminUIState.tab === 'visits') renderAdminVisitsList(visits);
+      if (adminUIState.tab === 'local') renderAdminLocalTab();
+    }
+
+    window.onCloudTrackerUpdate = function(state) {
+      syncPlayerCloudAuthBar(state);
+      if (state && state.user && !progress.currentPlayer) {
+        registerPlayer(state.user.displayName || 'Người chơi', '', selectedHomeAvatar || '🦊', false);
+      }
+      if (document.body.dataset.screen === 'admin') {
+        renderAdminScreen();
+      }
+    };
+
+    async function triggerGoogleSignInUI(fromAdmin = false) {
+      const errBox = document.getElementById('admin-auth-error');
+      const errMsg = document.getElementById('admin-auth-error-msg');
+      const extLink = document.getElementById('admin-open-browser-link');
+      if (errBox) errBox.classList.add('hidden');
+      try {
+        if (!window.CloudTracker) throw new Error('Mô-đun Firebase chưa tải xong (hãy kiểm tra mạng hoặc tải lại trang).');
+        await window.CloudTracker.signInWithGoogle();
+        SoundFX.correct(1);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (fromAdmin && errBox && errMsg) {
+          errMsg.textContent = `⚠️ Không thể đăng nhập: ${msg}`;
+          errBox.classList.remove('hidden');
+          if (extLink && /popup|unauthorized-domain|cancelled/i.test(msg)) {
+            extLink.href = window.location.href;
+            extLink.classList.remove('hidden');
+          }
+        } else {
+          alert(`⚠️ Đăng nhập Google chưa thành công: ${msg}`);
+        }
+      }
+    }
+
+    function openAdminScreen() {
+      const cur = document.body.dataset.screen || 'home';
+      if (cur !== 'admin') adminUIState.returnScreen = cur;
+      showScreen('admin');
+    }
+
+    // Wire Admin & Google Cloud Auth Events
+    const btnNavAdmin = document.getElementById('btn-nav-admin');
+    if (btnNavAdmin) btnNavAdmin.addEventListener('click', () => { SoundFX.powerup(); openAdminScreen(); });
+    document.getElementById('btn-admin-back').addEventListener('click', () => {
+      SoundFX.pop();
+      showScreen(adminUIState.returnScreen || 'home');
+    });
+    document.getElementById('btn-admin-google-signin').addEventListener('click', () => triggerGoogleSignInUI(true));
+    document.getElementById('btn-google-player-signin').addEventListener('click', () => triggerGoogleSignInUI(false));
+
+    const handleSignOutClick = async () => {
+      SoundFX.pop();
+      if (window.CloudTracker) await window.CloudTracker.signOutGoogle();
+    };
+    document.getElementById('btn-google-player-signout').addEventListener('click', handleSignOutClick);
+    document.getElementById('btn-admin-signout').addEventListener('click', handleSignOutClick);
+    document.getElementById('btn-admin-switch-account').addEventListener('click', async () => {
+      SoundFX.pop();
+      if (window.CloudTracker) await window.CloudTracker.signOutGoogle();
+      await triggerGoogleSignInUI(true);
+    });
+
+    document.querySelectorAll('#admin-tabs [data-admtab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        adminUIState.tab = btn.dataset.admtab;
+        renderAdminScreen();
+      });
+    });
+    document.getElementById('adm-player-search').addEventListener('input', (e) => {
+      adminUIState.search = e.target.value || '';
+      renderAdminScreen();
+    });
+    document.getElementById('adm-player-sort').addEventListener('change', (e) => {
+      adminUIState.sort = e.target.value;
+      renderAdminScreen();
+    });
+    document.querySelectorAll('#adm-visit-filters [data-admvf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        adminUIState.visitFilter = btn.dataset.admvf;
+        document.querySelectorAll('#adm-visit-filters [data-admvf]').forEach(b => b.classList.toggle('active', b === btn));
+        renderAdminScreen();
+      });
+    });
+    document.getElementById('btn-admin-export-csv').addEventListener('click', () => {
+      if (!window.CloudTracker) return;
+      const st = window.CloudTracker.getState();
+      if (!st.isAdmin) return;
+      SoundFX.pop();
+      const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = [
+        ['LOAI', 'TEN', 'LOP', 'HANH_DONG', 'MON', 'DIEM_CAO_NHAT_HOAC_DIEM', 'TONG_VAN', 'TU_LUAN_ANH', 'THIET_BI', 'THOI_GIAN']
+      ];
+      (st.players || []).forEach(p => {
+        rows.push(['NGUOI_CHOI', p.displayName, p.className, 'profile', p.lastSubject, p.bestScore, p.totalRuns, p.engDoneCount, p.device, p.lastSeenMs ? formatTimeVN(p.lastSeenMs) : '']);
+      });
+      (st.visits || []).forEach(v => {
+        rows.push(['LUOT_TRUY_CAP', v.displayName, v.className, v.action, v.subject, v.score, '', '', v.device, v.createdMs ? formatTimeVN(v.createdMs) : '']);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(csvEsc).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ontap11-admin-report-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     });
 
     // =========================================================================
@@ -10890,5 +11487,6 @@ function renderGeoMascotSVG(mood = 'idle') {
       });
     }
   </script>
+  <script type="module" src="./firebase_admin_client.js"></script>
 </body>
 </html>
