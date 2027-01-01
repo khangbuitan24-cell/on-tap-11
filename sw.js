@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ontap11-pwa-v4';
+const CACHE_NAME = 'ontap11-pwa-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   './tailwindcss.min.js',
   './geo_hk2_data.js',
   './chem_hk1_extra.js',
+  './chem_handbook_data.js',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png'
