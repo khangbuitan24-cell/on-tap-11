@@ -1222,8 +1222,15 @@
       box-shadow: inset 0 0 0 2px #dc2626, 0 7px 0 var(--ink);
     }
 
+    .subject-card.active-eng {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 52%, #fef08a 100%);
+      transform: translateY(-2px);
+      box-shadow: inset 0 0 0 2px #dc2626, 0 7px 0 var(--ink);
+    }
+
     .subject-card.active-geo::after,
-    .subject-card.active-chem::after {
+    .subject-card.active-chem::after,
+    .subject-card.active-eng::after {
       content: '🌼';
       position: absolute;
       top: -10px;
@@ -2427,8 +2434,8 @@
           </span>
         </div>
 
-        <!-- 2 Subject Cards -->
-        <div class="grid grid-cols-2 gap-2.5 sm:gap-3" id="subject-picker">
+        <!-- 3 Subject Cards: Địa Lí 11 • Hóa Học 11 • Tiếng Anh 11 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3" id="subject-picker">
           <button type="button" class="subject-card active-geo" data-subject="geo">
             <div class="flex items-center gap-2.5 sm:gap-3">
               <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#38bdf8] border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-xl sm:text-2xl shrink-0">🌍</div>
@@ -2447,16 +2454,29 @@
               <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#34d399] border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-xl sm:text-2xl shrink-0">🧪</div>
               <div class="min-w-0 flex-1">
                 <div class="font-black text-sm sm:text-base text-[#0f172a] leading-tight">Hóa Học 11</div>
-                <div class="subject-card-sub text-xs font-bold text-[#334155] mt-0.5">Cân bằng, N–S, Phổ IR, Đồng phân mạch hở &amp; +100 câu HK1 mới</div>
+                <div class="subject-card-sub text-xs font-bold text-[#334155] mt-0.5">Cân bằng, N–S, Phổ IR, Đồng phân mạch hở</div>
                 <div class="inline-block mt-1 text-[11px] font-black px-2 py-0.5 rounded-full bg-white border border-[#1e293b]">
                   <span id="sub-count-chem">210</span> câu
                 </div>
               </div>
             </div>
           </button>
+
+          <button type="button" class="subject-card" data-subject="eng">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#0284c7] border-2 border-[#1e293b] shadow-[0_3px_0_#1e293b] flex items-center justify-center text-xl sm:text-2xl shrink-0">🇬🇧</div>
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-sm sm:text-base text-[#0f172a] leading-tight">Tiếng Anh 11</div>
+                <div class="subject-card-sub text-xs font-bold text-[#334155] mt-0.5">Tự luận 5 dạng QKĐ ↔ HTHT &amp; Gerund (4 độ khó)</div>
+                <div class="inline-block mt-1 text-[11px] font-black px-2 py-0.5 rounded-full bg-white border border-[#1e293b]">
+                  <span id="sub-count-eng">170</span> câu tự luận
+                </div>
+              </div>
+            </div>
+          </button>
         </div>
 
-        <!-- Semester Selector Row -->
+        <!-- Semester Selector Row (Địa Lí & Hóa Học) -->
         <div class="flex items-center gap-2 pt-0.5" id="semester-picker">
           <button type="button" class="semester-btn active" data-semester="hk1">
             <span>📘</span>
@@ -2476,7 +2496,7 @@
         </div>
 
         <!-- Quick-Launch Strip: Bảng Tuần Hoàn • Sổ Tay Lý Thuyết Hóa 11 • Xưởng Đồng Phân -->
-        <div class="pt-2 border-t-2 border-dashed border-[#f59e0b] space-y-2">
+        <div id="chem-hub-strip" class="pt-2 border-t-2 border-dashed border-[#f59e0b] space-y-2">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="text-[11px] sm:text-xs font-black text-[#7f1d1d] flex items-center gap-1">
               <span>🌼</span> Kho Tra Cứu &amp; Chuyên Đề Hóa Học 11 (GDPT 2018)
@@ -2520,43 +2540,6 @@
                 </div>
               </div>
               <span class="font-black text-base text-[#991b1b] shrink-0">➔</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Quick-Launch Strip: Tiếng Anh 11 Tự Luận (5 Dạng Chuyển Đổi QKĐ ↔ HTHT & Gerund) -->
-        <div class="pt-2 border-t-2 border-dashed border-[#38bdf8] space-y-2">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[11px] sm:text-xs font-black text-[#0c4a6e] flex items-center gap-1">
-              <span>🇬🇧</span> Bài Tập Tự Luận Tiếng Anh 11 — 5 Dạng Chuyển Đổi QKĐ ↔ HTHT &amp; Gerund
-            </span>
-            <span class="text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#0284c7] text-[#fef08a] border border-[#450a0a]">MỚI THÊM • 60 CÂU TỰ LUẬN</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button id="btn-open-eng-transform" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#e0f2fe] via-[#bae6fd] to-[#fef08a] flex items-center gap-2.5">
-              <div class="w-11 h-11 rounded-2xl bg-[#0284c7] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0">✍️</div>
-              <div class="min-w-0 flex-1">
-                <div class="font-black text-sm text-[#0c4a6e] leading-tight">5 Dạng Chuyển Đổi QKĐ ↔ HTHT</div>
-                <div class="text-[11px] font-bold text-[#1e3a8a] mt-0.5 leading-snug">Ago/For-Since • Last time • When/How long • First time • Started/Began</div>
-                <div class="mt-1 inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-[#fffbeb] border border-[#450a0a] text-[#0c4a6e]">
-                  <span>✅ Hoàn thành:</span>
-                  <span id="hub-eng-transform-progress">0/30</span>
-                </div>
-              </div>
-              <span class="font-black text-base text-[#0c4a6e] shrink-0">➔</span>
-            </button>
-
-            <button id="btn-open-eng-gerund" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#dcfce7] via-[#bbf7d0] to-[#fef08a] flex items-center gap-2.5">
-              <div class="w-11 h-11 rounded-2xl bg-[#16a34a] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0">📝</div>
-              <div class="min-w-0 flex-1">
-                <div class="font-black text-sm text-[#14532d] leading-tight">Tự Luận Gerund (Danh Động Từ)</div>
-                <div class="text-[11px] font-bold text-[#166534] mt-0.5 leading-snug">Chia V-ing/Perfect Gerund • Viết lại câu • Nối câu &amp; Sửa lỗi</div>
-                <div class="mt-1 inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-[#fffbeb] border border-[#450a0a] text-[#14532d]">
-                  <span>✅ Hoàn thành:</span>
-                  <span id="hub-eng-gerund-progress">0/30</span>
-                </div>
-              </div>
-              <span class="font-black text-base text-[#14532d] shrink-0">➔</span>
             </button>
           </div>
         </div>
@@ -2634,8 +2617,81 @@
         </div>
       </section>
 
+      <!-- DEDICATED ENGLISH 11 HOME LOBBY (Shown when subject === 'eng') -->
+      <section id="eng-home-lobby" class="hidden space-y-3.5 sm:space-y-4">
+        <div class="comic-card p-3.5 sm:p-5 bg-[#fffdf5] space-y-3.5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="text-sm sm:text-lg font-black text-[#0c4a6e] flex items-center gap-1.5">
+              <span>🇬🇧</span> Chọn Chuyên Đề Tự Luận Tiếng Anh 11
+            </h2>
+            <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#dc2626] text-[#fef08a] border border-[#450a0a]">
+              🚫 Không gợi ý • Chuẩn tự luận
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="eng-home-topic-picker">
+            <button type="button" class="chem-hub-btn p-3.5 bg-gradient-to-br from-[#e0f2fe] to-[#bae6fd] flex flex-col gap-1.5 text-left" data-enghometab="transform" style="box-shadow: inset 0 0 0 2.5px #dc2626, 0 5px 0 #450a0a;">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="text-2xl">🔄</span>
+                <span class="comic-pill bg-white text-[#0c4a6e] px-2 py-0.5 text-[11px]" id="hub-eng-transform-progress">0/90</span>
+              </div>
+              <div class="font-black text-sm sm:text-base text-[#0c4a6e]">5 Dạng QKĐ ↔ HTHT</div>
+              <div class="text-xs font-bold text-[#1e3a8a] leading-snug">Ago/For-Since • Last time • When/How long • First time • Started/Began (90 câu)</div>
+            </button>
+
+            <button type="button" class="chem-hub-btn p-3.5 bg-gradient-to-br from-[#dcfce7] to-[#bbf7d0] flex flex-col gap-1.5 text-left" data-enghometab="gerund">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="text-2xl">📝</span>
+                <span class="comic-pill bg-white text-[#14532d] px-2 py-0.5 text-[11px]" id="hub-eng-gerund-progress">0/80</span>
+              </div>
+              <div class="font-black text-sm sm:text-base text-[#14532d]">Gerund (Danh Động Từ)</div>
+              <div class="text-xs font-bold text-[#166534] leading-snug">Chia V-ing / Passive / Perfect Gerund • Viết lại câu • Nối câu &amp; Sửa lỗi (80 câu)</div>
+            </button>
+
+            <button type="button" class="chem-hub-btn p-3.5 bg-gradient-to-br from-[#fef08a] to-[#fde68a] flex flex-col gap-1.5 text-left" data-enghometab="theory">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="text-2xl">📖</span>
+                <span class="comic-pill bg-white text-[#7f1d1d] px-2 py-0.5 text-[11px]">Ôn trước khi làm</span>
+              </div>
+              <div class="font-black text-sm sm:text-base text-[#7f1d1d]">Công Thức 5 Dạng &amp; Gerund</div>
+              <div class="text-xs font-bold text-[#78350f] leading-snug">Tóm tắt đầy đủ công thức, ví dụ chuẩn &amp; các bẫy hay gặp ở lớp 11</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Separate Difficulty Selector Card on Home for English 11 -->
+        <div class="comic-card p-3.5 sm:p-5 bg-[#fffdf5] space-y-3.5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="text-xs sm:text-sm font-black text-[#7f1d1d] uppercase tracking-wide flex items-center gap-1.5">
+              <span>🎚️</span> Chọn Độ Khó Riêng Biệt (4 Cấp Độ)
+            </div>
+            <span id="eng-home-pool-info" class="text-xs font-extrabold text-[#0c4a6e] bg-[#e0f2fe] px-2.5 py-0.5 rounded-full border border-[#450a0a]">
+              90 câu sẵn sàng
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="eng-home-level-picker">
+            <button type="button" class="seg-btn active text-center py-2" data-englevel="all">🌈 Tất cả (<span data-elc="all">90</span>)</button>
+            <button type="button" class="seg-btn text-center py-2" data-englevel="Cơ bản">🟢 Cơ bản (<span data-elc="Cơ bản">25</span>)</button>
+            <button type="button" class="seg-btn text-center py-2" data-englevel="Thông hiểu">🟡 Thông hiểu (<span data-elc="Thông hiểu">30</span>)</button>
+            <button type="button" class="seg-btn text-center py-2" data-englevel="Vận dụng">🟠 Vận dụng (<span data-elc="Vận dụng">25</span>)</button>
+            <button type="button" class="seg-btn text-center py-2 col-span-2 sm:col-span-1" data-englevel="Nâng cao">🔥 Nâng cao (<span data-elc="Nâng cao">10</span>)</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t-2 border-dashed border-[#38bdf8]">
+            <div class="text-xs font-bold text-[#475569]">
+              ⚡ <strong>Chế độ Tự Luận Nghiêm Túc:</strong> Không hiển thị nút gợi ý khi làm bài — chỉ hiện đáp án &amp; giải thích sau khi bạn tự bấm Kiểm tra!
+            </div>
+            <button id="btn-eng-home-launch" type="button" class="comic-btn bg-gradient-to-r from-[#0284c7] via-[#0369a1] to-[#0284c7] hover:from-[#0369a1] hover:to-[#075985] text-[#fef08a] px-6 py-3 text-sm sm:text-base flex items-center justify-center gap-2 shrink-0" style="box-shadow: inset 0 0 0 2px #facc15, 0 5px 0 #450a0a;">
+              <span>✍️</span>
+              <span>BẮT ĐẦU LÀM TỰ LUẬN!</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- Topic Selection Grid -->
-      <section class="comic-card p-3.5 sm:p-5 bg-[#fffbeb] space-y-3">
+      <section id="mcq-topic-section" class="comic-card p-3.5 sm:p-5 bg-[#fffbeb] space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <h2 id="topic-section-title" class="text-sm sm:text-lg font-black text-[#7f1d1d] flex items-center gap-1.5">
             <span>🗺️</span> Chọn Chặng Khám Phá (HK1)
@@ -3513,19 +3569,19 @@
             </div>
             <div class="min-w-0">
               <div class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#0284c7] text-[#fef08a] border border-[#450a0a] mb-0.5">
-                TIẾNG ANH 11 • TỰ LUẬN TRỌNG TÂM
+                TIẾNG ANH 11 • TỰ LUẬN 4 ĐỘ KHÓ • KHÔNG GỢI Ý
               </div>
               <h2 class="text-lg sm:text-2xl font-black text-[#0c4a6e] leading-tight">
                 ✍️ Xưởng Tự Luận: 5 Dạng QKĐ ↔ HTHT &amp; Gerund
               </h2>
               <p class="text-xs sm:text-sm font-bold text-[#334155]">
-                Luyện viết lại câu chuẩn 5 dạng chuyển đổi &amp; Danh động từ (Gerund / Perfect Gerund) — tự chấm thông minh, lưu nháp tự động!
+                170 câu tự luận từ Cơ bản đến Nâng cao (HSG) — không gợi ý trong lúc làm, chấm tự động chuẩn ngữ pháp &amp; lưu nháp tự động!
               </p>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <button id="btn-eng-copy-all" type="button" class="comic-btn bg-[#fef08a] hover:bg-[#fde047] text-[#7f1d1d] px-3 py-1.5 text-xs">
-              📋 Chép Đề &amp; Đáp Án
+              📋 Chép 170 Câu &amp; Đáp Án
             </button>
             <button id="btn-eng-back" type="button" class="comic-btn bg-[#ffffff] hover:bg-[#e2e8f0] text-[#0f172a] px-3 py-1.5 text-xs">
               ← Trang chủ
@@ -3535,15 +3591,15 @@
 
         <!-- Progress Pills -->
         <div class="flex flex-wrap items-center gap-2 text-xs font-black">
-          <span class="comic-pill bg-[#bae6fd] text-[#0c4a6e] px-2.5 py-0.5">🔄 5 Dạng QKĐ ↔ HTHT: <strong id="eng-stat-transform">0/30</strong></span>
-          <span class="comic-pill bg-[#bbf7d0] text-[#14532d] px-2.5 py-0.5">📝 Gerund (Danh động từ): <strong id="eng-stat-gerund">0/30</strong></span>
-          <span class="comic-pill bg-[#fde047] text-[#7f1d1d] px-2.5 py-0.5">🏆 Tổng tiến độ: <strong id="eng-stat-total">0/60</strong></span>
+          <span class="comic-pill bg-[#bae6fd] text-[#0c4a6e] px-2.5 py-0.5">🔄 5 Dạng QKĐ ↔ HTHT: <strong id="eng-stat-transform">0/90</strong></span>
+          <span class="comic-pill bg-[#bbf7d0] text-[#14532d] px-2.5 py-0.5">📝 Gerund (Danh động từ): <strong id="eng-stat-gerund">0/80</strong></span>
+          <span class="comic-pill bg-[#fde047] text-[#7f1d1d] px-2.5 py-0.5">🏆 Tổng tiến độ: <strong id="eng-stat-total">0/170</strong></span>
         </div>
 
         <!-- Mode Tabs -->
         <div class="flex flex-wrap gap-2 pt-1" id="eng-tabs">
-          <button type="button" class="seg-btn active" data-engtab="transform">🔄 Tự Luận 5 Dạng Chuyển Đổi (30)</button>
-          <button type="button" class="seg-btn" data-engtab="gerund">📝 Tự Luận Gerund (30)</button>
+          <button type="button" class="seg-btn active" data-engtab="transform">🔄 Tự Luận 5 Dạng Chuyển Đổi (90)</button>
+          <button type="button" class="seg-btn" data-engtab="gerund">📝 Tự Luận Gerund (80)</button>
           <button type="button" class="seg-btn" data-engtab="theory">📖 Công Thức 5 Dạng &amp; Gerund</button>
         </div>
       </div>
@@ -3557,7 +3613,7 @@
               <p class="text-xs sm:text-sm font-bold text-[#475569]">Tổng hợp đầy đủ 5 dạng công thức, ví dụ chuẩn và lưu ý tránh bẫy khi viết lại câu.</p>
             </div>
             <button type="button" id="btn-eng-jump-transform" class="comic-btn bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0c4a6e] px-3.5 py-1.5 text-xs">
-              ✍️ Làm ngay 30 câu ➔
+              ✍️ Làm ngay 90 câu ➔
             </button>
           </div>
           <div id="eng-theory-transform-list" class="space-y-3"></div>
@@ -3567,10 +3623,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-base sm:text-xl font-black text-[#14532d]">📌 Phần II — Tổng Hợp Lý Thuyết Gerund (Danh Động Từ V-ing)</h3>
-              <p class="text-xs sm:text-sm font-bold text-[#475569]">Chức năng, động từ &amp; giới từ đi với V-ing, phân biệt V-ing vs to-V và Perfect Gerund (having + V3).</p>
+              <p class="text-xs sm:text-sm font-bold text-[#475569]">Chức năng, động từ &amp; giới từ đi với V-ing, phân biệt V-ing vs to-V, Passive Gerund &amp; Perfect Gerund.</p>
             </div>
             <button type="button" id="btn-eng-jump-gerund" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-3.5 py-1.5 text-xs">
-              📝 Làm ngay 30 câu ➔
+              📝 Làm ngay 80 câu ➔
             </button>
           </div>
           <div id="eng-theory-gerund-list" class="space-y-3"></div>
@@ -3579,18 +3635,18 @@
 
       <!-- TAB 2 & TAB 3: INTERACTIVE WRITTEN EXERCISE WORKSPACE -->
       <div id="eng-panel-practice" class="space-y-3.5">
-        <!-- Toolbar: Category Filter + Bulk Actions -->
+        <!-- Toolbar: Separate Difficulty Filter + Category Filter + Bulk Actions -->
         <div class="comic-card p-3.5 sm:p-4 bg-[#fffdf5] space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div id="eng-practice-heading" class="font-black text-sm sm:text-base text-[#0c4a6e]">
-              🔄 5 Dạng Chuyển Đổi Quá Khứ Đơn ↔ Hiện Tại Hoàn Thành (30 câu tự luận)
+              🔄 5 Dạng Chuyển Đổi Quá Khứ Đơn ↔ Hiện Tại Hoàn Thành (90 câu tự luận)
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <button id="btn-eng-check-all" type="button" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-3 py-1.5 text-xs">
                 ✅ Chấm tất cả bài đã nhập
               </button>
               <button id="btn-eng-toggle-answers" type="button" class="comic-btn bg-[#fde68a] hover:bg-[#fde047] text-[#7f1d1d] px-3 py-1.5 text-xs">
-                👁️ Hiện tất cả đáp án
+                👁️ Hiện đáp án trang này
               </button>
               <button id="btn-eng-reset-section" type="button" class="comic-btn bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#334155] px-3 py-1.5 text-xs">
                 🔄 Làm lại phần này
@@ -3598,16 +3654,36 @@
             </div>
           </div>
 
-          <div id="eng-filter-row" class="flex flex-wrap gap-1.5"></div>
+          <!-- Separate Difficulty Level Selector -->
+          <div class="bg-[#fef2f2] border-2 border-[#450a0a] rounded-2xl p-2.5 sm:p-3 space-y-1.5">
+            <div class="text-[11px] font-black uppercase tracking-wide text-[#991b1b] flex items-center gap-1">
+              <span>🎚️</span> Chọn độ khó riêng biệt:
+            </div>
+            <div id="eng-level-row" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Category Filter Row -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-black uppercase tracking-wide text-[#475569] flex items-center gap-1">
+              <span>📂</span> Lọc theo dạng bài:
+            </div>
+            <div id="eng-filter-row" class="flex flex-wrap gap-1.5"></div>
+          </div>
 
           <div class="text-[11.5px] font-bold text-[#475569] bg-[#fef9c3] border-2 border-[#450a0a] rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-            <span>💡 <strong>Mẹo nhập nhanh:</strong> Bạn có thể gõ <em>cả câu hoàn chỉnh</em> hoặc chỉ gõ <em>phần tiếp theo sau gợi ý mở đầu</em> (bấm <kbd class="px-1.5 py-0.5 bg-white border border-[#450a0a] rounded text-[10px] font-black">Enter</kbd> để chấm ngay). Dạng viết tắt như <code>haven't / have not</code> đều được chấm đúng!</span>
-            <span id="eng-visible-count" class="font-black text-[#7f1d1d] shrink-0">Hiển thị 30 câu</span>
+            <span>🚫 <strong>Chế độ Tự luận không gợi ý:</strong> Tự gõ đáp án (bấm <kbd class="px-1.5 py-0.5 bg-white border border-[#450a0a] rounded text-[10px] font-black">Enter</kbd> để chấm). Hỗ trợ chuẩn hóa viết tắt (<code>haven't / have not</code>) và nhiều cách viết đúng tương đương.</span>
+            <span id="eng-visible-count" class="font-black text-[#7f1d1d] shrink-0">Hiển thị 20/90 câu</span>
           </div>
+
+          <!-- Top Pagination -->
+          <div id="eng-pagination-top" class="flex flex-wrap items-center justify-between gap-2"></div>
         </div>
 
         <!-- Exercise Cards List -->
         <div id="eng-exercise-list" class="space-y-3"></div>
+
+        <!-- Bottom Pagination -->
+        <div id="eng-pagination-bottom" class="flex flex-wrap items-center justify-center gap-2"></div>
       </div>
     </section>
 
@@ -5534,6 +5610,22 @@
         rankHigh: '🧪 BÁC HỌC PHÒNG LAB',
         rankMid: '⚗️ CHUYÊN GIA THÍ NGHIỆM',
         rankLow: '🔬 TẬP SỰ PHÒNG LAB'
+      },
+      eng: {
+        id: 'eng',
+        name: 'Tiếng Anh 11',
+        shortName: 'Tiếng Anh',
+        icon: '🇬🇧',
+        iconBg: '#38bdf8',
+        mascotName: 'Anh Nhí Xuân',
+        mascotPillBg: '#0284c7',
+        heroBg: 'linear-gradient(135deg, #e0f2fe 0%, #fffbeb 50%, #fef08a 100%)',
+        sectionHeading: '🇬🇧 Chọn Chuyên Đề Tự Luận',
+        searchPlaceholder: '🔍 Tìm nhanh: QKĐ, HTHT, Gerund...',
+        rankTop: '🏆 THÁNH NGỮ PHÁP ANH 11',
+        rankHigh: '🇬🇧 CAO THỦ TỰ LUẬN',
+        rankMid: '✍️ CHIẾN BINH VIẾT CÂU',
+        rankLow: '📘 TÂN BINH TIẾNG ANH'
       }
     };
 
@@ -5728,7 +5820,42 @@
       `;
     }
 
+    function renderEngMascotSVG(mood = 'idle') {
+      const happyEyes = (mood === 'happy' || mood === 'fire')
+        ? `<path d="M40 56 Q46 49 52 56" stroke="#1e293b" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+           <path d="M68 56 Q74 49 80 56" stroke="#1e293b" stroke-width="3.8" stroke-linecap="round" fill="none"/>`
+        : `<circle cx="46" cy="55" r="4.5" fill="#1e293b"/><circle cx="48" cy="53" r="1.6" fill="#fff"/>
+           <circle cx="74" cy="55" r="4.5" fill="#1e293b"/><circle cx="76" cy="53" r="1.6" fill="#fff"/>`;
+      return `
+        <svg viewBox="0 0 120 120" fill="none" class="w-full h-full drop-shadow-[0_4px_0_rgba(69,10,10,0.22)]">
+          <ellipse cx="60" cy="68" rx="37" ry="38" fill="#0284c7" stroke="#450a0a" stroke-width="3.8"/>
+          <ellipse cx="60" cy="77" rx="25" ry="24" fill="#fffbeb" stroke="#450a0a" stroke-width="2.6"/>
+          <path d="M27 39 L38 22 L49 36 Z" fill="#0369a1" stroke="#450a0a" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M93 39 L82 22 L71 36 Z" fill="#0369a1" stroke="#450a0a" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="46" cy="55" r="12" fill="#ffffff" stroke="#450a0a" stroke-width="3"/>
+          <circle cx="74" cy="55" r="12" fill="#ffffff" stroke="#450a0a" stroke-width="3"/>
+          ${happyEyes}
+          <polygon points="55,63 65,63 60,72" fill="#facc15" stroke="#450a0a" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="33" cy="66" r="4.2" fill="#fda4af" opacity="0.8"/>
+          <circle cx="87" cy="66" r="4.2" fill="#fda4af" opacity="0.8"/>
+          <rect x="37" y="84" width="46" height="22" rx="5" fill="#dc2626" stroke="#450a0a" stroke-width="3"/>
+          <line x1="60" y1="84" x2="60" y2="106" stroke="#fef08a" stroke-width="2.5"/>
+          <text x="48.5" y="99" text-anchor="middle" font-size="10" font-weight="900" fill="#fef08a">EN</text>
+          <text x="71.5" y="99" text-anchor="middle" font-size="10" font-weight="900" fill="#fef08a">A+</text>
+          <g transform="translate(88 28) scale(0.65)">
+            <circle cx="0" cy="-11" r="7.5" fill="#fde047" stroke="#450a0a" stroke-width="2.5"/>
+            <circle cx="10.5" cy="-3.5" r="7.5" fill="#fde047" stroke="#450a0a" stroke-width="2.5"/>
+            <circle cx="6.5" cy="9" r="7.5" fill="#facc15" stroke="#450a0a" stroke-width="2.5"/>
+            <circle cx="-6.5" cy="9" r="7.5" fill="#facc15" stroke="#450a0a" stroke-width="2.5"/>
+            <circle cx="-10.5" cy="-3.5" r="7.5" fill="#fde047" stroke="#450a0a" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="4.5" fill="#dc2626"/>
+          </g>
+        </svg>
+      `;
+    }
+
     function renderMascotSVG(mood = 'idle') {
+      if (config.subject === 'eng') return renderEngMascotSVG(mood);
       return config.subject === 'chem' ? renderChemMascotSVG(mood) : renderGeoMascotSVG(mood);
     }
 function renderGeoMascotSVG(mood = 'idle') {
@@ -6257,46 +6384,70 @@ function renderGeoMascotSVG(mood = 'idle') {
     }
 
     function applySubjectAndSemesterUI() {
-      const sm = SUBJECT_META[config.subject];
+      const sm = SUBJECT_META[config.subject] || SUBJECT_META.geo;
       const sem = SEMESTER_META[config.semester];
+      const isEng = config.subject === 'eng';
+      const engTotal = (typeof ENG_EXERCISES !== 'undefined') ? ENG_EXERCISES.length : 170;
       document.body.dataset.subject = config.subject;
       const metaTheme = document.getElementById('meta-theme-color'); if (metaTheme) metaTheme.setAttribute('content', '#b91c1c');
 
-      // Header logo subject corner badge & quick toggle
+      // Header logo subject corner badge & quick toggle (cycles geo -> chem -> eng -> geo)
       const subBadge = document.getElementById('header-subject-badge');
       if (subBadge) {
         subBadge.textContent = sm.icon;
         subBadge.style.background = sm.iconBg;
       }
-      document.getElementById('header-logo-title').innerHTML = `${sm.name.toUpperCase()} <span class="text-[#fde047]">• ${sem.short}</span>`;
+      document.getElementById('header-logo-title').innerHTML = isEng
+        ? `${sm.name.toUpperCase()} <span class="text-[#fde047]">• TỰ LUẬN</span>`
+        : `${sm.name.toUpperCase()} <span class="text-[#fde047]">• ${sem.short}</span>`;
 
-      const otherSub = config.subject === 'geo' ? SUBJECT_META.chem : SUBJECT_META.geo;
+      const nextSubKey = config.subject === 'geo' ? 'chem' : (config.subject === 'chem' ? 'eng' : 'geo');
+      const otherSub = SUBJECT_META[nextSubKey];
       const qBtn = document.getElementById('btn-quick-subject');
       document.getElementById('quick-subject-icon').textContent = otherSub.icon;
       document.getElementById('quick-subject-label').textContent = `Sang ${otherSub.shortName}`;
-      qBtn.style.background = config.subject === 'geo' ? '#fef3c7' : '#fde68a';
+      qBtn.style.background = nextSubKey === 'eng' ? '#bae6fd' : (nextSubKey === 'chem' ? '#fef3c7' : '#fde68a');
 
       // Subject cards active styling & counts
       document.getElementById('sub-count-geo').textContent = getScopedBank('geo', 'all').length;
       document.getElementById('sub-count-chem').textContent = getScopedBank('chem', 'all').length;
+      const engCountEl = document.getElementById('sub-count-eng');
+      if (engCountEl) engCountEl.textContent = engTotal;
       const totalPill = document.getElementById('total-bank-pill');
       if (totalPill) {
-        totalPill.textContent = `🌼 2 môn • 2 học kì • ${QUESTION_BANK.length.toLocaleString('vi-VN')} câu hỏi`;
+        totalPill.textContent = `🌼 3 môn • ${(QUESTION_BANK.length + engTotal).toLocaleString('vi-VN')} câu (${engTotal} tự luận Anh)`;
       }
       document.querySelectorAll('#subject-picker .subject-card').forEach(card => {
-        card.classList.remove('active-geo', 'active-chem');
+        card.classList.remove('active-geo', 'active-chem', 'active-eng');
         if (card.dataset.subject === config.subject) {
-          card.classList.add(config.subject === 'geo' ? 'active-geo' : 'active-chem');
+          card.classList.add(config.subject === 'geo' ? 'active-geo' : (config.subject === 'chem' ? 'active-chem' : 'active-eng'));
         }
       });
 
-      // Semester buttons active styling & live counts
-      document.getElementById('sem-badge-hk1').textContent = getScopedBank(config.subject, 'hk1').length;
-      document.getElementById('sem-badge-hk2').textContent = getScopedBank(config.subject, 'hk2').length;
-      document.getElementById('sem-badge-all').textContent = getScopedBank(config.subject, 'all').length;
-      document.querySelectorAll('#semester-picker .semester-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.semester === config.semester);
-      });
+      // Toggle Home panels between Địa/Hóa MCQ vs Tiếng Anh 11 Tự luận
+      const semPicker = document.getElementById('semester-picker');
+      const chemHub = document.getElementById('chem-hub-strip');
+      const engLobby = document.getElementById('eng-home-lobby');
+      const mcqTopicSec = document.getElementById('mcq-topic-section');
+      const settingsCard = document.getElementById('settings-card');
+      const homeStatsRow = document.getElementById('home-stats-row');
+
+      if (semPicker) semPicker.classList.toggle('hidden', isEng);
+      if (chemHub) chemHub.classList.toggle('hidden', isEng);
+      if (engLobby) engLobby.classList.toggle('hidden', !isEng);
+      if (mcqTopicSec) mcqTopicSec.classList.toggle('hidden', isEng);
+      if (settingsCard) settingsCard.classList.toggle('hidden', isEng);
+      if (homeStatsRow) homeStatsRow.classList.toggle('hidden', isEng);
+
+      // Semester buttons active styling & live counts (for geo/chem)
+      if (!isEng) {
+        document.getElementById('sem-badge-hk1').textContent = getScopedBank(config.subject, 'hk1').length;
+        document.getElementById('sem-badge-hk2').textContent = getScopedBank(config.subject, 'hk2').length;
+        document.getElementById('sem-badge-all').textContent = getScopedBank(config.subject, 'all').length;
+        document.querySelectorAll('#semester-picker .semester-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.semester === config.semester);
+        });
+      }
 
       // Hero Banner & Mascot
       const hero = document.getElementById('home-hero');
@@ -6306,27 +6457,39 @@ function renderGeoMascotSVG(mood = 'idle') {
       pill.textContent = sm.mascotName;
       pill.style.background = sm.mascotPillBg;
 
-      const scopedLen = getScopedBank(config.subject, config.semester).length;
-      document.getElementById('hero-title').textContent = `🌼 Chinh Phục ${sm.name} — ${sem.label}!`;
-      document.getElementById('home-hero-desc').innerHTML = config.subject === 'chem'
-        ? `Tổng hợp <span id="hero-total-count" class="inline-block bg-[#fde047] px-1.5 rounded-md border border-[#450a0a] text-[#7f1d1d]">${scopedLen} câu hỏi</span> Hóa 11 GDPT 2018 (đkc 24,79 L/mol, phổ IR, chuẩn độ, đồng phân mạch hở). Trả lời đúng <strong>nổ pháo Tết 🧨</strong>, mở <strong>Bao Lì Xì Ghi Nhớ 🧧</strong>!`
-        : `Tổng hợp <span id="hero-total-count" class="inline-block bg-[#fde047] px-1.5 rounded-md border border-[#450a0a] text-[#7f1d1d]">${scopedLen} câu hỏi</span> bám sát đề cương &amp; SGK Địa lí 11 (${sem.short}). Trả lời đúng <strong>nổ pháo Tết 🧨</strong>, mở <strong>Bao Lì Xì Ghi Nhớ 🧧</strong>!`;
+      if (isEng) {
+        const doneCount = progress.engDone ? progress.engDone.size : 0;
+        document.getElementById('hero-title').textContent = `🇬🇧 Chinh Phục Tiếng Anh 11 — Tự Luận 4 Độ Khó!`;
+        document.getElementById('home-hero-desc').innerHTML =
+          `Tổng hợp <span id="hero-total-count" class="inline-block bg-[#fde047] px-1.5 rounded-md border border-[#450a0a] text-[#7f1d1d]">${engTotal} câu tự luận</span> gồm <strong>5 dạng chuyển đổi QKĐ ↔ HTHT</strong> &amp; <strong>Gerund / Passive / Perfect Gerund</strong>. Chọn độ khó riêng biệt từ <em>Cơ bản</em> đến <em>🔥 Nâng cao</em> — <strong>không gợi ý khi làm bài</strong> (đã xong <strong>${doneCount}/${engTotal}</strong>)!`;
+        const mobStartLbl = document.getElementById('mobile-start-label');
+        if (mobStartLbl) mobStartLbl.textContent = '✍️ BẮT ĐẦU LÀM TỰ LUẬN ANH 11';
+        if (typeof syncEngHomeLobby === 'function') syncEngHomeLobby();
+      } else {
+        const scopedLen = getScopedBank(config.subject, config.semester).length;
+        document.getElementById('hero-title').textContent = `🌼 Chinh Phục ${sm.name} — ${sem.label}!`;
+        document.getElementById('home-hero-desc').innerHTML = config.subject === 'chem'
+          ? `Tổng hợp <span id="hero-total-count" class="inline-block bg-[#fde047] px-1.5 rounded-md border border-[#450a0a] text-[#7f1d1d]">${scopedLen} câu hỏi</span> Hóa 11 GDPT 2018 (đkc 24,79 L/mol, phổ IR, chuẩn độ, đồng phân mạch hở). Trả lời đúng <strong>nổ pháo Tết 🧨</strong>, mở <strong>Bao Lì Xì Ghi Nhớ 🧧</strong>!`
+          : `Tổng hợp <span id="hero-total-count" class="inline-block bg-[#fde047] px-1.5 rounded-md border border-[#450a0a] text-[#7f1d1d]">${scopedLen} câu hỏi</span> bám sát đề cương &amp; SGK Địa lí 11 (${sem.short}). Trả lời đúng <strong>nổ pháo Tết 🧨</strong>, mở <strong>Bao Lì Xì Ghi Nhớ 🧧</strong>!`;
 
-      document.getElementById('topic-section-title').innerHTML = `${sm.sectionHeading} (${sem.short})`;
+        document.getElementById('topic-section-title').innerHTML = `${sm.sectionHeading} (${sem.short})`;
 
-      // Sync Notebook scope controls
-      document.querySelectorAll('#nb-scope-bar [data-nbsub]').forEach(b => {
-        b.classList.toggle('active', b.dataset.nbsub === config.subject);
-      });
-      document.querySelectorAll('#nb-scope-bar [data-nbsem]').forEach(b => {
-        b.classList.toggle('active', b.dataset.nbsem === config.semester);
-      });
+        // Sync Notebook scope controls
+        document.querySelectorAll('#nb-scope-bar [data-nbsub]').forEach(b => {
+          b.classList.toggle('active', b.dataset.nbsub === config.subject);
+        });
+        document.querySelectorAll('#nb-scope-bar [data-nbsem]').forEach(b => {
+          b.classList.toggle('active', b.dataset.nbsem === config.semester);
+        });
 
-      renderTopics();
-      refreshLobbyStats();
-      renderNotebookFilters();
+        renderTopics();
+        refreshLobbyStats();
+        renderNotebookFilters();
+      }
+
       if (typeof syncChemHubProgress === 'function') syncChemHubProgress();
-      if (!document.getElementById('screen-notebook').classList.contains('hidden')) {
+      if (typeof syncEngProgress === 'function') syncEngProgress();
+      if (!isEng && !document.getElementById('screen-notebook').classList.contains('hidden')) {
         renderNotebook();
       }
     }
@@ -6365,7 +6528,7 @@ function renderGeoMascotSVG(mood = 'idle') {
 
     document.getElementById('btn-quick-subject').addEventListener('click', () => {
       SoundFX.powerup();
-      const nextSub = config.subject === 'geo' ? 'chem' : 'geo';
+      const nextSub = config.subject === 'geo' ? 'chem' : (config.subject === 'chem' ? 'eng' : 'geo');
       setSubject(nextSub);
       if (['game', 'isomer', 'chem-theory', 'periodic', 'english'].includes(document.body.dataset.screen)) {
         showScreen('home');
@@ -6828,6 +6991,12 @@ function renderGeoMascotSVG(mood = 'idle') {
     }
 
     function refreshLobbyStats() {
+      if (config.subject === 'eng') {
+        if (typeof syncEngHomeLobby === 'function') syncEngHomeLobby();
+        if (typeof syncEngProgress === 'function') syncEngProgress();
+        syncAllBadges();
+        return;
+      }
       const scoped = getScopedBank(config.subject, config.semester);
       const scopedIds = new Set(scoped.map(q => q.id));
       const bankLen = scoped.length;
@@ -7647,7 +7816,14 @@ function renderGeoMascotSVG(mood = 'idle') {
     // 12. TOP-LEVEL & MOBILE BOTTOM NAVIGATION WIRING
     // =========================================================================
     document.getElementById('btn-start-game').addEventListener('click', () => requestStartGame(null));
-    document.getElementById('btn-mobile-start').addEventListener('click', () => requestStartGame(null));
+    document.getElementById('btn-mobile-start').addEventListener('click', () => {
+      if (config.subject === 'eng') {
+        SoundFX.powerup();
+        openEnglishStudio(engHomeState.tab, 'home', engHomeState.level);
+        return;
+      }
+      requestStartGame(null);
+    });
 
     document.getElementById('btn-review-wrong').addEventListener('click', () => {
       const scopedIds = new Set(getScopedBank(config.subject, config.semester).map(q => q.id));
@@ -9415,15 +9591,36 @@ function renderGeoMascotSVG(mood = 'idle') {
     });
 
     // =========================================================================
-    // 12E. TIẾNG ANH 11 — XƯỞNG TỰ LUẬN (5 DẠNG CHUYỂN ĐỔI QKĐ ↔ HTHT & GERUND)
+    // 12E. TIẾNG ANH 11 — XƯỞNG TỰ LUẬN (5 DẠNG QKĐ ↔ HTHT & GERUND • 4 ĐỘ KHÓ • KHÔNG GỢI Ý)
     // =========================================================================
+    const ENG_LEVELS = [
+      { id: 'all',        label: '🌈 Tất cả độ khó', bg: '#f1f5f9', fg: '#0f172a' },
+      { id: 'Cơ bản',     label: '🟢 Cơ bản',        bg: '#dcfce7', fg: '#14532d' },
+      { id: 'Thông hiểu', label: '🟡 Thông hiểu',    bg: '#fef9c3', fg: '#78350f' },
+      { id: 'Vận dụng',   label: '🟠 Vận dụng',      bg: '#ffedd5', fg: '#9a3412' },
+      { id: 'Nâng cao',   label: '🔥 Nâng cao',      bg: '#fee2e2', fg: '#991b1b' }
+    ];
+
+    const engHomeState = {
+      tab: 'transform',      // 'transform' | 'gerund' | 'theory'
+      level: 'all'           // 'all' | 'Cơ bản' | 'Thông hiểu' | 'Vận dụng' | 'Nâng cao'
+    };
+
     const engState = {
       tab: 'transform',      // 'transform' | 'gerund' | 'theory'
       filter: 'all',
+      level: 'all',
+      page: 1,
+      pageSize: 20,          // 20 câu/trang (hoặc 999 khi bấm Xem tất cả)
       showAllAnswers: false,
       returnScreen: 'home',
       lastCheckStatus: {}    // { [id]: 'correct' | 'wrong' }
     };
+
+    function getEngLevelBadgeStyle(level) {
+      const found = ENG_LEVELS.find(l => l.id === level);
+      return found || { label: level, bg: '#f1f5f9', fg: '#334155' };
+    }
 
     function normalizeEngAnswer(str) {
       return String(str || '')
@@ -9464,7 +9661,7 @@ function renderGeoMascotSVG(mood = 'idle') {
         .map(a => normalizeEngAnswer(a));
       if (accepted.includes(userNorm)) return true;
 
-      // Also accept if user typed only the continuation after ex.starter (e.g., "received his letter..." after "I have ...")
+      // Also accept continuation-only input after ex.starter (e.g. "received his letter..." after "I have ...")
       if (ex.starter) {
         const prefix = ex.starter.replace(/\.+$/, '').trim();
         const prefixNorm = normalizeEngAnswer(prefix);
@@ -9474,6 +9671,44 @@ function renderGeoMascotSVG(mood = 'idle') {
         }
       }
       return false;
+    }
+
+    function syncEngHomeLobby() {
+      if (typeof ENG_EXERCISES === 'undefined') return;
+      const activeSection = engHomeState.tab === 'theory' ? 'transform' : engHomeState.tab;
+      const pool = ENG_EXERCISES.filter(x => x.section === activeSection);
+
+      document.querySelectorAll('#eng-home-topic-picker [data-enghometab]').forEach(btn => {
+        const active = btn.dataset.enghometab === engHomeState.tab;
+        btn.style.boxShadow = active
+          ? 'inset 0 0 0 2.5px #dc2626, 0 5px 0 #450a0a'
+          : '';
+      });
+
+      document.querySelectorAll('#eng-home-level-picker [data-englevel]').forEach(btn => {
+        const lv = btn.dataset.englevel;
+        btn.classList.toggle('active', lv === engHomeState.level);
+        const span = btn.querySelector(`[data-elc="${lv}"]`);
+        if (span) {
+          span.textContent = lv === 'all' ? pool.length : pool.filter(x => x.level === lv).length;
+        }
+      });
+
+      const matchedCount = engHomeState.level === 'all'
+        ? pool.length
+        : pool.filter(x => x.level === engHomeState.level).length;
+      const infoEl = document.getElementById('eng-home-pool-info');
+      if (infoEl) {
+        infoEl.textContent = engHomeState.tab === 'theory'
+          ? '📖 Xem bảng công thức tổng hợp'
+          : `${matchedCount} câu sẵn sàng (${engHomeState.level === 'all' ? 'Tất cả độ khó' : engHomeState.level})`;
+      }
+      const launchBtn = document.getElementById('btn-eng-home-launch');
+      if (launchBtn) {
+        launchBtn.innerHTML = engHomeState.tab === 'theory'
+          ? '<span>📖</span><span>MỞ BẢNG CÔNG THỨC NGAY!</span>'
+          : `<span>✍️</span><span>LÀM ${matchedCount} CÂU TỰ LUẬN NGAY!</span>`;
+      }
     }
 
     function syncEngProgress() {
@@ -9490,6 +9725,7 @@ function renderGeoMascotSVG(mood = 'idle') {
       setTxt('eng-stat-transform', `${tDone}/${tList.length}`);
       setTxt('eng-stat-gerund', `${gDone}/${gList.length}`);
       setTxt('eng-stat-total', `${tDone + gDone}/${ENG_EXERCISES.length}`);
+      setTxt('sub-count-eng', String(ENG_EXERCISES.length));
     }
 
     function renderEngTheory() {
@@ -9543,16 +9779,52 @@ function renderGeoMascotSVG(mood = 'idle') {
       const done = progress.engDone || new Set();
       return ENG_EXERCISES.filter(ex => {
         if (ex.section !== engState.tab) return false;
+        if (engState.level !== 'all' && ex.level !== engState.level) return false;
         if (engState.filter === 'all') return true;
         if (engState.filter === 'todo') return !done.has(ex.id);
         return ex.category === engState.filter;
       });
     }
 
+    function renderEngLevelRow() {
+      if (typeof ENG_EXERCISES === 'undefined') return;
+      const done = progress.engDone || new Set();
+      const basePool = ENG_EXERCISES.filter(ex => {
+        if (ex.section !== engState.tab) return false;
+        if (engState.filter === 'all') return true;
+        if (engState.filter === 'todo') return !done.has(ex.id);
+        return ex.category === engState.filter;
+      });
+
+      const row = document.getElementById('eng-level-row');
+      if (!row) return;
+      row.innerHTML = ENG_LEVELS.map(lv => {
+        const cnt = lv.id === 'all' ? basePool.length : basePool.filter(x => x.level === lv.id).length;
+        const active = engState.level === lv.id;
+        return `
+          <button type="button" class="seg-btn ${active ? 'active' : ''}" data-engstlvl="${lv.id}" style="${active ? '' : `background:${lv.bg};color:${lv.fg};`}">
+            ${escapeHtml(lv.label)} (${cnt})
+          </button>
+        `;
+      }).join('');
+      row.querySelectorAll('[data-engstlvl]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.pop();
+          engState.level = btn.dataset.engstlvl;
+          engState.page = 1;
+          renderEngLevelRow();
+          renderEngFilters();
+          renderEngExercises();
+        });
+      });
+    }
+
     function renderEngFilters() {
       if (typeof ENG_EXERCISES === 'undefined') return;
       const done = progress.engDone || new Set();
-      const secList = ENG_EXERCISES.filter(x => x.section === engState.tab);
+      const secList = ENG_EXERCISES.filter(x =>
+        x.section === engState.tab && (engState.level === 'all' || x.level === engState.level)
+      );
       const todoCount = secList.filter(x => !done.has(x.id)).length;
       const filters = engState.tab === 'transform'
         ? [
@@ -9583,6 +9855,8 @@ function renderGeoMascotSVG(mood = 'idle') {
         btn.addEventListener('click', () => {
           SoundFX.pop();
           engState.filter = btn.dataset.engfilter;
+          engState.page = 1;
+          renderEngLevelRow();
           renderEngFilters();
           renderEngExercises();
         });
@@ -9624,7 +9898,7 @@ function renderGeoMascotSVG(mood = 'idle') {
           <div class="font-black text-[#0c4a6e]">✅ Đáp án chuẩn: <span class="underline">${escapeHtml(ex.answer)}</span></div>
           ${altHtml}
           <div class="text-xs font-bold text-[#166534]">📐 <strong>Công thức:</strong> ${escapeHtml(ex.formula)}</div>
-          <div class="text-xs font-bold text-[#1e293b]">💡 <strong>Giải thích:</strong> ${escapeHtml(ex.explanation)}</div>
+          <div class="text-xs font-bold text-[#1e293b]">📘 <strong>Giải thích:</strong> ${escapeHtml(ex.explanation)}</div>
         `;
       } else if (mode === 'wrong') {
         fb.className = 'eng-feedback comic-card-sm p-3 bg-[#fef2f2] space-y-1.5 text-xs sm:text-sm';
@@ -9633,7 +9907,7 @@ function renderGeoMascotSVG(mood = 'idle') {
           <div class="font-black text-[#0c4a6e]">✅ Đáp án chuẩn: <span class="underline">${escapeHtml(ex.answer)}</span></div>
           ${altHtml}
           <div class="text-xs font-bold text-[#7f1d1d]">📐 <strong>Công thức:</strong> ${escapeHtml(ex.formula)}</div>
-          <div class="text-xs font-bold text-[#1e293b]">💡 <strong>Giải thích:</strong> ${escapeHtml(ex.explanation)}</div>
+          <div class="text-xs font-bold text-[#1e293b]">📘 <strong>Giải thích:</strong> ${escapeHtml(ex.explanation)}</div>
         `;
       } else if (mode === 'answer') {
         fb.className = 'eng-feedback comic-card-sm p-3 bg-[#fffbeb] space-y-1.5 text-xs sm:text-sm';
@@ -9641,10 +9915,62 @@ function renderGeoMascotSVG(mood = 'idle') {
           <div class="font-black text-[#0c4a6e]">✅ Đáp án mẫu: <span class="underline">${escapeHtml(ex.answer)}</span></div>
           ${altHtml}
           <div class="text-xs font-bold text-[#78350f]">📐 <strong>Công thức:</strong> ${escapeHtml(ex.formula)}</div>
-          <div class="text-xs font-bold text-[#1e293b]">💡 <strong>Giải thích:</strong> ${escapeHtml(ex.explanation)}</div>
+          <div class="text-xs font-bold text-[#1e293b]">📘 <strong>Giải thích:</strong> ${escapeHtml(ex.explanation)}</div>
         `;
       }
       fb.classList.remove('hidden');
+    }
+
+    function renderEngPagination(totalItems, totalPages) {
+      const topEl = document.getElementById('eng-pagination-top');
+      const botEl = document.getElementById('eng-pagination-bottom');
+      if (!topEl || !botEl) return;
+      if (totalItems <= 20 && engState.pageSize !== 999) {
+        topEl.innerHTML = '';
+        botEl.innerHTML = '';
+        return;
+      }
+
+      const buildHtml = () => {
+        const btns = [];
+        if (engState.pageSize !== 999 && totalPages > 1) {
+          btns.push(`<button type="button" class="seg-btn" data-engpage="${Math.max(1, engState.page - 1)}" ${engState.page <= 1 ? 'disabled style="opacity:.45;cursor:not-allowed;"' : ''}>← Trước</button>`);
+          for (let p = 1; p <= totalPages; p++) {
+            btns.push(`<button type="button" class="seg-btn ${p === engState.page ? 'active' : ''}" data-engpage="${p}">Trang ${p}</button>`);
+          }
+          btns.push(`<button type="button" class="seg-btn" data-engpage="${Math.min(totalPages, engState.page + 1)}" ${engState.page >= totalPages ? 'disabled style="opacity:.45;cursor:not-allowed;"' : ''}>Sau →</button>`);
+        }
+        btns.push(
+          engState.pageSize === 999
+            ? `<button type="button" class="seg-btn active" data-engpagesize="20">📄 Chia 20 câu/trang</button>`
+            : `<button type="button" class="seg-btn" data-engpagesize="999">📋 Xem tất cả (${totalItems})</button>`
+        );
+        return `<div class="flex flex-wrap items-center gap-1.5">${btns.join('')}</div>`;
+      };
+
+      const html = buildHtml();
+      topEl.innerHTML = html;
+      botEl.innerHTML = html;
+
+      [topEl, botEl].forEach(container => {
+        container.querySelectorAll('[data-engpage]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            SoundFX.pop();
+            engState.page = Number(btn.dataset.engpage);
+            renderEngExercises();
+            document.getElementById('eng-panel-practice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+        container.querySelectorAll('[data-engpagesize]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SoundFX.pop();
+            engState.pageSize = Number(btn.dataset.engpagesize);
+            engState.page = 1;
+            renderEngExercises();
+          });
+        });
+      });
     }
 
     function renderEngExercises() {
@@ -9654,39 +9980,46 @@ function renderGeoMascotSVG(mood = 'idle') {
       const headingEl = document.getElementById('eng-practice-heading');
       const toggleBtn = document.getElementById('btn-eng-toggle-answers');
 
+      const totalPages = engState.pageSize === 999 ? 1 : Math.max(1, Math.ceil(list.length / engState.pageSize));
+      if (engState.page > totalPages) engState.page = totalPages;
+      const startIdx = engState.pageSize === 999 ? 0 : (engState.page - 1) * engState.pageSize;
+      const pageItems = engState.pageSize === 999 ? list : list.slice(startIdx, startIdx + engState.pageSize);
+
       if (headingEl) {
+        const secTotal = ENG_EXERCISES.filter(x => x.section === engState.tab).length;
+        const lvlSuffix = engState.level === 'all' ? '' : ` • Mức: ${engState.level}`;
         headingEl.textContent = engState.tab === 'transform'
-          ? '🔄 5 Dạng Chuyển Đổi Quá Khứ Đơn ↔ Hiện Tại Hoàn Thành (30 câu tự luận)'
-          : '📝 Bài Tập Tự Luận Gerund — Danh Động Từ & Perfect Gerund (30 câu)';
+          ? `🔄 5 Dạng Chuyển Đổi QKĐ ↔ HTHT (${secTotal} câu tự luận${lvlSuffix})`
+          : `📝 Gerund — Danh Động Từ & Perfect Gerund (${secTotal} câu tự luận${lvlSuffix})`;
       }
       if (toggleBtn) {
-        toggleBtn.textContent = engState.showAllAnswers ? '🙈 Ẩn tất cả đáp án' : '👁️ Hiện tất cả đáp án';
+        toggleBtn.textContent = engState.showAllAnswers ? '🙈 Ẩn đáp án trang này' : '👁️ Hiện đáp án trang này';
       }
       if (countEl) {
-        countEl.textContent = `Hiển thị ${list.length} câu`;
+        countEl.textContent = list.length > pageItems.length
+          ? `Trang ${engState.page}/${totalPages} (${pageItems.length}/${list.length} câu)`
+          : `Hiển thị ${list.length} câu`;
       }
+      renderEngPagination(list.length, totalPages);
       if (!wrap) return;
 
-      if (!list.length) {
+      if (!pageItems.length) {
         wrap.innerHTML = `
           <div class="comic-card p-6 bg-[#fffdf5] text-center space-y-2">
             <div class="text-3xl">🎉</div>
-            <div class="font-black text-base text-[#14532d]">Tuyệt vời! Bạn đã hoàn thành toàn bộ các câu trong mục này!</div>
-            <p class="text-xs font-bold text-[#475569]">Chọn lại bộ lọc "Tất cả" để ôn tập hoặc chuyển sang chuyên đề tiếp theo nhé.</p>
+            <div class="font-black text-base text-[#14532d]">Không có câu nào khớp bộ lọc hiện tại (hoặc bạn đã hoàn thành hết)!</div>
+            <p class="text-xs font-bold text-[#475569]">Hãy chọn lại độ khó hoặc dạng bài khác để tiếp tục luyện tập nhé.</p>
           </div>
         `;
         return;
       }
 
       const secAll = ENG_EXERCISES.filter(x => x.section === engState.tab);
-      wrap.innerHTML = list.map(ex => {
+      wrap.innerHTML = pageItems.map(ex => {
         const qNum = secAll.findIndex(x => x.id === ex.id) + 1;
         const draft = (progress.engDrafts && progress.engDrafts[ex.id]) || '';
         const isDone = progress.engDone && progress.engDone.has(ex.id);
-        const starterPrefix = ex.starter ? ex.starter.replace(/\.+$/, '').trim() : '';
-        const placeholder = ex.starter
-          ? `Nhập câu viết lại (VD: ${ex.starter})`
-          : 'Nhập dạng đúng của động từ (VD: listening, not making, having broken)...';
+        const lvStyle = getEngLevelBadgeStyle(ex.level);
 
         return `
           <article class="comic-card-sm p-3.5 sm:p-4 bg-[#fffdf5] space-y-2.5" data-engid="${ex.id}">
@@ -9694,7 +10027,7 @@ function renderGeoMascotSVG(mood = 'idle') {
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="comic-pill bg-[#0f172a] text-[#fde047] px-2.5 py-0.5 text-xs">Câu ${qNum}</span>
                 <span class="comic-pill px-2.5 py-0.5 text-xs text-[#0f172a]" style="background:${ex.catColor};">${escapeHtml(ex.catLabel)}</span>
-                <span class="comic-pill bg-white px-2 py-0.5 text-[11px] text-[#475569]">${escapeHtml(ex.level)}</span>
+                <span class="comic-pill px-2.5 py-0.5 text-[11px]" style="background:${lvStyle.bg};color:${lvStyle.fg};">${escapeHtml(lvStyle.label)}</span>
               </div>
               <span class="eng-status-pill comic-pill px-2.5 py-0.5 text-[11px]" style="background:${isDone ? '#bbf7d0' : '#f1f5f9'};color:${isDone ? '#14532d' : '#475569'};">
                 ${isDone ? '✅ Đã đúng' : '✍️ Tự luận'}
@@ -9706,32 +10039,24 @@ function renderGeoMascotSVG(mood = 'idle') {
             <div class="bg-white border-2 border-[#450a0a] rounded-xl p-3 space-y-1.5">
               <div class="text-sm sm:text-[15px] font-black text-[#0f172a] leading-snug">${escapeHtml(ex.original)}</div>
               ${ex.starter ? `
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-dashed border-[#cbd5e1]">
-                  <div class="text-xs sm:text-sm font-black text-[#0284c7]">➔ ${escapeHtml(ex.starter)}</div>
-                  <button type="button" class="btn-eng-prefill text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#e0f2fe] hover:bg-[#bae6fd] text-[#0c4a6e] border border-[#0c4a6e] cursor-pointer" data-prefix="${escapeHtml(starterPrefix)}">
-                    ✍️ Chèn mở đầu
-                  </button>
+                <div class="pt-1 border-t border-dashed border-[#cbd5e1] text-xs sm:text-sm font-black text-[#0284c7]">
+                  ➔ ${escapeHtml(ex.starter)}
                 </div>
               ` : ''}
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2">
-              <input type="text" class="eng-input flex-1 px-3.5 py-2.5 rounded-xl bg-white font-bold text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#38bdf8]" style="border: 2.5px solid #450a0a;" value="${escapeHtml(draft)}" placeholder="${escapeHtml(placeholder)}" autocomplete="off" spellcheck="false" />
+              <input type="text" class="eng-input flex-1 px-3.5 py-2.5 rounded-xl bg-white font-bold text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#38bdf8]" style="border: 2.5px solid #450a0a;" value="${escapeHtml(draft)}" placeholder="Nhập bài làm tự luận của bạn..." autocomplete="off" spellcheck="false" />
               <button type="button" class="btn-eng-check comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-4 py-2 text-xs sm:text-sm shrink-0">
                 ✅ Kiểm tra
               </button>
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" class="btn-eng-hint comic-btn bg-[#e0f2fe] hover:bg-[#bae6fd] text-[#0c4a6e] px-3 py-1 text-xs">💡 Gợi ý</button>
               <button type="button" class="btn-eng-answer comic-btn bg-[#fef08a] hover:bg-[#fde047] text-[#7f1d1d] px-3 py-1 text-xs">👁️ Xem đáp án</button>
               <button type="button" class="btn-eng-mark comic-btn px-3 py-1 text-xs ml-auto" style="background:${isDone ? '#86efac' : '#fde047'};color:#0f172a;">
                 ${isDone ? '✅ Đã nắm vững' : '⭐ Tự đánh dấu đúng'}
               </button>
-            </div>
-
-            <div class="eng-hint-box hidden bg-[#e0f2fe] border-2 border-[#0284c7] rounded-xl px-3 py-2 text-xs font-bold text-[#0c4a6e]">
-              💡 <strong>Gợi ý:</strong> ${escapeHtml(ex.hint)}
             </div>
 
             <div class="eng-feedback hidden"></div>
@@ -9746,7 +10071,6 @@ function renderGeoMascotSVG(mood = 'idle') {
         if (!ex) return;
 
         const inp = cardEl.querySelector('.eng-input');
-        const hintBox = cardEl.querySelector('.eng-hint-box');
 
         if (engState.showAllAnswers) {
           updateEngCardFeedback(cardEl, ex, engState.lastCheckStatus[id] || 'answer');
@@ -9796,27 +10120,6 @@ function renderGeoMascotSVG(mood = 'idle') {
 
         cardEl.querySelector('.btn-eng-check').addEventListener('click', runCheck);
 
-        const prefillBtn = cardEl.querySelector('.btn-eng-prefill');
-        if (prefillBtn) {
-          prefillBtn.addEventListener('click', () => {
-            SoundFX.pop();
-            const prefix = prefillBtn.dataset.prefix + ' ';
-            if (!inp.value.trim()) {
-              inp.value = prefix;
-            } else if (!inp.value.toLowerCase().startsWith(prefillBtn.dataset.prefix.toLowerCase())) {
-              inp.value = prefix + inp.value.trim();
-            }
-            inp.focus();
-            inp.setSelectionRange(inp.value.length, inp.value.length);
-            inp.dispatchEvent(new Event('input'));
-          });
-        }
-
-        cardEl.querySelector('.btn-eng-hint').addEventListener('click', () => {
-          SoundFX.pop();
-          hintBox.classList.toggle('hidden');
-        });
-
         cardEl.querySelector('.btn-eng-answer').addEventListener('click', () => {
           SoundFX.pop();
           const fb = cardEl.querySelector('.eng-feedback');
@@ -9846,9 +10149,11 @@ function renderGeoMascotSVG(mood = 'idle') {
       });
     }
 
-    function setEngTab(tab) {
+    function setEngTab(tab, initialLevel = null) {
       engState.tab = tab;
       engState.filter = 'all';
+      if (initialLevel !== null) engState.level = initialLevel;
+      engState.page = 1;
       engState.showAllAnswers = false;
       document.querySelectorAll('#eng-tabs [data-engtab]').forEach(b => {
         b.classList.toggle('active', b.dataset.engtab === tab);
@@ -9859,13 +10164,14 @@ function renderGeoMascotSVG(mood = 'idle') {
       if (isTheory) {
         renderEngTheory();
       } else {
+        renderEngLevelRow();
         renderEngFilters();
         renderEngExercises();
       }
       syncEngProgress();
     }
 
-    function openEnglishStudio(initialTab = 'transform', returnScreen = null) {
+    function openEnglishStudio(initialTab = 'transform', returnScreen = null, initialLevel = null) {
       const cur = document.body.dataset.screen || 'home';
       if (returnScreen) {
         engState.returnScreen = returnScreen;
@@ -9873,16 +10179,41 @@ function renderGeoMascotSVG(mood = 'idle') {
         engState.returnScreen = cur;
       }
       showScreen('english');
-      setEngTab(initialTab);
+      setEngTab(initialTab, initialLevel);
+    }
+
+    // Wire English Home Lobby Events
+    document.querySelectorAll('#eng-home-topic-picker [data-enghometab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        engHomeState.tab = btn.dataset.enghometab;
+        syncEngHomeLobby();
+      });
+    });
+    document.querySelectorAll('#eng-home-level-picker [data-englevel]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        engHomeState.level = btn.dataset.englevel;
+        syncEngHomeLobby();
+      });
+    });
+    const btnEngHomeLaunch = document.getElementById('btn-eng-home-launch');
+    if (btnEngHomeLaunch) {
+      btnEngHomeLaunch.addEventListener('click', () => {
+        SoundFX.powerup();
+        openEnglishStudio(engHomeState.tab, 'home', engHomeState.level);
+      });
     }
 
     // Wire English Studio Events
     const btnNavEng = document.getElementById('btn-nav-english');
-    if (btnNavEng) btnNavEng.addEventListener('click', () => { SoundFX.powerup(); openEnglishStudio('transform'); });
-    const btnOpenEngT = document.getElementById('btn-open-eng-transform');
-    if (btnOpenEngT) btnOpenEngT.addEventListener('click', () => { SoundFX.powerup(); openEnglishStudio('transform', 'home'); });
-    const btnOpenEngG = document.getElementById('btn-open-eng-gerund');
-    if (btnOpenEngG) btnOpenEngG.addEventListener('click', () => { SoundFX.powerup(); openEnglishStudio('gerund', 'home'); });
+    if (btnNavEng) {
+      btnNavEng.addEventListener('click', () => {
+        SoundFX.powerup();
+        if (config.subject !== 'eng') setSubject('eng');
+        openEnglishStudio(engHomeState.tab === 'theory' ? 'transform' : engHomeState.tab, 'home', engHomeState.level);
+      });
+    }
 
     document.getElementById('btn-eng-back').addEventListener('click', () => {
       SoundFX.pop();
@@ -9928,7 +10259,7 @@ function renderGeoMascotSVG(mood = 'idle') {
 
       if (checked === 0) {
         SoundFX.pop();
-        alert('Bạn chưa nhập câu trả lời nào trong danh sách đang hiển thị. Hãy gõ bài làm rồi bấm Chấm nhé!');
+        alert('Bạn chưa nhập câu trả lời nào trên trang này. Hãy gõ bài làm rồi bấm Chấm nhé!');
         return;
       }
       saveProgress();
@@ -9960,6 +10291,7 @@ function renderGeoMascotSVG(mood = 'idle') {
       engState.showAllAnswers = false;
       saveProgress();
       syncEngProgress();
+      renderEngLevelRow();
       renderEngFilters();
       renderEngExercises();
     });
@@ -9970,25 +10302,27 @@ function renderGeoMascotSVG(mood = 'idle') {
       const formatSection = (title, items) => {
         const lines = [`=== ${title} ===`];
         items.forEach((ex, i) => {
-          lines.push(`Câu ${i + 1} [${ex.catLabel}]: ${ex.original}`);
+          lines.push(`Câu ${i + 1} [${ex.catLabel} | ${ex.level}]: ${ex.original}`);
           if (ex.starter) lines.push(`   -> ${ex.starter}`);
           lines.push(`   Đáp án: ${ex.answer}`);
           lines.push(`   Công thức: ${ex.formula}`);
         });
         return lines.join('\n');
       };
+      const tItems = ENG_EXERCISES.filter(x => x.section === 'transform');
+      const gItems = ENG_EXERCISES.filter(x => x.section === 'gerund');
       const text = [
-        'BÀI TẬP TỰ LUẬN TIẾNG ANH 11 (5 DẠNG CHUYỂN ĐỔI QKĐ ↔ HTHT & GERUND)',
+        `BÀI TẬP TỰ LUẬN TIẾNG ANH 11 (${ENG_EXERCISES.length} CÂU — 4 ĐỘ KHÓ — KHÔNG GỢI Ý)`,
         '',
-        formatSection('PHẦN I: 5 DẠNG CHUYỂN ĐỔI QKĐ ↔ HTHT (30 CÂU)', ENG_EXERCISES.filter(x => x.section === 'transform')),
+        formatSection(`PHẦN I: 5 DẠNG CHUYỂN ĐỔI QKĐ ↔ HTHT (${tItems.length} CÂU)`, tItems),
         '',
-        formatSection('PHẦN II: GERUND — DANH ĐỘNG TỪ (30 CÂU)', ENG_EXERCISES.filter(x => x.section === 'gerund'))
+        formatSection(`PHẦN II: GERUND — DANH ĐỘNG TỪ (${gItems.length} CÂU)`, gItems)
       ].join('\n');
       try {
         await navigator.clipboard.writeText(text);
         const btn = document.getElementById('btn-eng-copy-all');
         const old = btn.textContent;
-        btn.textContent = '✅ Đã chép 60 câu!';
+        btn.textContent = `✅ Đã chép ${ENG_EXERCISES.length} câu!`;
         setTimeout(() => { btn.textContent = old; }, 2200);
       } catch (_) {
         alert('Không thể tự động chép vào clipboard trên trình duyệt này.');
