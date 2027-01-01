@@ -1,7 +1,8 @@
-const CACHE_NAME = 'ontap11-pwa-v11';
+const CACHE_NAME = 'ontap11-pwa-v12';
 const ASSETS = [
   './',
   './index.html',
+  './admin.html',
   './manifest.json',
   './tailwindcss.min.js',
   './geo_hk2_data.js',

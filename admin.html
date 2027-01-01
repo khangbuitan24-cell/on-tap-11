@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7f1d1d" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <title>🛡️ Trang Giám Sát Admin — Ôn Tập Lớp 11</title>
+  <script src="./tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --ink: #450a0a;
+      --gold: #facc15;
+      --red: #dc2626;
+    }
+    body {
+      font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #991b1b 0%, #450a0a 65%, #1e1b4b 100%);
+      min-height: 100vh;
+      color: #0f172a;
+    }
+    .comic-card {
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 6px 0 var(--ink);
+    }
+    .comic-card-sm {
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+    .comic-btn {
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+    .comic-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ink); }
+    .comic-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+    .comic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-weight: 900;
+    }
+    .seg-btn {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 12px;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .seg-btn.active {
+      background: #dc2626;
+      color: #fef08a;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #22c55e;
+      animation: pulseDot 1.5s infinite;
+    }
+  </style>
+</head>
+<body class="px-3 sm:px-5 py-4 sm:py-6">
+  <div class="max-w-5xl mx-auto space-y-4">
+    <!-- HEADER -->
+    <header class="comic-card p-4 sm:p-5 bg-gradient-to-r from-[#7f1d1d] via-[#991b1b] to-[#1e293b] text-white flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#fde047] border-[3px] border-[#450a0a] shadow-[0_4px_0_#450a0a] flex items-center justify-center text-3xl shrink-0">
+          🛡️
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#dc2626] text-[#fef08a] border border-[#facc15]">TRANG GIÁM SÁT RIÊNG • ADMIN.HTML</span>
+            <span id="live-status-pill" class="hidden text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#14532d] text-[#bbf7d0] border border-[#22c55e] inline-flex items-center gap-1">
+              <span class="live-dot"></span> REAL-TIME LIVE
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-black text-[#fef08a] leading-tight mt-0.5">
+            Trung Tâm Giám Sát — Ôn Tập Lớp 11
+          </h1>
+          <p class="text-xs font-bold text-[#fde68a]/90">
+            Theo dõi trực tiếp ai đã vào chơi, lượt truy cập từ trước đến giờ &amp; thống kê 7 ngày gần nhất.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="./index.html" class="comic-btn bg-[#fef08a] hover:bg-[#fde047] text-[#7f1d1d] px-3.5 py-2 text-xs inline-flex items-center gap-1 no-underline">
+          <span>🏠</span><span>Về App Ôn Tập</span>
+        </a>
+        <button id="btn-export-csv" type="button" class="hidden comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-3.5 py-2 text-xs">
+          📥 Xuất CSV
+        </button>
+        <button id="btn-signout" type="button" class="hidden comic-btn bg-[#fee2e2] hover:bg-[#fecaca] text-[#991b1b] px-3.5 py-2 text-xs">
+          🚪 Đăng xuất
+        </button>
+      </div>
+    </header>
+
+    <!-- LOADING STATE -->
+    <section id="view-loading" class="comic-card p-8 bg-[#fffdf5] text-center space-y-2">
+      <div class="text-3xl">⏳</div>
+      <div class="font-black text-base text-[#7f1d1d]">Đang kết nối hệ thống Firebase &amp; kiểm tra quyền Admin...</div>
+    </section>
+
+    <!-- LOGIN GATE -->
+    <section id="view-login" class="hidden comic-card p-6 sm:p-8 bg-[#fffdf5] text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-[#1e293b] border-[3px] border-[#450a0a] shadow-[0_4px_0_#450a0a] flex items-center justify-center text-3xl">
+        🔐
+      </div>
+      <div class="max-w-lg mx-auto space-y-1.5">
+        <h2 class="text-xl font-black text-[#0f172a]">Đăng Nhập Tài Khoản Admin</h2>
+        <p class="text-xs sm:text-sm font-bold text-[#475569] leading-relaxed">
+          Chỉ tài khoản quản trị duy nhất
+          <code class="px-1.5 py-0.5 rounded bg-[#fef08a] text-[#7f1d1d] border border-[#450a0a]">khangbuitan24@gmail.com</code>
+          mới được phép mở bảng giám sát dữ liệu từ Cloud Firestore (<code>ontap11-db</code>).
+        </p>
+      </div>
+      <button id="btn-google-login" type="button" class="comic-btn bg-gradient-to-r from-[#dc2626] to-[#b91c1c] hover:from-[#b91c1c] hover:to-[#991b1b] text-[#fef08a] px-6 py-3 text-sm sm:text-base inline-flex items-center gap-2" style="box-shadow: inset 0 0 0 2px #facc15, 0 5px 0 #450a0a;">
+        <span>🔐</span><span>Đăng Nhập Google Admin</span>
+      </button>
+      <div id="login-error-box" class="hidden max-w-lg mx-auto bg-[#fef2f2] border-2 border-[#dc2626] rounded-xl p-3 text-xs font-bold text-[#991b1b] space-y-2">
+        <div id="login-error-msg"></div>
+        <a id="open-ext-link" href="./admin.html" target="_blank" rel="noopener noreferrer" class="hidden inline-block comic-btn bg-[#fef08a] text-[#7f1d1d] px-3 py-1.5 text-xs no-underline">
+          🌐 Mở bằng trình duyệt ngoài để đăng nhập
+        </a>
+      </div>
+    </section>
+
+    <!-- ACCESS DENIED -->
+    <section id="view-denied" class="hidden comic-card p-6 sm:p-8 bg-[#fef2f2] text-center space-y-4">
+      <div class="text-4xl">⛔</div>
+      <div class="max-w-lg mx-auto space-y-1">
+        <h2 class="text-xl font-black text-[#991b1b]">Không Có Quyền Truy Cập Trang Giám Sát</h2>
+        <p class="text-xs sm:text-sm font-bold text-[#7f1d1d]">
+          Tài khoản <strong id="denied-email"></strong> không phải Admin. Vui lòng đăng xuất và đăng nhập bằng <code class="px-1.5 py-0.5 rounded bg-white border border-[#991b1b]">khangbuitan24@gmail.com</code>.
+        </p>
+      </div>
+      <button id="btn-switch-admin" type="button" class="comic-btn bg-[#1e293b] hover:bg-[#0f172a] text-[#fde047] px-5 py-2.5 text-sm">
+        🔄 Đổi sang tài khoản Admin
+      </button>
+    </section>
+
+    <!-- MAIN ADMIN DASHBOARD -->
+    <main id="view-dashboard" class="hidden space-y-4">
+      <!-- Admin Info Strip -->
+      <section class="comic-card-sm p-3.5 bg-[#fffdf5] flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="comic-pill bg-[#dcfce7] text-[#14532d] px-2.5 py-0.5">✅ Admin: <span id="admin-email-label">khangbuitan24@gmail.com</span></span>
+          <span class="comic-pill bg-[#e0f2fe] text-[#0c4a6e] px-2.5 py-0.5">🗄️ tera-day-nf6vf / ontap11-db</span>
+          <span class="text-[#64748b]" id="last-sync-label">Cập nhật: vừa xong</span>
+        </div>
+        <a href="https://console.firebase.google.com/project/tera-day-nf6vf/firestore/databases/ontap11-db/data?utm_source=antigravity" target="_blank" rel="noopener noreferrer" class="comic-btn bg-[#0284c7] hover:bg-[#0369a1] text-[#fef08a] px-3 py-1 text-xs no-underline">
+          🔗 Firebase Console
+        </a>
+      </section>
+
+      <!-- 4 KPI CARDS -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="comic-card-sm p-3.5 bg-[#bae6fd] text-center space-y-0.5">
+          <div class="text-[11px] font-black text-[#0c4a6e]">👁️ TỔNG LƯỢT TRUY CẬP</div>
+          <div id="kpi-visits" class="text-3xl font-black text-[#0c4a6e]">0</div>
+          <div id="kpi-visits-sub" class="text-[11px] font-bold text-[#1e3a8a]">Từ trước đến giờ (Cloud)</div>
+        </div>
+        <div class="comic-card-sm p-3.5 bg-[#fde047] text-center space-y-0.5">
+          <div class="text-[11px] font-black text-[#78350f]">📅 TRUY CẬP HÔM NAY</div>
+          <div id="kpi-today" class="text-3xl font-black text-[#7f1d1d]">0</div>
+          <div class="text-[11px] font-bold text-[#78350f]">Giờ Việt Nam (UTC+7)</div>
+        </div>
+        <div class="comic-card-sm p-3.5 bg-[#bbf7d0] text-center space-y-0.5">
+          <div class="text-[11px] font-black text-[#14532d]">👥 NGƯỜI ĐÃ VÀO CHƠI</div>
+          <div id="kpi-players" class="text-3xl font-black text-[#14532d]">0</div>
+          <div class="text-[11px] font-bold text-[#166534]">Tài khoản đồng bộ Cloud</div>
+        </div>
+        <div class="comic-card-sm p-3.5 bg-[#fbcfe8] text-center space-y-0.5">
+          <div class="text-[11px] font-black text-[#831843]">🎮 TỔNG LƯỢT LÀM BÀI</div>
+          <div id="kpi-runs" class="text-3xl font-black text-[#831843]">0</div>
+          <div class="text-[11px] font-bold text-[#9d174d]">Ván chơi + Tự luận Anh</div>
+        </div>
+      </section>
+
+      <!-- 7-DAY TRAFFIC CHART + SUBJECT/DEVICE BREAKDOWN -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="comic-card-sm p-4 bg-[#fffdf5] lg:col-span-2 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-black text-sm text-[#7f1d1d]">📊 Biểu Đồ Lượt Truy Cập 7 Ngày Gần Nhất</h3>
+            <span class="text-[11px] font-bold text-[#64748b]" id="chart-7d-total">0 lượt / 7 ngày</span>
+          </div>
+          <div id="chart-7d-bars" class="grid grid-cols-7 gap-2 items-end h-36 pt-4 px-1"></div>
+        </div>
+
+        <div class="comic-card-sm p-4 bg-[#fffdf5] space-y-3">
+          <h3 class="font-black text-sm text-[#7f1d1d]">📌 Phân Bố Môn &amp; Thiết Bị</h3>
+          <div id="breakdown-bars" class="space-y-2 text-xs font-bold"></div>
+        </div>
+      </section>
+
+      <!-- TABS PANEL -->
+      <section class="comic-card p-4 bg-[#fffdf5] space-y-3.5">
+        <div class="flex flex-wrap gap-2" id="tabs-row">
+          <button type="button" class="seg-btn active" data-tab="players">👥 Ai Đã Vào Chơi (<span id="tab-pcount">0</span>)</button>
+          <button type="button" class="seg-btn" data-tab="visits">🕒 Nhật Ký Truy Cập Từ Trước Đến Giờ (<span id="tab-vcount">0</span>)</button>
+          <button type="button" class="seg-btn" data-tab="local">💻 Khách Cục Bộ Trên Máy Này</button>
+        </div>
+
+        <!-- TAB 1: PLAYERS -->
+        <div id="panel-players" class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="player-search" type="text" placeholder="🔍 Tìm người chơi theo tên hoặc lớp..." class="flex-1 px-3.5 py-2 rounded-xl bg-white font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#38bdf8]" style="border: 2px solid #450a0a;" />
+            <select id="player-sort" class="px-3 py-2 rounded-xl bg-white font-black text-xs sm:text-sm cursor-pointer" style="border: 2px solid #450a0a;">
+              <option value="recent">🕒 Hoạt động gần nhất</option>
+              <option value="score">🏆 Điểm cao nhất</option>
+              <option value="runs">🎮 Nhiều lượt chơi nhất</option>
+              <option value="eng">🇬🇧 Tự luận Anh nhiều nhất</option>
+            </select>
+          </div>
+          <div id="players-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 2: VISITS -->
+        <div id="panel-visits" class="hidden space-y-3">
+          <div class="flex flex-wrap gap-1.5" id="visit-filter-row">
+            <button type="button" class="seg-btn active" data-vf="all">🌈 Tất cả</button>
+            <button type="button" class="seg-btn" data-vf="today">📅 Hôm nay</button>
+            <button type="button" class="seg-btn" data-vf="visit">👁️ Mở app</button>
+            <button type="button" class="seg-btn" data-vf="join">🧧 Ghi danh</button>
+            <button type="button" class="seg-btn" data-vf="play">🎮 Hoàn thành ván chơi</button>
+            <button type="button" class="seg-btn" data-vf="english">🇬🇧 Làm tự luận Anh</button>
+          </div>
+          <div id="visits-list" class="space-y-2"></div>
+        </div>
+
+        <!-- TAB 3: LOCAL DEVICE -->
+        <div id="panel-local" class="hidden space-y-2.5">
+          <div class="comic-card-sm p-3 bg-[#fef9c3] text-xs font-bold text-[#450a0a]">
+            💻 Tổng lượt mở app cục bộ trên trình duyệt này: <strong id="local-visit-cnt">0</strong> lượt. (Dành cho khách chưa bấm Đăng nhập Google.)
+          </div>
+          <div id="local-players-list" class="space-y-2"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./firebase_admin_client.js"></script>
+  <script>
+    const ui = {
+      tab: 'players',
+      search: '',
+      sort: 'recent',
+      visitFilter: 'all'
+    };
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtVN(ms) {
+      if (!ms) return '—';
+      try {
+        return new Intl.DateTimeFormat('vi-VN', {
+          timeZone: 'Asia/Ho_Chi_Minh',
+          hour: '2-digit', minute: '2-digit',
+          day: '2-digit', month: '2-digit', year: 'numeric'
+        }).format(new Date(ms));
+      } catch (_) {
+        return new Date(ms).toLocaleString();
+      }
+    }
+
+    function dayKeyVN(ms) {
+      const fmt = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      return fmt.format(new Date(ms));
+    }
+
+    function subLabel(s) {
+      if (s === 'chem') return '🧪 Hóa 11';
+      if (s === 'eng') return '🇬🇧 Anh 11';
+      return '🌍 Địa 11';
+    }
+
+    function actBadge(act, score) {
+      if (act === 'play') return { t: `🎮 Hoàn thành ván (+${Number(score || 0).toLocaleString('vi-VN')}đ)`, bg: '#bbf7d0', fg: '#14532d' };
+      if (act === 'english') return { t: '🇬🇧 Tự luận Anh 11', bg: '#bae6fd', fg: '#0c4a6e' };
+      if (act === 'join') return { t: '🧧 Ghi danh mới', bg: '#fef08a', fg: '#7f1d1d' };
+      return { t: '👁️ Mở trang web', bg: '#e2e8f0', fg: '#334155' };
+    }
+
+    function readLocalStats() {
+      let localVisits = 0;
+      let localPlayers = [];
+      try {
+        localVisits = parseInt(localStorage.getItem('ontap11_local_visits_total_v1') || '0', 10) || 0;
+        const raw = localStorage.getItem('ontap11_dual_subject_quiz_v3');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          localPlayers = Object.values(parsed.players || {});
+        }
+      } catch (_) {}
+      return { localVisits, localPlayers };
+    }
+
+    function renderCharts(visits, players) {
+      // 7-day bar chart
+      const days = [];
+      const now = Date.now();
+      for (let i = 6; i >= 0; i--) {
+        const dMs = now - i * 86400000;
+        const key = dayKeyVN(dMs);
+        const label = key.slice(8, 10) + '/' + key.slice(5, 7);
+        days.push({ key, label, count: 0 });
+      }
+      const map = Object.fromEntries(days.map(d => [d.key, d]));
+      visits.forEach(v => {
+        if (!v.createdMs) return;
+        const k = dayKeyVN(v.createdMs);
+        if (map[k]) map[k].count += 1;
+      });
+      const maxC = Math.max(1, ...days.map(d => d.count));
+      const sum7 = days.reduce((s, d) => s + d.count, 0);
+      document.getElementById('chart-7d-total').textContent = `${sum7.toLocaleString('vi-VN')} lượt / 7 ngày`;
+      document.getElementById('chart-7d-bars').innerHTML = days.map(d => {
+        const h = Math.max(8, Math.round((d.count / maxC) * 92));
+        return `
+          <div class="flex flex-col items-center justify-end gap-1 h-full">
+            <span class="text-[11px] font-black text-[#7f1d1d]">${d.count}</span>
+            <div class="w-full rounded-t-xl border-2 border-[#450a0a]" style="height:${h}px;background:linear-gradient(180deg,#facc15 0%,#dc2626 100%);"></div>
+            <span class="text-[10.5px] font-extrabold text-[#475569]">${d.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Breakdown by subject & device
+      const totalV = Math.max(1, visits.length);
+      const cGeo = visits.filter(v => v.subject === 'geo').length;
+      const cChem = visits.filter(v => v.subject === 'chem').length;
+      const cEng = visits.filter(v => v.subject === 'eng').length;
+      const cMob = visits.filter(v => v.device === 'mobile').length;
+      const cPc = visits.length - cMob;
+
+      const bar = (label, cnt, color) => {
+        const pct = Math.round((cnt / totalV) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between"><span>${label}</span><span>${cnt} (${pct}%)</span></div>
+            <div class="w-full h-2.5 bg-[#f1f5f9] rounded-full border border-[#450a0a] overflow-hidden">
+              <div class="h-full" style="width:${pct}%;background:${color};"></div>
+            </div>
+          </div>
+        `;
+      };
+      document.getElementById('breakdown-bars').innerHTML = [
+        bar('🌍 Địa Lí 11', cGeo, '#38bdf8'),
+        bar('🧪 Hóa Học 11', cChem, '#34d399'),
+        bar('🇬🇧 Tiếng Anh 11', cEng, '#fbbf24'),
+        '<div class="border-t border-dashed border-[#cbd5e1] pt-2"></div>',
+        bar('📱 Điện thoại', cMob, '#fb7185'),
+        bar('💻 Máy tính', cPc, '#818cf8')
+      ].join('');
+    }
+
+    function renderPlayers(players) {
+      const q = ui.search.trim().toLowerCase();
+      let list = players.filter(p => !q || `${p.displayName || ''} ${p.className || ''}`.toLowerCase().includes(q));
+      list = [...list].sort((a, b) => {
+        if (ui.sort === 'score') return (b.bestScore || 0) - (a.bestScore || 0);
+        if (ui.sort === 'runs') return (b.totalRuns || 0) - (a.totalRuns || 0);
+        if (ui.sort === 'eng') return (b.engDoneCount || 0) - (a.engDoneCount || 0);
+        return (b.lastSeenMs || 0) - (a.lastSeenMs || 0);
+      });
+
+      const wrap = document.getElementById('players-list');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="comic-card-sm p-5 bg-white text-center text-xs sm:text-sm font-bold text-[#64748b]">Chưa có người chơi nào trên Cloud khớp bộ lọc.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map((p, idx) => {
+        const acc = p.totalAnswered > 0 ? Math.round((p.totalCorrect / p.totalAnswered) * 100) : 0;
+        return `
+          <div class="comic-card-sm p-3 bg-white flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <div class="w-10 h-10 rounded-xl bg-[#fef08a] border-2 border-[#450a0a] flex items-center justify-center text-xl shrink-0">${esc(p.avatar || '🦊')}</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-black text-sm text-[#0f172a]">#${idx + 1} ${esc(p.displayName || 'Người chơi')}</span>
+                  ${p.className ? `<span class="text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#dc2626] text-[#fef08a] border border-[#450a0a]">${esc(p.className)}</span>` : ''}
+                  <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1]">${subLabel(p.lastSubject)}</span>
+                  <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1]">${p.device === 'mobile' ? '📱 ĐT' : '💻 PC'}</span>
+                </div>
+                <div class="text-[11px] font-bold text-[#64748b] mt-0.5">
+                  Vào lần đầu: ${fmtVN(p.firstSeenMs)} • Hoạt động gần nhất: <strong>${fmtVN(p.lastSeenMs)}</strong>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-black">
+              <span class="comic-pill bg-[#fde047] text-[#7f1d1d] px-2.5 py-0.5">🏆 ${Number(p.bestScore || 0).toLocaleString('vi-VN')}đ</span>
+              <span class="comic-pill bg-[#bbf7d0] text-[#14532d] px-2.5 py-0.5">🎮 ${p.totalRuns || 0} ván (${acc}%)</span>
+              <span class="comic-pill bg-[#bae6fd] text-[#0c4a6e] px-2.5 py-0.5">🇬🇧 ${p.engDoneCount || 0} câu Anh</span>
+              <button type="button" class="btn-del-p comic-btn bg-[#fee2e2] hover:bg-[#fecaca] text-[#991b1b] px-2.5 py-1 text-[11px]" data-uid="${esc(p.id)}">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      wrap.querySelectorAll('.btn-del-p').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Xóa hồ sơ người chơi này khỏi Cloud Firestore?')) return;
+          await window.CloudTracker.deleteCloudPlayer(btn.dataset.uid);
+        });
+      });
+    }
+
+    function renderVisits(visits) {
+      const todayKey = dayKeyVN(Date.now());
+      const list = visits.filter(v => {
+        if (ui.visitFilter === 'all') return true;
+        if (ui.visitFilter === 'today') return v.createdMs && dayKeyVN(v.createdMs) === todayKey;
+        return v.action === ui.visitFilter;
+      });
+      const wrap = document.getElementById('visits-list');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="comic-card-sm p-5 bg-white text-center text-xs sm:text-sm font-bold text-[#64748b]">Chưa có lượt truy cập nào khớp bộ lọc.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.slice(0, 250).map(v => {
+        const b = actBadge(v.action, v.score);
+        return `
+          <div class="comic-card-sm p-2.5 sm:p-3 bg-white flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <span class="text-xl shrink-0">${esc(v.avatar || '🦊')}</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-black text-xs sm:text-sm text-[#0f172a]">${esc(v.displayName || 'Người chơi')}</span>
+                  ${v.className ? `<span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-[#fef08a] text-[#7f1d1d] border border-[#450a0a]">${esc(v.className)}</span>` : ''}
+                  <span class="text-[10.5px] font-black px-2 py-0.5 rounded-full" style="background:${b.bg};color:${b.fg};">${b.t}</span>
+                  <span class="text-[10.5px] font-bold text-[#475569]">${subLabel(v.subject)} ${v.device === 'mobile' ? '📱' : '💻'}</span>
+                </div>
+                <div class="text-[11px] font-bold text-[#64748b]">🕒 ${fmtVN(v.createdMs)}</div>
+              </div>
+            </div>
+            <button type="button" class="btn-del-v comic-btn bg-[#f1f5f9] hover:bg-[#fecaca] text-[#991b1b] px-2 py-1 text-[11px]" data-vid="${esc(v.id)}">🗑️</button>
+          </div>
+        `;
+      }).join('');
+      wrap.querySelectorAll('.btn-del-v').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Xóa dòng nhật ký truy cập này?')) return;
+          await window.CloudTracker.deleteCloudVisit(btn.dataset.vid);
+        });
+      });
+    }
+
+    function renderLocal() {
+      const { localVisits, localPlayers } = readLocalStats();
+      document.getElementById('local-visit-cnt').textContent = localVisits.toLocaleString('vi-VN');
+      const wrap = document.getElementById('local-players-list');
+      const sorted = [...localPlayers].sort((a, b) => (b.lastPlayedAt || 0) - (a.lastPlayedAt || 0));
+      if (!sorted.length) {
+        wrap.innerHTML = `<div class="comic-card-sm p-4 bg-white text-xs font-bold text-[#64748b]">Chưa có người chơi cục bộ nào trên trình duyệt này.</div>`;
+        return;
+      }
+      wrap.innerHTML = sorted.map(p => `
+        <div class="comic-card-sm p-2.5 bg-white flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <span>${esc(p.avatar || '🦊')} <strong>${esc(p.name)}</strong> ${p.className ? `(${esc(p.className)})` : ''}</span>
+          <span class="text-[#64748b]">🏆 ${Number(p.bestScore || 0).toLocaleString('vi-VN')}đ • ${p.rounds || 0} ván • ${fmtVN(p.lastPlayedAt)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAll(state) {
+      document.getElementById('view-loading').classList.add('hidden');
+      const loginV = document.getElementById('view-login');
+      const deniedV = document.getElementById('view-denied');
+      const dashV = document.getElementById('view-dashboard');
+      const livePill = document.getElementById('live-status-pill');
+      const btnCsv = document.getElementById('btn-export-csv');
+      const btnOut = document.getElementById('btn-signout');
+
+      if (!state || !state.user) {
+        loginV.classList.remove('hidden');
+        deniedV.classList.add('hidden');
+        dashV.classList.add('hidden');
+        livePill.classList.add('hidden');
+        btnCsv.classList.add('hidden');
+        btnOut.classList.add('hidden');
+        if (window.self !== window.top) {
+          const link = document.getElementById('open-ext-link');
+          link.href = window.location.href;
+          link.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (!state.isAdmin) {
+        loginV.classList.add('hidden');
+        deniedV.classList.remove('hidden');
+        dashV.classList.add('hidden');
+        livePill.classList.add('hidden');
+        btnCsv.classList.add('hidden');
+        btnOut.classList.remove('hidden');
+        document.getElementById('denied-email').textContent = state.user.email || '(không rõ email)';
+        return;
+      }
+
+      loginV.classList.add('hidden');
+      deniedV.classList.add('hidden');
+      dashV.classList.remove('hidden');
+      livePill.classList.remove('hidden');
+      btnCsv.classList.remove('hidden');
+      btnOut.classList.remove('hidden');
+
+      document.getElementById('admin-email-label').textContent = state.user.email;
+      document.getElementById('last-sync-label').textContent = `Cập nhật: ${fmtVN(Date.now())}`;
+
+      const players = state.players || [];
+      const visits = state.visits || [];
+      const todayKey = dayKeyVN(Date.now());
+      const todayCount = visits.filter(v => v.createdMs && dayKeyVN(v.createdMs) === todayKey).length;
+      const totalRuns = players.reduce((s, p) => s + (p.totalRuns || 0) + (p.engDoneCount || 0), 0);
+      const { localVisits } = readLocalStats();
+
+      document.getElementById('kpi-visits').textContent = visits.length.toLocaleString('vi-VN');
+      document.getElementById('kpi-visits-sub').textContent = `Cloud: ${visits.length} • Máy này: ${localVisits}`;
+      document.getElementById('kpi-today').textContent = todayCount.toLocaleString('vi-VN');
+      document.getElementById('kpi-players').textContent = players.length.toLocaleString('vi-VN');
+      document.getElementById('kpi-runs').textContent = totalRuns.toLocaleString('vi-VN');
+      document.getElementById('tab-pcount').textContent = String(players.length);
+      document.getElementById('tab-vcount').textContent = String(visits.length);
+
+      renderCharts(visits, players);
+
+      document.querySelectorAll('#tabs-row [data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === ui.tab));
+      document.getElementById('panel-players').classList.toggle('hidden', ui.tab !== 'players');
+      document.getElementById('panel-visits').classList.toggle('hidden', ui.tab !== 'visits');
+      document.getElementById('panel-local').classList.toggle('hidden', ui.tab !== 'local');
+
+      if (ui.tab === 'players') renderPlayers(players);
+      if (ui.tab === 'visits') renderVisits(visits);
+      if (ui.tab === 'local') renderLocal();
+    }
+
+    window.onCloudTrackerUpdate = function(state) {
+      renderAll(state);
+    };
+
+    async function doLogin() {
+      const box = document.getElementById('login-error-box');
+      const msg = document.getElementById('login-error-msg');
+      const ext = document.getElementById('open-ext-link');
+      box.classList.add('hidden');
+      try {
+        if (!window.CloudTracker) throw new Error('Firebase chưa tải xong, vui lòng tải lại trang.');
+        await window.CloudTracker.signInWithGoogle();
+      } catch (err) {
+        const m = err instanceof Error ? err.message : String(err);
+        msg.textContent = `⚠️ Không thể đăng nhập: ${m}`;
+        box.classList.remove('hidden');
+        if (/popup|unauthorized-domain|cancelled/i.test(m)) {
+          ext.href = window.location.href;
+          ext.classList.remove('hidden');
+        }
+      }
+    }
+
+    document.getElementById('btn-google-login').addEventListener('click', doLogin);
+    document.getElementById('btn-signout').addEventListener('click', async () => {
+      if (window.CloudTracker) await window.CloudTracker.signOutGoogle();
+    });
+    document.getElementById('btn-switch-admin').addEventListener('click', async () => {
+      if (window.CloudTracker) await window.CloudTracker.signOutGoogle();
+      await doLogin();
+    });
+
+    document.querySelectorAll('#tabs-row [data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.tab = btn.dataset.tab;
+        if (window.CloudTracker) renderAll(window.CloudTracker.getState());
+      });
+    });
+    document.getElementById('player-search').addEventListener('input', (e) => {
+      ui.search = e.target.value || '';
+      if (window.CloudTracker) renderAll(window.CloudTracker.getState());
+    });
+    document.getElementById('player-sort').addEventListener('change', (e) => {
+      ui.sort = e.target.value;
+      if (window.CloudTracker) renderAll(window.CloudTracker.getState());
+    });
+    document.querySelectorAll('#visit-filter-row [data-vf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.visitFilter = btn.dataset.vf;
+        document.querySelectorAll('#visit-filter-row [data-vf]').forEach(b => b.classList.toggle('active', b === btn));
+        if (window.CloudTracker) renderAll(window.CloudTracker.getState());
+      });
+    });
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      if (!window.CloudTracker) return;
+      const st = window.CloudTracker.getState();
+      if (!st.isAdmin) return;
+      const c = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = [['LOAI', 'TEN', 'LOP', 'HANH_DONG', 'MON', 'DIEM', 'TONG_VAN', 'TU_LUAN_ANH', 'THIET_BI', 'THOI_GIAN']];
+      (st.players || []).forEach(p => rows.push(['NGUOI_CHOI', p.displayName, p.className, 'profile', p.lastSubject, p.bestScore, p.totalRuns, p.engDoneCount, p.device, fmtVN(p.lastSeenMs)]));
+      (st.visits || []).forEach(v => rows.push(['LUOT_TRUY_CAP', v.displayName, v.className, v.action, v.subject, v.score, '', '', v.device, fmtVN(v.createdMs)]));
+      const blob = new Blob(['\uFEFF' + rows.map(r => r.map(c).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ontap11-giam-sat-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

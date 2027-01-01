@@ -3728,6 +3728,9 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
+            <a href="./admin.html" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-3 py-1.5 text-xs no-underline">
+              ↗️ Mở trang giám sát riêng (admin.html)
+            </a>
             <button id="btn-admin-back" type="button" class="comic-btn bg-[#fef08a] hover:bg-[#fde047] text-[#7f1d1d] px-3.5 py-1.5 text-xs">
               ← Trang chủ
             </button>
@@ -3900,6 +3903,16 @@
           <button type="button" class="mavatar-opt flex-1 py-1.5 rounded-xl border-2 border-[#450a0a] bg-white text-xl cursor-pointer" data-avatar="🐰">🐰</button>
           <button type="button" class="mavatar-opt flex-1 py-1.5 rounded-xl border-2 border-[#450a0a] bg-white text-xl cursor-pointer" data-avatar="🧧">🧧</button>
           <button type="button" class="mavatar-opt flex-1 py-1.5 rounded-xl border-2 border-[#450a0a] bg-white text-xl cursor-pointer" data-avatar="🐼">🐼</button>
+        </div>
+
+        <button id="btn-modal-google-signin" type="button" class="comic-btn w-full bg-gradient-to-r from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] hover:to-[#075985] text-[#fef08a] py-2.5 px-4 text-sm flex items-center justify-center gap-2" style="box-shadow: inset 0 0 0 1.5px #facc15, 0 4px 0 #450a0a;">
+          <span>🔐</span><span>Đăng nhập nhanh bằng Google (Lưu Cloud &amp; Bảng Vàng)</span>
+        </button>
+
+        <div class="flex items-center gap-2 text-[11px] font-black text-[#78350f]">
+          <span class="flex-1 border-t border-dashed border-[#d97706]"></span>
+          <span>HOẶC GHI TÊN CHƠI OFFLINE</span>
+          <span class="flex-1 border-t border-dashed border-[#d97706]"></span>
         </div>
 
         <div class="space-y-2">
@@ -10863,6 +10876,25 @@ function renderGeoMascotSVG(mood = 'idle') {
     });
     document.getElementById('btn-admin-google-signin').addEventListener('click', () => triggerGoogleSignInUI(true));
     document.getElementById('btn-google-player-signin').addEventListener('click', () => triggerGoogleSignInUI(false));
+    const btnModalGoogle = document.getElementById('btn-modal-google-signin');
+    if (btnModalGoogle) {
+      btnModalGoogle.addEventListener('click', async () => {
+        try {
+          if (!window.CloudTracker) throw new Error('Firebase chưa tải xong.');
+          const user = await window.CloudTracker.signInWithGoogle();
+          if (user) {
+            const cls = (document.getElementById('modal-input-class')?.value || '').trim();
+            registerPlayer(user.displayName || 'Người chơi', cls, selectedModalAvatar || '🦊', true);
+            const pending = pendingStartCustomIds;
+            closeNameModal();
+            startNewGame(pending);
+          }
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          alert(`⚠️ Đăng nhập Google chưa thành công: ${msg}`);
+        }
+      });
+    }
 
     const handleSignOutClick = async () => {
       SoundFX.pop();
