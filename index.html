@@ -11,9 +11,9 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
   <title>Ôn Tập Lớp 11 — Tết Nguyên Đán • Địa Lí &amp; Hóa Học (HK1 &amp; HK2)</title>
   <meta name="description" content="Trò chơi trắc nghiệm Địa lí &amp; Hóa học lớp 11 chủ đề Tết Nguyên Đán truyền thống đỏ vàng với hoa mai, bánh chưng, pháo Tết và bao lì xì ghi nhớ siêu tốc." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23dc2626' stroke='%23450a0a' stroke-width='4'/%3E%3Ccircle cx='32' cy='21' r='8' fill='%23fde047'/%3E%3Ccircle cx='43' cy='29' r='8' fill='%23fde047'/%3E%3Ccircle cx='39' cy='42' r='8' fill='%23fde047'/%3E%3Ccircle cx='25' cy='42' r='8' fill='%23fde047'/%3E%3Ccircle cx='21' cy='29' r='8' fill='%23fde047'/%3E%3Ccircle cx='32' cy='33' r='6' fill='%23b91c1c'/%3E%3C/svg%3E" />
   <script src="./tailwindcss.min.js"></script>
   <script src="./geo_hk2_data.js"></script>
   <script src="./chem_hk1_extra.js"></script>
@@ -745,10 +745,15 @@
     }
 
     body[data-device="mobile"] #top-header .logo-icon {
-      width: 34px;
-      height: 34px;
-      font-size: 17px;
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
+    }
+
+    body[data-device="mobile"] #header-subject-badge {
+      width: 17px;
+      height: 17px;
+      font-size: 10px;
     }
 
     body[data-device="mobile"] #top-header .logo-sub {
@@ -2158,9 +2163,10 @@
   <div id="app-shell" class="relative z-10 max-w-4xl mx-auto px-3 sm:px-5 pt-3 pb-10">
     <!-- Top Tết Lacquer Navigation Bar -->
     <header id="top-header" class="comic-card-sm px-3 sm:px-5 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-2">
-      <button id="btn-logo-home" type="button" class="flex items-center gap-2 text-left cursor-pointer bg-transparent border-0 p-0 min-w-[175px]">
-        <div id="header-logo-icon" class="logo-icon w-10 h-10 rounded-2xl bg-[#fde047] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-xl shrink-0">
-          🌍
+      <button id="btn-logo-home" type="button" class="flex items-center gap-2.5 text-left cursor-pointer bg-transparent border-0 p-0 min-w-[175px]">
+        <div id="header-logo-icon" class="logo-icon relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#7f1d1d] border-2 border-[#facc15] shadow-[0_0_0_2px_#450a0a,0_3px_0_#450a0a] flex items-center justify-center shrink-0">
+          <img src="./icon-192.png" alt="Logo Ôn Tập Lớp 11 Tết Nguyên Đán" class="w-full h-full object-cover rounded-[13px]" />
+          <span id="header-subject-badge" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-[#fef08a] border-[1.8px] border-[#450a0a] shadow-[0_1.5px_0_#450a0a] flex items-center justify-center text-[11px] leading-none">🌍</span>
         </div>
         <div class="min-w-0">
           <div id="header-logo-title" class="logo-title font-black text-base sm:text-lg leading-tight tracking-tight text-[#fef08a] truncate">
@@ -3228,11 +3234,13 @@
     <div id="modal-install-app" class="hidden fixed inset-0 flex items-center justify-center p-4" style="background: rgba(69, 10, 10, 0.62); backdrop-filter: blur(3px); z-index: 75;">
       <div class="comic-card w-full max-w-md p-5 bg-[#fffbeb] space-y-3.5" style="animation: slideUpPop 0.25s cubic-bezier(0.34,1.56,0.64,1);">
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <div class="w-11 h-11 rounded-2xl bg-[#fde047] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0">📲</div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#7f1d1d] border-2 border-[#facc15] shadow-[0_0_0_2px_#450a0a,0_3px_0_#450a0a] overflow-hidden shrink-0">
+              <img src="./icon-192.png" alt="Icon App Ôn Tập Lớp 11" class="w-full h-full object-cover" />
+            </div>
             <div>
               <h3 class="font-black text-base sm:text-lg leading-tight text-[#7f1d1d]">Cài Làm App (Dùng Offline!)</h3>
-              <p class="text-xs font-bold text-[#7f1d1d]/80">Mở toàn màn hình có icon riêng trên ĐT &amp; PC</p>
+              <p class="text-xs font-bold text-[#7f1d1d]/80">Mở toàn màn hình có icon Tết riêng trên ĐT &amp; PC</p>
             </div>
           </div>
           <button id="btn-close-install-modal" type="button" class="comic-btn bg-[#fef3c7] text-[#7f1d1d] px-2.5 py-1 text-xs">✕</button>
@@ -5829,10 +5837,12 @@ function renderGeoMascotSVG(mood = 'idle') {
       document.body.dataset.subject = config.subject;
       const metaTheme = document.getElementById('meta-theme-color'); if (metaTheme) metaTheme.setAttribute('content', '#b91c1c');
 
-      // Header logo & quick toggle
-      const logoIcon = document.getElementById('header-logo-icon');
-      logoIcon.textContent = sm.icon;
-      logoIcon.style.background = sm.iconBg;
+      // Header logo subject corner badge & quick toggle
+      const subBadge = document.getElementById('header-subject-badge');
+      if (subBadge) {
+        subBadge.textContent = sm.icon;
+        subBadge.style.background = sm.iconBg;
+      }
       document.getElementById('header-logo-title').innerHTML = `${sm.name.toUpperCase()} <span class="text-[#fde047]">• ${sem.short}</span>`;
 
       const otherSub = config.subject === 'geo' ? SUBJECT_META.chem : SUBJECT_META.geo;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ontap11-pwa-v5';
+const CACHE_NAME = 'ontap11-pwa-v6';
 const ASSETS = [
   './',
   './index.html',
