@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ontap11-pwa-v10';
+const CACHE_NAME = 'ontap11-pwa-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const ASSETS = [
   './chem_hk1_extra.js',
   './chem_handbook_data.js',
   './eng_grammar_data.js',
+  './firebase-applet-config.json',
+  './firebase_admin_client.js',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png'

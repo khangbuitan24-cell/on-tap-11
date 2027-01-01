@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "Player": {
+      "title": "Player",
+      "description": "PII-free player profile and quiz/study stats for a signed-in student or admin in On Tap 11.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player (matches document ID).",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown in the Admin dashboard.",
+          "maxLength": 60
+        },
+        "className": {
+          "type": "string",
+          "description": "Optional class label such as 11A1.",
+          "maxLength": 20
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Selected emoji avatar.",
+          "maxLength": 16
+        },
+        "bestScore": {
+          "type": "number",
+          "description": "Highest quiz score achieved."
+        },
+        "totalRuns": {
+          "type": "number",
+          "description": "Total completed quiz rounds."
+        },
+        "totalCorrect": {
+          "type": "number",
+          "description": "Cumulative correct answers."
+        },
+        "totalAnswered": {
+          "type": "number",
+          "description": "Cumulative answered questions."
+        },
+        "engDoneCount": {
+          "type": "number",
+          "description": "Completed Grade 11 English written exercises count."
+        },
+        "lastSubject": {
+          "type": "string",
+          "description": "Last active subject: geo, chem, or eng.",
+          "maxLength": 16
+        },
+        "device": {
+          "type": "string",
+          "description": "Device category: mobile or desktop.",
+          "maxLength": 16
+        },
+        "firstSeenAt": {
+          "type": "string",
+          "description": "Firestore server timestamp when the player first joined."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "description": "Firestore server timestamp of most recent activity."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "className",
+        "avatar",
+        "bestScore",
+        "totalRuns",
+        "totalCorrect",
+        "totalAnswered",
+        "engDoneCount",
+        "lastSubject",
+        "device",
+        "firstSeenAt",
+        "lastSeenAt"
+      ]
+    },
+    "VisitEvent": {
+      "title": "VisitEvent",
+      "description": "Immutable visit and session activity record logged when a signed-in user opens the app or completes a round.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the visitor.",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Visitor display name.",
+          "maxLength": 60
+        },
+        "className": {
+          "type": "string",
+          "description": "Optional class label.",
+          "maxLength": 20
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Selected emoji avatar.",
+          "maxLength": 16
+        },
+        "action": {
+          "type": "string",
+          "description": "Event type: visit, join, play, or english.",
+          "maxLength": 24
+        },
+        "subject": {
+          "type": "string",
+          "description": "Active subject: geo, chem, or eng.",
+          "maxLength": 16
+        },
+        "score": {
+          "type": "number",
+          "description": "Optional score for play events (0 for plain visits)."
+        },
+        "device": {
+          "type": "string",
+          "description": "Device category: mobile or desktop.",
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Firestore server timestamp when the visit occurred."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "className",
+        "avatar",
+        "action",
+        "subject",
+        "score",
+        "device",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": "Player",
+      "description": "One PII-free player profile document per Firebase Auth user, readable by owner or admin, listable/deletable by admin only."
+    },
+    "/visits/{visitId}": {
+      "schema": "VisitEvent",
+      "description": "Immutable visit and play-session log entries, creatable by authenticated users for their own uid, readable/deletable by admin only."
+    }
+  }
+}
