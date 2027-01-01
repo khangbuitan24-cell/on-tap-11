@@ -12,12 +12,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <title>Ôn Tập Lớp 11 — Tết Nguyên Đán • Địa Lí &amp; Hóa Học (HK1 &amp; HK2)</title>
-  <meta name="description" content="Trò chơi trắc nghiệm Địa lí &amp; Hóa học lớp 11 chủ đề Tết Nguyên Đán truyền thống đỏ vàng với hoa mai, bánh chưng, pháo Tết và bao lì xì ghi nhớ siêu tốc." />
+  <title>Ôn Tập Lớp 11 — Tết Nguyên Đán • Địa Lí, Hóa Học &amp; Tiếng Anh (Tự Luận)</title>
+  <meta name="description" content="Ứng dụng ôn tập Địa lí 11, Hóa học 11 &amp; Tiếng Anh 11 (Tự luận 5 dạng chuyển đổi QKĐ-HTHT &amp; Gerund) chủ đề Tết Nguyên Đán truyền thống đỏ vàng — chạy mượt cả khi Offline." />
   <script src="./tailwindcss.min.js"></script>
   <script src="./geo_hk2_data.js"></script>
   <script src="./chem_hk1_extra.js"></script>
   <script src="./chem_handbook_data.js"></script>
+  <script src="./eng_grammar_data.js"></script>
   <style>
     :root {
       --ink: #450a0a;
@@ -2320,7 +2321,7 @@
           <div id="header-logo-title" class="logo-title font-black text-base sm:text-lg leading-tight tracking-tight text-[#fef08a] truncate">
             ĐỊA LÍ 11 <span class="text-[#fde047]">• HK1</span>
           </div>
-          <div id="header-logo-sub" class="logo-sub text-xs font-bold text-[#fde68a] truncate">🌼 Tết Nguyên Đán — Địa lí &amp; Hóa học 11</div>
+          <div id="header-logo-sub" class="logo-sub text-xs font-bold text-[#fde68a] truncate">🌼 Tết Nguyên Đán — Địa lí, Hóa học &amp; Tiếng Anh 11</div>
         </div>
       </button>
 
@@ -2340,6 +2341,10 @@
         <button id="btn-device-mode" type="button" class="comic-btn bg-[#fffbeb] hover:bg-[#fef3c7] text-[#7f1d1d] px-2.5 py-1.5 text-xs flex items-center gap-1" title="Tự động theo thiết bị — Bấm để đổi giao diện Điện thoại / Máy tính">
           <span id="device-mode-icon">💻</span>
           <span id="device-mode-label">PC</span>
+        </button>
+        <button id="btn-nav-english" type="button" class="comic-btn bg-[#bae6fd] hover:bg-[#7dd3fc] text-[#0c4a6e] px-2.5 py-1.5 text-xs flex items-center gap-1" title="Mở Bài Tập Tự Luận Tiếng Anh 11: 5 Dạng Chuyển Đổi QKĐ ↔ HTHT & Gerund">
+          <span>🇬🇧</span>
+          <span class="hidden sm:inline">Anh 11</span>
         </button>
         <button id="btn-nav-periodic" type="button" class="comic-btn bg-[#fef08a] hover:bg-[#fde047] text-[#7f1d1d] px-2.5 py-1.5 text-xs flex items-center gap-1" title="Mở Bảng Tuần Hoàn 118 Nguyên Tố & Máy tính phân tử khối M">
           <span>⚛️</span>
@@ -2515,6 +2520,43 @@
                 </div>
               </div>
               <span class="font-black text-base text-[#991b1b] shrink-0">➔</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick-Launch Strip: Tiếng Anh 11 Tự Luận (5 Dạng Chuyển Đổi QKĐ ↔ HTHT & Gerund) -->
+        <div class="pt-2 border-t-2 border-dashed border-[#38bdf8] space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] sm:text-xs font-black text-[#0c4a6e] flex items-center gap-1">
+              <span>🇬🇧</span> Bài Tập Tự Luận Tiếng Anh 11 — 5 Dạng Chuyển Đổi QKĐ ↔ HTHT &amp; Gerund
+            </span>
+            <span class="text-[10.5px] font-black px-2 py-0.5 rounded-full bg-[#0284c7] text-[#fef08a] border border-[#450a0a]">MỚI THÊM • 60 CÂU TỰ LUẬN</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="btn-open-eng-transform" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#e0f2fe] via-[#bae6fd] to-[#fef08a] flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl bg-[#0284c7] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0">✍️</div>
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-sm text-[#0c4a6e] leading-tight">5 Dạng Chuyển Đổi QKĐ ↔ HTHT</div>
+                <div class="text-[11px] font-bold text-[#1e3a8a] mt-0.5 leading-snug">Ago/For-Since • Last time • When/How long • First time • Started/Began</div>
+                <div class="mt-1 inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-[#fffbeb] border border-[#450a0a] text-[#0c4a6e]">
+                  <span>✅ Hoàn thành:</span>
+                  <span id="hub-eng-transform-progress">0/30</span>
+                </div>
+              </div>
+              <span class="font-black text-base text-[#0c4a6e] shrink-0">➔</span>
+            </button>
+
+            <button id="btn-open-eng-gerund" type="button" class="chem-hub-btn p-3 bg-gradient-to-r from-[#dcfce7] via-[#bbf7d0] to-[#fef08a] flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl bg-[#16a34a] border-2 border-[#450a0a] shadow-[0_3px_0_#450a0a] flex items-center justify-center text-2xl shrink-0">📝</div>
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-sm text-[#14532d] leading-tight">Tự Luận Gerund (Danh Động Từ)</div>
+                <div class="text-[11px] font-bold text-[#166534] mt-0.5 leading-snug">Chia V-ing/Perfect Gerund • Viết lại câu • Nối câu &amp; Sửa lỗi</div>
+                <div class="mt-1 inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-[#fffbeb] border border-[#450a0a] text-[#14532d]">
+                  <span>✅ Hoàn thành:</span>
+                  <span id="hub-eng-gerund-progress">0/30</span>
+                </div>
+              </div>
+              <span class="font-black text-base text-[#14532d] shrink-0">➔</span>
             </button>
           </div>
         </div>
@@ -3457,6 +3499,115 @@
           <button type="button" class="chem-sym-btn" data-formula="CuSO4.5H2O">CuSO₄·5H₂O</button>
         </div>
         <div id="pt-mm-result" class="comic-card-sm p-3.5 bg-white text-sm font-bold text-[#450a0a]"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 9: TIẾNG ANH 11 — TỰ LUẬN 5 DẠNG CHUYỂN ĐỔI QKĐ ↔ HTHT & GERUND -->
+    <section id="screen-english" class="hidden space-y-3.5 sm:space-y-4">
+      <!-- Header Banner -->
+      <div class="comic-card p-4 sm:p-5 bg-gradient-to-br from-[#e0f2fe] via-[#fffbeb] to-[#fef08a] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0284c7] border-[3px] border-[#450a0a] shadow-[0_4px_0_#450a0a] flex items-center justify-center text-3xl sm:text-4xl shrink-0">
+              🇬🇧
+            </div>
+            <div class="min-w-0">
+              <div class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#0284c7] text-[#fef08a] border border-[#450a0a] mb-0.5">
+                TIẾNG ANH 11 • TỰ LUẬN TRỌNG TÂM
+              </div>
+              <h2 class="text-lg sm:text-2xl font-black text-[#0c4a6e] leading-tight">
+                ✍️ Xưởng Tự Luận: 5 Dạng QKĐ ↔ HTHT &amp; Gerund
+              </h2>
+              <p class="text-xs sm:text-sm font-bold text-[#334155]">
+                Luyện viết lại câu chuẩn 5 dạng chuyển đổi &amp; Danh động từ (Gerund / Perfect Gerund) — tự chấm thông minh, lưu nháp tự động!
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-eng-copy-all" type="button" class="comic-btn bg-[#fef08a] hover:bg-[#fde047] text-[#7f1d1d] px-3 py-1.5 text-xs">
+              📋 Chép Đề &amp; Đáp Án
+            </button>
+            <button id="btn-eng-back" type="button" class="comic-btn bg-[#ffffff] hover:bg-[#e2e8f0] text-[#0f172a] px-3 py-1.5 text-xs">
+              ← Trang chủ
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Pills -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-black">
+          <span class="comic-pill bg-[#bae6fd] text-[#0c4a6e] px-2.5 py-0.5">🔄 5 Dạng QKĐ ↔ HTHT: <strong id="eng-stat-transform">0/30</strong></span>
+          <span class="comic-pill bg-[#bbf7d0] text-[#14532d] px-2.5 py-0.5">📝 Gerund (Danh động từ): <strong id="eng-stat-gerund">0/30</strong></span>
+          <span class="comic-pill bg-[#fde047] text-[#7f1d1d] px-2.5 py-0.5">🏆 Tổng tiến độ: <strong id="eng-stat-total">0/60</strong></span>
+        </div>
+
+        <!-- Mode Tabs -->
+        <div class="flex flex-wrap gap-2 pt-1" id="eng-tabs">
+          <button type="button" class="seg-btn active" data-engtab="transform">🔄 Tự Luận 5 Dạng Chuyển Đổi (30)</button>
+          <button type="button" class="seg-btn" data-engtab="gerund">📝 Tự Luận Gerund (30)</button>
+          <button type="button" class="seg-btn" data-engtab="theory">📖 Công Thức 5 Dạng &amp; Gerund</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: THEORY / FORMULA SHEET -->
+      <div id="eng-panel-theory" class="hidden space-y-3.5">
+        <div class="comic-card p-3.5 sm:p-5 bg-[#fffdf5] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-xl font-black text-[#7f1d1d]">📌 Phần I — 5 Dạng Chuyển Đổi Quá Khứ Đơn ↔ Hiện Tại Hoàn Thành</h3>
+              <p class="text-xs sm:text-sm font-bold text-[#475569]">Tổng hợp đầy đủ 5 dạng công thức, ví dụ chuẩn và lưu ý tránh bẫy khi viết lại câu.</p>
+            </div>
+            <button type="button" id="btn-eng-jump-transform" class="comic-btn bg-[#38bdf8] hover:bg-[#0ea5e9] text-[#0c4a6e] px-3.5 py-1.5 text-xs">
+              ✍️ Làm ngay 30 câu ➔
+            </button>
+          </div>
+          <div id="eng-theory-transform-list" class="space-y-3"></div>
+        </div>
+
+        <div class="comic-card p-3.5 sm:p-5 bg-[#fffdf5] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-xl font-black text-[#14532d]">📌 Phần II — Tổng Hợp Lý Thuyết Gerund (Danh Động Từ V-ing)</h3>
+              <p class="text-xs sm:text-sm font-bold text-[#475569]">Chức năng, động từ &amp; giới từ đi với V-ing, phân biệt V-ing vs to-V và Perfect Gerund (having + V3).</p>
+            </div>
+            <button type="button" id="btn-eng-jump-gerund" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-3.5 py-1.5 text-xs">
+              📝 Làm ngay 30 câu ➔
+            </button>
+          </div>
+          <div id="eng-theory-gerund-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2 & TAB 3: INTERACTIVE WRITTEN EXERCISE WORKSPACE -->
+      <div id="eng-panel-practice" class="space-y-3.5">
+        <!-- Toolbar: Category Filter + Bulk Actions -->
+        <div class="comic-card p-3.5 sm:p-4 bg-[#fffdf5] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="eng-practice-heading" class="font-black text-sm sm:text-base text-[#0c4a6e]">
+              🔄 5 Dạng Chuyển Đổi Quá Khứ Đơn ↔ Hiện Tại Hoàn Thành (30 câu tự luận)
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-eng-check-all" type="button" class="comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-3 py-1.5 text-xs">
+                ✅ Chấm tất cả bài đã nhập
+              </button>
+              <button id="btn-eng-toggle-answers" type="button" class="comic-btn bg-[#fde68a] hover:bg-[#fde047] text-[#7f1d1d] px-3 py-1.5 text-xs">
+                👁️ Hiện tất cả đáp án
+              </button>
+              <button id="btn-eng-reset-section" type="button" class="comic-btn bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#334155] px-3 py-1.5 text-xs">
+                🔄 Làm lại phần này
+              </button>
+            </div>
+          </div>
+
+          <div id="eng-filter-row" class="flex flex-wrap gap-1.5"></div>
+
+          <div class="text-[11.5px] font-bold text-[#475569] bg-[#fef9c3] border-2 border-[#450a0a] rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <span>💡 <strong>Mẹo nhập nhanh:</strong> Bạn có thể gõ <em>cả câu hoàn chỉnh</em> hoặc chỉ gõ <em>phần tiếp theo sau gợi ý mở đầu</em> (bấm <kbd class="px-1.5 py-0.5 bg-white border border-[#450a0a] rounded text-[10px] font-black">Enter</kbd> để chấm ngay). Dạng viết tắt như <code>haven't / have not</code> đều được chấm đúng!</span>
+            <span id="eng-visible-count" class="font-black text-[#7f1d1d] shrink-0">Hiển thị 30 câu</span>
+          </div>
+        </div>
+
+        <!-- Exercise Cards List -->
+        <div id="eng-exercise-list" class="space-y-3"></div>
       </div>
     </section>
 
@@ -5939,7 +6090,9 @@ function renderGeoMascotSVG(mood = 'idle') {
             sortSolved: new Set(parsed.sortSolved || []),
             essayDone: new Set(parsed.essayDone || []),
             essayDrafts: parsed.essayDrafts || {},
-            fcMastered: new Set(parsed.fcMastered || [])
+            fcMastered: new Set(parsed.fcMastered || []),
+            engDone: new Set(parsed.engDone || []),
+            engDrafts: parsed.engDrafts || {}
           };
         }
       } catch (_) {}
@@ -5957,7 +6110,9 @@ function renderGeoMascotSVG(mood = 'idle') {
         sortSolved: new Set(),
         essayDone: new Set(),
         essayDrafts: {},
-        fcMastered: new Set()
+        fcMastered: new Set(),
+        engDone: new Set(),
+        engDrafts: {}
       };
     }
 
@@ -5977,7 +6132,9 @@ function renderGeoMascotSVG(mood = 'idle') {
           sortSolved: Array.from(progress.sortSolved || []),
           essayDone: Array.from(progress.essayDone || []),
           essayDrafts: progress.essayDrafts || {},
-          fcMastered: Array.from(progress.fcMastered || [])
+          fcMastered: Array.from(progress.fcMastered || []),
+          engDone: Array.from(progress.engDone || []),
+          engDrafts: progress.engDrafts || {}
         }));
       } catch (_) {}
     }
@@ -6210,13 +6367,13 @@ function renderGeoMascotSVG(mood = 'idle') {
       SoundFX.powerup();
       const nextSub = config.subject === 'geo' ? 'chem' : 'geo';
       setSubject(nextSub);
-      if (['game', 'isomer', 'chem-theory'].includes(document.body.dataset.screen)) {
+      if (['game', 'isomer', 'chem-theory', 'periodic', 'english'].includes(document.body.dataset.screen)) {
         showScreen('home');
       }
     });
 
     function showScreen(name) {
-      ['home', 'game', 'result', 'notebook', 'players', 'isomer', 'chem-theory', 'periodic'].forEach(s => {
+      ['home', 'game', 'result', 'notebook', 'players', 'isomer', 'chem-theory', 'periodic', 'english'].forEach(s => {
         const el = document.getElementById(`screen-${s}`);
         if (el) el.classList.toggle('hidden', s !== name);
       });
@@ -6235,6 +6392,7 @@ function renderGeoMascotSVG(mood = 'idle') {
         stopTimer();
         refreshLobbyStats();
         if (typeof syncChemHubProgress === 'function') syncChemHubProgress();
+        if (typeof syncEngProgress === 'function') syncEngProgress();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -9257,6 +9415,587 @@ function renderGeoMascotSVG(mood = 'idle') {
     });
 
     // =========================================================================
+    // 12E. TIẾNG ANH 11 — XƯỞNG TỰ LUẬN (5 DẠNG CHUYỂN ĐỔI QKĐ ↔ HTHT & GERUND)
+    // =========================================================================
+    const engState = {
+      tab: 'transform',      // 'transform' | 'gerund' | 'theory'
+      filter: 'all',
+      showAllAnswers: false,
+      returnScreen: 'home',
+      lastCheckStatus: {}    // { [id]: 'correct' | 'wrong' }
+    };
+
+    function normalizeEngAnswer(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/\bhaven't\b/g, 'have not')
+        .replace(/\bhasn't\b/g, 'has not')
+        .replace(/\bdidn't\b/g, 'did not')
+        .replace(/\bdoesn't\b/g, 'does not')
+        .replace(/\bdon't\b/g, 'do not')
+        .replace(/\bisn't\b/g, 'is not')
+        .replace(/\baren't\b/g, 'are not')
+        .replace(/\bwasn't\b/g, 'was not')
+        .replace(/\bweren't\b/g, 'were not')
+        .replace(/\bcouldn't\b/g, 'could not')
+        .replace(/\bcan't\b/g, 'cannot')
+        .replace(/\bcan not\b/g, 'cannot')
+        .replace(/\bit's\b/g, 'it is')
+        .replace(/\bi've\b/g, 'i have')
+        .replace(/\bwe've\b/g, 'we have')
+        .replace(/\bthey've\b/g, 'they have')
+        .replace(/\byou've\b/g, 'you have')
+        .replace(/\bhe's\b/g, 'he has')
+        .replace(/\bshe's\b/g, 'she has')
+        .replace(/\bi'm\b/g, 'i am')
+        .replace(/[.,!?;:]+$/g, '')
+        .replace(/\s*,\s*/g, ', ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function isEngAnswerCorrect(ex, rawUserInput) {
+      const userNorm = normalizeEngAnswer(rawUserInput);
+      if (!userNorm) return false;
+      const accepted = (ex.acceptedAnswers && ex.acceptedAnswers.length ? ex.acceptedAnswers : [ex.answer])
+        .map(a => normalizeEngAnswer(a));
+      if (accepted.includes(userNorm)) return true;
+
+      // Also accept if user typed only the continuation after ex.starter (e.g., "received his letter..." after "I have ...")
+      if (ex.starter) {
+        const prefix = ex.starter.replace(/\.+$/, '').trim();
+        const prefixNorm = normalizeEngAnswer(prefix);
+        if (prefixNorm && !userNorm.startsWith(prefixNorm)) {
+          const combined = normalizeEngAnswer(`${prefix} ${rawUserInput}`);
+          if (accepted.includes(combined)) return true;
+        }
+      }
+      return false;
+    }
+
+    function syncEngProgress() {
+      if (typeof ENG_EXERCISES === 'undefined') return;
+      const done = progress.engDone || new Set();
+      const tList = ENG_EXERCISES.filter(x => x.section === 'transform');
+      const gList = ENG_EXERCISES.filter(x => x.section === 'gerund');
+      const tDone = tList.filter(x => done.has(x.id)).length;
+      const gDone = gList.filter(x => done.has(x.id)).length;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('hub-eng-transform-progress', `${tDone}/${tList.length}`);
+      setTxt('hub-eng-gerund-progress', `${gDone}/${gList.length}`);
+      setTxt('eng-stat-transform', `${tDone}/${tList.length}`);
+      setTxt('eng-stat-gerund', `${gDone}/${gList.length}`);
+      setTxt('eng-stat-total', `${tDone + gDone}/${ENG_EXERCISES.length}`);
+    }
+
+    function renderEngTheory() {
+      if (typeof ENG_GRAMMAR_THEORY === 'undefined') return;
+      const tWrap = document.getElementById('eng-theory-transform-list');
+      const gWrap = document.getElementById('eng-theory-gerund-list');
+      if (tWrap) {
+        tWrap.innerHTML = ENG_GRAMMAR_THEORY.transform5.map(item => `
+          <div class="comic-card-sm p-3.5 bg-white space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="comic-pill px-2.5 py-0.5 text-xs text-[#0f172a]" style="background:${item.color};">${escapeHtml(item.badge)}</span>
+              <h4 class="font-black text-sm sm:text-base text-[#0f172a]">${escapeHtml(item.title)}</h4>
+            </div>
+            <div class="space-y-1.5">
+              ${item.formulas.map(f => `
+                <div class="flex flex-wrap items-center gap-2 bg-[#fef9c3] border-2 border-[#450a0a] rounded-xl px-3 py-1.5 text-xs sm:text-sm">
+                  <span class="font-black text-[#991b1b]">${escapeHtml(f.label)}:</span>
+                  <code class="font-black text-[#0c4a6e]">${escapeHtml(f.text)}</code>
+                </div>
+              `).join('')}
+            </div>
+            <div class="space-y-1.5 bg-[#f0fdf4] border-2 border-[#16a34a] rounded-xl p-2.5 text-xs sm:text-sm font-bold text-[#14532d]">
+              ${item.examples.map(ex => `
+                <div>• ${escapeHtml(ex.from)}</div>
+                <div class="pl-3 text-[#0c4a6e]">⇒ ${escapeHtml(ex.to)}</div>
+              `).join('')}
+            </div>
+            <ul class="list-disc pl-5 space-y-1 text-xs font-bold text-[#475569]">
+              ${item.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+      }
+      if (gWrap) {
+        gWrap.innerHTML = ENG_GRAMMAR_THEORY.gerund.map(item => `
+          <div class="comic-card-sm p-3.5 bg-white space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="comic-pill px-2.5 py-0.5 text-xs text-[#0f172a]" style="background:${item.color};">${escapeHtml(item.badge)}</span>
+              <h4 class="font-black text-sm sm:text-base text-[#0f172a]">${escapeHtml(item.title)}</h4>
+            </div>
+            <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm font-bold text-[#334155]">
+              ${item.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+      }
+    }
+
+    function getEngFilteredExercises() {
+      if (typeof ENG_EXERCISES === 'undefined') return [];
+      const done = progress.engDone || new Set();
+      return ENG_EXERCISES.filter(ex => {
+        if (ex.section !== engState.tab) return false;
+        if (engState.filter === 'all') return true;
+        if (engState.filter === 'todo') return !done.has(ex.id);
+        return ex.category === engState.filter;
+      });
+    }
+
+    function renderEngFilters() {
+      if (typeof ENG_EXERCISES === 'undefined') return;
+      const done = progress.engDone || new Set();
+      const secList = ENG_EXERCISES.filter(x => x.section === engState.tab);
+      const todoCount = secList.filter(x => !done.has(x.id)).length;
+      const filters = engState.tab === 'transform'
+        ? [
+            { id: 'all', label: `Tất cả (${secList.length})` },
+            { id: 'dang1', label: `Dạng 1 (${secList.filter(x => x.category === 'dang1').length})` },
+            { id: 'dang2', label: `Dạng 2 (${secList.filter(x => x.category === 'dang2').length})` },
+            { id: 'dang3', label: `Dạng 3 (${secList.filter(x => x.category === 'dang3').length})` },
+            { id: 'dang4', label: `Dạng 4 (${secList.filter(x => x.category === 'dang4').length})` },
+            { id: 'dang5', label: `Dạng 5 (${secList.filter(x => x.category === 'dang5').length})` },
+            { id: 'todo', label: `⏳ Chưa hoàn thành (${todoCount})` }
+          ]
+        : [
+            { id: 'all', label: `Tất cả (${secList.length})` },
+            { id: 'g_form', label: `Chia động từ (${secList.filter(x => x.category === 'g_form').length})` },
+            { id: 'g_rewrite', label: `Viết lại câu (${secList.filter(x => x.category === 'g_rewrite').length})` },
+            { id: 'g_combine', label: `Nối câu & Sửa lỗi (${secList.filter(x => x.category === 'g_combine').length})` },
+            { id: 'todo', label: `⏳ Chưa hoàn thành (${todoCount})` }
+          ];
+
+      const row = document.getElementById('eng-filter-row');
+      if (!row) return;
+      row.innerHTML = filters.map(f => `
+        <button type="button" class="seg-btn ${engState.filter === f.id ? 'active' : ''}" data-engfilter="${f.id}">
+          ${escapeHtml(f.label)}
+        </button>
+      `).join('');
+      row.querySelectorAll('[data-engfilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.pop();
+          engState.filter = btn.dataset.engfilter;
+          renderEngFilters();
+          renderEngExercises();
+        });
+      });
+    }
+
+    function updateEngCardFeedback(cardEl, ex, mode) {
+      const fb = cardEl.querySelector('.eng-feedback');
+      const statusPill = cardEl.querySelector('.eng-status-pill');
+      const markBtn = cardEl.querySelector('.btn-eng-mark');
+      const isDone = progress.engDone && progress.engDone.has(ex.id);
+
+      if (statusPill) {
+        statusPill.textContent = isDone ? '✅ Đã đúng' : (mode === 'wrong' ? '❌ Cần xem lại' : '✍️ Tự luận');
+        statusPill.style.background = isDone ? '#bbf7d0' : (mode === 'wrong' ? '#fecaca' : '#f1f5f9');
+        statusPill.style.color = isDone ? '#14532d' : (mode === 'wrong' ? '#991b1b' : '#475569');
+      }
+      if (markBtn) {
+        markBtn.textContent = isDone ? '✅ Đã nắm vững' : '⭐ Tự đánh dấu đúng';
+        markBtn.style.background = isDone ? '#86efac' : '#fde047';
+      }
+
+      if (!fb) return;
+      if (!mode) {
+        fb.classList.add('hidden');
+        fb.innerHTML = '';
+        return;
+      }
+
+      const alts = (ex.acceptedAnswers || []).filter(a => normalizeEngAnswer(a) !== normalizeEngAnswer(ex.answer));
+      const altHtml = alts.length
+        ? `<div class="text-[11.5px] font-bold text-[#334155]">• <strong>Cách viết khác cũng đúng:</strong> ${alts.slice(0, 3).map(a => `<span class="inline-block bg-white border border-[#94a3b8] rounded px-1.5 py-0.5 mr-1 mt-0.5">${escapeHtml(a)}</span>`).join('')}</div>`
+        : '';
+
+      if (mode === 'correct') {
+        fb.className = 'eng-feedback comic-card-sm p-3 bg-[#dcfce7] space-y-1.5 text-xs sm:text-sm';
+        fb.innerHTML = `
+          <div class="font-black text-[#14532d]">🎉 Chính xác tuyệt đối!</div>
+          <div class="font-black text-[#0c4a6e]">✅ Đáp án chuẩn: <span class="underline">${escapeHtml(ex.answer)}</span></div>
+          ${altHtml}
+          <div class="text-xs font-bold text-[#166534]">📐 <strong>Công thức:</strong> ${escapeHtml(ex.formula)}</div>
+          <div class="text-xs font-bold text-[#1e293b]">💡 <strong>Giải thích:</strong> ${escapeHtml(ex.explanation)}</div>
+        `;
+      } else if (mode === 'wrong') {
+        fb.className = 'eng-feedback comic-card-sm p-3 bg-[#fef2f2] space-y-1.5 text-xs sm:text-sm';
+        fb.innerHTML = `
+          <div class="font-black text-[#991b1b]">🔎 Chưa khớp hoàn toàn — đối chiếu đáp án chuẩn nhé!</div>
+          <div class="font-black text-[#0c4a6e]">✅ Đáp án chuẩn: <span class="underline">${escapeHtml(ex.answer)}</span></div>
+          ${altHtml}
+          <div class="text-xs font-bold text-[#7f1d1d]">📐 <strong>Công thức:</strong> ${escapeHtml(ex.formula)}</div>
+          <div class="text-xs font-bold text-[#1e293b]">💡 <strong>Giải thích:</strong> ${escapeHtml(ex.explanation)}</div>
+        `;
+      } else if (mode === 'answer') {
+        fb.className = 'eng-feedback comic-card-sm p-3 bg-[#fffbeb] space-y-1.5 text-xs sm:text-sm';
+        fb.innerHTML = `
+          <div class="font-black text-[#0c4a6e]">✅ Đáp án mẫu: <span class="underline">${escapeHtml(ex.answer)}</span></div>
+          ${altHtml}
+          <div class="text-xs font-bold text-[#78350f]">📐 <strong>Công thức:</strong> ${escapeHtml(ex.formula)}</div>
+          <div class="text-xs font-bold text-[#1e293b]">💡 <strong>Giải thích:</strong> ${escapeHtml(ex.explanation)}</div>
+        `;
+      }
+      fb.classList.remove('hidden');
+    }
+
+    function renderEngExercises() {
+      const list = getEngFilteredExercises();
+      const wrap = document.getElementById('eng-exercise-list');
+      const countEl = document.getElementById('eng-visible-count');
+      const headingEl = document.getElementById('eng-practice-heading');
+      const toggleBtn = document.getElementById('btn-eng-toggle-answers');
+
+      if (headingEl) {
+        headingEl.textContent = engState.tab === 'transform'
+          ? '🔄 5 Dạng Chuyển Đổi Quá Khứ Đơn ↔ Hiện Tại Hoàn Thành (30 câu tự luận)'
+          : '📝 Bài Tập Tự Luận Gerund — Danh Động Từ & Perfect Gerund (30 câu)';
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = engState.showAllAnswers ? '🙈 Ẩn tất cả đáp án' : '👁️ Hiện tất cả đáp án';
+      }
+      if (countEl) {
+        countEl.textContent = `Hiển thị ${list.length} câu`;
+      }
+      if (!wrap) return;
+
+      if (!list.length) {
+        wrap.innerHTML = `
+          <div class="comic-card p-6 bg-[#fffdf5] text-center space-y-2">
+            <div class="text-3xl">🎉</div>
+            <div class="font-black text-base text-[#14532d]">Tuyệt vời! Bạn đã hoàn thành toàn bộ các câu trong mục này!</div>
+            <p class="text-xs font-bold text-[#475569]">Chọn lại bộ lọc "Tất cả" để ôn tập hoặc chuyển sang chuyên đề tiếp theo nhé.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const secAll = ENG_EXERCISES.filter(x => x.section === engState.tab);
+      wrap.innerHTML = list.map(ex => {
+        const qNum = secAll.findIndex(x => x.id === ex.id) + 1;
+        const draft = (progress.engDrafts && progress.engDrafts[ex.id]) || '';
+        const isDone = progress.engDone && progress.engDone.has(ex.id);
+        const starterPrefix = ex.starter ? ex.starter.replace(/\.+$/, '').trim() : '';
+        const placeholder = ex.starter
+          ? `Nhập câu viết lại (VD: ${ex.starter})`
+          : 'Nhập dạng đúng của động từ (VD: listening, not making, having broken)...';
+
+        return `
+          <article class="comic-card-sm p-3.5 sm:p-4 bg-[#fffdf5] space-y-2.5" data-engid="${ex.id}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="comic-pill bg-[#0f172a] text-[#fde047] px-2.5 py-0.5 text-xs">Câu ${qNum}</span>
+                <span class="comic-pill px-2.5 py-0.5 text-xs text-[#0f172a]" style="background:${ex.catColor};">${escapeHtml(ex.catLabel)}</span>
+                <span class="comic-pill bg-white px-2 py-0.5 text-[11px] text-[#475569]">${escapeHtml(ex.level)}</span>
+              </div>
+              <span class="eng-status-pill comic-pill px-2.5 py-0.5 text-[11px]" style="background:${isDone ? '#bbf7d0' : '#f1f5f9'};color:${isDone ? '#14532d' : '#475569'};">
+                ${isDone ? '✅ Đã đúng' : '✍️ Tự luận'}
+              </span>
+            </div>
+
+            <div class="text-xs font-extrabold text-[#7f1d1d]">${escapeHtml(ex.instruction)}</div>
+
+            <div class="bg-white border-2 border-[#450a0a] rounded-xl p-3 space-y-1.5">
+              <div class="text-sm sm:text-[15px] font-black text-[#0f172a] leading-snug">${escapeHtml(ex.original)}</div>
+              ${ex.starter ? `
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-dashed border-[#cbd5e1]">
+                  <div class="text-xs sm:text-sm font-black text-[#0284c7]">➔ ${escapeHtml(ex.starter)}</div>
+                  <button type="button" class="btn-eng-prefill text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#e0f2fe] hover:bg-[#bae6fd] text-[#0c4a6e] border border-[#0c4a6e] cursor-pointer" data-prefix="${escapeHtml(starterPrefix)}">
+                    ✍️ Chèn mở đầu
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" class="eng-input flex-1 px-3.5 py-2.5 rounded-xl bg-white font-bold text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#38bdf8]" style="border: 2.5px solid #450a0a;" value="${escapeHtml(draft)}" placeholder="${escapeHtml(placeholder)}" autocomplete="off" spellcheck="false" />
+              <button type="button" class="btn-eng-check comic-btn bg-[#4ade80] hover:bg-[#22c55e] text-[#052e16] px-4 py-2 text-xs sm:text-sm shrink-0">
+                ✅ Kiểm tra
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" class="btn-eng-hint comic-btn bg-[#e0f2fe] hover:bg-[#bae6fd] text-[#0c4a6e] px-3 py-1 text-xs">💡 Gợi ý</button>
+              <button type="button" class="btn-eng-answer comic-btn bg-[#fef08a] hover:bg-[#fde047] text-[#7f1d1d] px-3 py-1 text-xs">👁️ Xem đáp án</button>
+              <button type="button" class="btn-eng-mark comic-btn px-3 py-1 text-xs ml-auto" style="background:${isDone ? '#86efac' : '#fde047'};color:#0f172a;">
+                ${isDone ? '✅ Đã nắm vững' : '⭐ Tự đánh dấu đúng'}
+              </button>
+            </div>
+
+            <div class="eng-hint-box hidden bg-[#e0f2fe] border-2 border-[#0284c7] rounded-xl px-3 py-2 text-xs font-bold text-[#0c4a6e]">
+              💡 <strong>Gợi ý:</strong> ${escapeHtml(ex.hint)}
+            </div>
+
+            <div class="eng-feedback hidden"></div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach listeners & restore visible feedback state
+      wrap.querySelectorAll('[data-engid]').forEach(cardEl => {
+        const id = cardEl.dataset.engid;
+        const ex = ENG_EXERCISES.find(x => x.id === id);
+        if (!ex) return;
+
+        const inp = cardEl.querySelector('.eng-input');
+        const hintBox = cardEl.querySelector('.eng-hint-box');
+
+        if (engState.showAllAnswers) {
+          updateEngCardFeedback(cardEl, ex, engState.lastCheckStatus[id] || 'answer');
+        } else if (engState.lastCheckStatus[id]) {
+          updateEngCardFeedback(cardEl, ex, engState.lastCheckStatus[id]);
+        }
+
+        const runCheck = (ev) => {
+          const val = inp.value;
+          if (!val.trim()) {
+            SoundFX.pop();
+            updateEngCardFeedback(cardEl, ex, 'answer');
+            return;
+          }
+          const ok = isEngAnswerCorrect(ex, val);
+          if (!progress.engDone) progress.engDone = new Set();
+          if (ok) {
+            const wasNew = !progress.engDone.has(ex.id);
+            progress.engDone.add(ex.id);
+            engState.lastCheckStatus[ex.id] = 'correct';
+            saveProgress();
+            syncEngProgress();
+            SoundFX.correct(wasNew ? 2 : 1);
+            if (ev && ev.clientX) FX.burst(ev.clientX, ev.clientY, 26, 9);
+            if (typeof NY_FX !== 'undefined' && NY_FX.celebratePhaoTet && ev && ev.clientX) {
+              NY_FX.celebratePhaoTet(ev.clientX, ev.clientY, 1);
+            }
+            updateEngCardFeedback(cardEl, ex, 'correct');
+          } else {
+            engState.lastCheckStatus[ex.id] = 'wrong';
+            SoundFX.wrong();
+            updateEngCardFeedback(cardEl, ex, 'wrong');
+          }
+        };
+
+        inp.addEventListener('input', () => {
+          if (!progress.engDrafts) progress.engDrafts = {};
+          progress.engDrafts[ex.id] = inp.value;
+          saveProgress();
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            runCheck(e);
+          }
+        });
+
+        cardEl.querySelector('.btn-eng-check').addEventListener('click', runCheck);
+
+        const prefillBtn = cardEl.querySelector('.btn-eng-prefill');
+        if (prefillBtn) {
+          prefillBtn.addEventListener('click', () => {
+            SoundFX.pop();
+            const prefix = prefillBtn.dataset.prefix + ' ';
+            if (!inp.value.trim()) {
+              inp.value = prefix;
+            } else if (!inp.value.toLowerCase().startsWith(prefillBtn.dataset.prefix.toLowerCase())) {
+              inp.value = prefix + inp.value.trim();
+            }
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+            inp.dispatchEvent(new Event('input'));
+          });
+        }
+
+        cardEl.querySelector('.btn-eng-hint').addEventListener('click', () => {
+          SoundFX.pop();
+          hintBox.classList.toggle('hidden');
+        });
+
+        cardEl.querySelector('.btn-eng-answer').addEventListener('click', () => {
+          SoundFX.pop();
+          const fb = cardEl.querySelector('.eng-feedback');
+          if (!fb.classList.contains('hidden') && !engState.lastCheckStatus[ex.id]) {
+            updateEngCardFeedback(cardEl, ex, null);
+          } else {
+            updateEngCardFeedback(cardEl, ex, 'answer');
+          }
+        });
+
+        cardEl.querySelector('.btn-eng-mark').addEventListener('click', (e) => {
+          if (!progress.engDone) progress.engDone = new Set();
+          if (progress.engDone.has(ex.id)) {
+            progress.engDone.delete(ex.id);
+            delete engState.lastCheckStatus[ex.id];
+            SoundFX.pop();
+          } else {
+            progress.engDone.add(ex.id);
+            engState.lastCheckStatus[ex.id] = 'correct';
+            SoundFX.correct(1);
+            FX.burst(e.clientX, e.clientY, 22, 8);
+          }
+          saveProgress();
+          syncEngProgress();
+          updateEngCardFeedback(cardEl, ex, progress.engDone.has(ex.id) ? 'correct' : null);
+        });
+      });
+    }
+
+    function setEngTab(tab) {
+      engState.tab = tab;
+      engState.filter = 'all';
+      engState.showAllAnswers = false;
+      document.querySelectorAll('#eng-tabs [data-engtab]').forEach(b => {
+        b.classList.toggle('active', b.dataset.engtab === tab);
+      });
+      const isTheory = tab === 'theory';
+      document.getElementById('eng-panel-theory').classList.toggle('hidden', !isTheory);
+      document.getElementById('eng-panel-practice').classList.toggle('hidden', isTheory);
+      if (isTheory) {
+        renderEngTheory();
+      } else {
+        renderEngFilters();
+        renderEngExercises();
+      }
+      syncEngProgress();
+    }
+
+    function openEnglishStudio(initialTab = 'transform', returnScreen = null) {
+      const cur = document.body.dataset.screen || 'home';
+      if (returnScreen) {
+        engState.returnScreen = returnScreen;
+      } else if (cur !== 'english') {
+        engState.returnScreen = cur;
+      }
+      showScreen('english');
+      setEngTab(initialTab);
+    }
+
+    // Wire English Studio Events
+    const btnNavEng = document.getElementById('btn-nav-english');
+    if (btnNavEng) btnNavEng.addEventListener('click', () => { SoundFX.powerup(); openEnglishStudio('transform'); });
+    const btnOpenEngT = document.getElementById('btn-open-eng-transform');
+    if (btnOpenEngT) btnOpenEngT.addEventListener('click', () => { SoundFX.powerup(); openEnglishStudio('transform', 'home'); });
+    const btnOpenEngG = document.getElementById('btn-open-eng-gerund');
+    if (btnOpenEngG) btnOpenEngG.addEventListener('click', () => { SoundFX.powerup(); openEnglishStudio('gerund', 'home'); });
+
+    document.getElementById('btn-eng-back').addEventListener('click', () => {
+      SoundFX.pop();
+      showScreen(engState.returnScreen || 'home');
+    });
+    document.querySelectorAll('#eng-tabs [data-engtab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.pop();
+        setEngTab(btn.dataset.engtab);
+      });
+    });
+    document.getElementById('btn-eng-jump-transform').addEventListener('click', () => {
+      SoundFX.powerup();
+      setEngTab('transform');
+    });
+    document.getElementById('btn-eng-jump-gerund').addEventListener('click', () => {
+      SoundFX.powerup();
+      setEngTab('gerund');
+    });
+
+    document.getElementById('btn-eng-check-all').addEventListener('click', (e) => {
+      const cards = document.querySelectorAll('#eng-exercise-list [data-engid]');
+      let checked = 0;
+      let correctCount = 0;
+      if (!progress.engDone) progress.engDone = new Set();
+
+      cards.forEach(cardEl => {
+        const id = cardEl.dataset.engid;
+        const ex = ENG_EXERCISES.find(x => x.id === id);
+        const inp = cardEl.querySelector('.eng-input');
+        if (!ex || !inp || !inp.value.trim()) return;
+        checked++;
+        if (isEngAnswerCorrect(ex, inp.value)) {
+          correctCount++;
+          progress.engDone.add(ex.id);
+          engState.lastCheckStatus[ex.id] = 'correct';
+          updateEngCardFeedback(cardEl, ex, 'correct');
+        } else {
+          engState.lastCheckStatus[ex.id] = 'wrong';
+          updateEngCardFeedback(cardEl, ex, 'wrong');
+        }
+      });
+
+      if (checked === 0) {
+        SoundFX.pop();
+        alert('Bạn chưa nhập câu trả lời nào trong danh sách đang hiển thị. Hãy gõ bài làm rồi bấm Chấm nhé!');
+        return;
+      }
+      saveProgress();
+      syncEngProgress();
+      if (correctCount > 0) {
+        SoundFX.correct(Math.min(correctCount, 4));
+        FX.burst(e.clientX, e.clientY, 36, 11);
+      } else {
+        SoundFX.wrong();
+      }
+      alert(`🎯 Đã chấm ${checked} câu bạn đã nhập:\n✅ Đúng: ${correctCount}/${checked} câu!\nXem chi tiết đáp án & giải thích ở từng câu bên dưới nhé.`);
+    });
+
+    document.getElementById('btn-eng-toggle-answers').addEventListener('click', () => {
+      SoundFX.pop();
+      engState.showAllAnswers = !engState.showAllAnswers;
+      renderEngExercises();
+    });
+
+    document.getElementById('btn-eng-reset-section').addEventListener('click', () => {
+      const label = engState.tab === 'transform' ? '5 Dạng Chuyển Đổi QKĐ ↔ HTHT' : 'Gerund (Danh động từ)';
+      if (!confirm(`Xóa toàn bộ bài đã nhập và tiến độ của phần "${label}" để làm lại từ đầu?`)) return;
+      SoundFX.pop();
+      ENG_EXERCISES.filter(x => x.section === engState.tab).forEach(x => {
+        if (progress.engDone) progress.engDone.delete(x.id);
+        if (progress.engDrafts) delete progress.engDrafts[x.id];
+        delete engState.lastCheckStatus[x.id];
+      });
+      engState.showAllAnswers = false;
+      saveProgress();
+      syncEngProgress();
+      renderEngFilters();
+      renderEngExercises();
+    });
+
+    document.getElementById('btn-eng-copy-all').addEventListener('click', async () => {
+      if (typeof ENG_EXERCISES === 'undefined') return;
+      SoundFX.pop();
+      const formatSection = (title, items) => {
+        const lines = [`=== ${title} ===`];
+        items.forEach((ex, i) => {
+          lines.push(`Câu ${i + 1} [${ex.catLabel}]: ${ex.original}`);
+          if (ex.starter) lines.push(`   -> ${ex.starter}`);
+          lines.push(`   Đáp án: ${ex.answer}`);
+          lines.push(`   Công thức: ${ex.formula}`);
+        });
+        return lines.join('\n');
+      };
+      const text = [
+        'BÀI TẬP TỰ LUẬN TIẾNG ANH 11 (5 DẠNG CHUYỂN ĐỔI QKĐ ↔ HTHT & GERUND)',
+        '',
+        formatSection('PHẦN I: 5 DẠNG CHUYỂN ĐỔI QKĐ ↔ HTHT (30 CÂU)', ENG_EXERCISES.filter(x => x.section === 'transform')),
+        '',
+        formatSection('PHẦN II: GERUND — DANH ĐỘNG TỪ (30 CÂU)', ENG_EXERCISES.filter(x => x.section === 'gerund'))
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById('btn-eng-copy-all');
+        const old = btn.textContent;
+        btn.textContent = '✅ Đã chép 60 câu!';
+        setTimeout(() => { btn.textContent = old; }, 2200);
+      } catch (_) {
+        alert('Không thể tự động chép vào clipboard trên trình duyệt này.');
+      }
+    });
+
+    // =========================================================================
     // 12B. TẾT NGUYÊN ĐÁN FESTIVE ENGINE (HOA MAI • PHÁO TẾT • PHÁO HOA • LÌ XÌ)
     // =========================================================================
     const NY_FX = (() => {
@@ -9728,6 +10467,7 @@ function renderGeoMascotSVG(mood = 'idle') {
     applyDeviceMode();
     applySubjectAndSemesterUI();
     syncChemHubProgress();
+    syncEngProgress();
     NY_FX.init();
 
     // =========================================================================
